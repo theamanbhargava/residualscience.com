@@ -3,10 +3,10 @@
     "id": "02",
     "slug": "amivantamab-two-phase-escape",
     "url": "/studies/amivantamab-two-phase-escape/",
-    "title": "Epithelial Lipid-Synthesis Rebound and Basaloid Caveolae Dissociation After Amivantamab–Lazertinib (v2.0)",
+    "title": "Two Hidden Cell Programs After Amivantamab–Lazertinib, a Published HER2 Counting Trap, and Four Failure Modes of CellGemma (v2.0)",
     "date": "2026-12-04",
     "domain": "Computational Oncology",
-    "eli5": "When lung tumors shrink after 7 days on amivantamab plus lazertinib, normal support cells (fibroblasts) triple in the biopsy—artificially inflating earlier HER2 correlations 3.6×. Inside pure tumor cells, post-withdrawal regrowth splits into two separate switches: CAV1 rises mainly because skin-like basaloid cells expand, whereas inside non-squamous cells, cholesterol- and fat-making genes (SREBP1/2) rebound strongly from their Day-7 low point while ribosome and division genes stay flat. In v2.0 we also audited 23 external models plus 6 human patient biopsies (GSE253718), retracted an immune-confounded TCGA survival claim (p = 0.366), and ran a pre-registered 168-run CellGemma state audit that retracted our v1.0 AI statin→CAV1 specificity claim after DMSO vehicle and neutral CRISPR controls matched statins.",
+    "eli5": "Four original findings from auditing 45,997 purified lung cancer cells, 23 external cohorts, 6 human biopsies, 9,726 genomes, and 420 CellGemma GPU runs: (1) a 3× surge in normal fibroblasts inflated earlier HER2 correlations 3.6×; (2) regrowing tumors split CAV1 (skin-like basaloid cells) and cholesterol/fat synthesis (quiet non-squamous cells) into two opposite subpopulations; (3) baseline MET binding-site mutations are <0.02%, and normal lung cells create a fake LXR drop in human biopsies; and (4) adding DMSO and neutral CRISPR controls exposed OOD Context-Prior Collapse in CellGemma, leading us to retract both our v1.0 AI statin claim and an immune-confounded TCGA survival link.",
     "tags": [
       "Peer-Reviewed v2.0",
       "Amivantamab",

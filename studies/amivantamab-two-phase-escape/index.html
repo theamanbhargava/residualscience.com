@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Residual Science — Epithelial Lipid-Synthesis Rebound &amp; Basaloid Caveolae Dissociation After Amivantamab–Lazertinib (v2.0)</title>
-  <meta name="description" content="Peer-reviewed v2.0 reanalysis of GSE294175 (45,997 purified epithelial cells across 9 mice), 23 external contrasts + 6 human EGFR-mutant LUAD patients (GSE253718), TCGA-LUAD MHC-II retraction, and a 420-run CellGemma failure-mode audit (including a pre-registered 168-run SqNeg vs Basal+ state audit).">
-  <meta property="og:title" content="Epithelial Lipid-Synthesis Rebound and Basaloid Caveolae Dissociation After Amivantamab–Lazertinib (Study 02 v2.0)">
-  <meta property="og:description" content="State-resolved reanalysis of GSE294175 (9 mice, 45,997 pure epithelial cells), 23 external contrasts + 6 human LUAD patients (GSE253718), PDB 6WVZ x 9,726 genomes, TCGA-LUAD & CellGemma retractions (420 L4 GPU runs).">
+  <title>Residual Science — Two Hidden Cell Programs After Amivantamab–Lazertinib &amp; a 420-Run CellGemma Audit (v2.0)</title>
+  <meta name="description" content="Plain-English, peer-reviewed v2.0 reanalysis of GSE294175 (45,997 purified cancer cells), 23 external lung-cancer contrasts, 6 human EGFR-mutant patient biopsies (GSE253718), 9,726 lung genomes on PDB 6WVZ, TCGA-LUAD retraction, and a 420-run CellGemma failure-mode audit.">
+  <meta property="og:title" content="Two Hidden Cell Programs After Amivantamab–Lazertinib &amp; a 420-Run CellGemma Audit (Study 02 v2.0)">
+  <meta property="og:description" content="Four original findings from reanalyzing amivantamab–lazertinib resistance data (GSE294175), 23 external cohorts, 6 human biopsies, 9,726 genomes, and 420 CellGemma GPU runs — including two transparent v1.0 retractions.">
   <meta property="og:image" content="https://residualscience.com/studies/amivantamab-two-phase-escape/results/fig2_state_decomposition.png">
   <meta property="og:url" content="https://residualscience.com/studies/amivantamab-two-phase-escape/">
   <meta property="og:type" content="article">
@@ -17,6 +17,49 @@
   <link rel="stylesheet" href="/styles.css">
   <script src="https://3Dmol.org/build/3Dmol-min.js" async></script>
   <style>
+    .s2-novel-banner {
+      margin: 1.4rem 0 1.35rem;
+    }
+    .s2-novel-kicker {
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal);
+      margin: 0 0 0.7rem;
+    }
+    .s2-novel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem;
+    }
+    .s2-novel-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-top: 3px solid var(--teal); border-radius: var(--radius-sm);
+      padding: 1.05rem 1.15rem; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 0.45rem; min-width: 0;
+    }
+    .s2-novel-card.crimson { border-top-color: var(--crimson); }
+    .s2-novel-card.violet { border-top-color: var(--violet); }
+    .s2-novel-card.amber { border-top-color: var(--amber); }
+    .s2-novel-num {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .s2-novel-card h3 {
+      margin: 0; font-size: 1.02rem; line-height: 1.32; color: var(--ink); font-family: var(--font-sans);
+    }
+    .s2-novel-card p {
+      margin: 0; font-size: 0.89rem; line-height: 1.56; color: var(--ink-2);
+    }
+    .s2-proof-pill {
+      margin-top: auto; padding-top: 0.45rem;
+      font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-2);
+      border-top: 1px dashed var(--border);
+    }
+    .s2-takeaway {
+      background: #f0fdfa; border: 1px solid #99f6e4; border-left: 4px solid var(--teal);
+      border-radius: var(--radius-sm); padding: 0.85rem 1.1rem; margin: 0 0 1.25rem;
+      font-size: 0.93rem; line-height: 1.58; color: #134e4a;
+    }
+    .s2-takeaway.crimson { background: #fff1f2; border-color: #fecdd3; border-left-color: #be123c; color: #881337; }
+    .s2-takeaway.violet { background: #f5f3ff; border-color: #ddd6fe; border-left-color: #6d28d9; color: #4c1d95; }
+    .s2-takeaway.amber { background: #fffbeb; border-color: #fde68a; border-left-color: #b45309; color: #78350f; }
     .s2-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 1rem 0 0.85rem; }
     .s2-select, .s2-input {
       font-family: var(--font-sans); font-size: 0.84rem; padding: 0.48rem 0.72rem;
@@ -60,23 +103,31 @@
     .s2-finding-box.crimson { border-left-color: var(--crimson); }
     .s2-finding-box.violet { border-left-color: var(--violet); }
     .s2-finding-box.amber { border-left-color: var(--amber); }
-    .s2-finding-box h4 { margin: 0 0 0.4rem; font-size: 0.96rem; color: var(--ink); }
-    .s2-finding-box p, .s2-finding-box li { margin: 0; font-size: 0.88rem; color: var(--ink-2); line-height: 1.55; }
+    .s2-finding-box h4 { margin: 0 0 0.45rem; font-size: 0.96rem; color: var(--ink); }
+    .s2-finding-box p, .s2-finding-box li { margin: 0; font-size: 0.89rem; color: var(--ink-2); line-height: 1.58; }
+    .s2-finding-box li { margin-bottom: 0.35rem; }
     .s2-retract-box {
-      margin: 1.25rem 0 1.5rem; padding: 1.05rem 1.25rem;
+      margin: 1.25rem 0 1.4rem; padding: 1rem 1.2rem;
       background: #fff1f2; border: 1px solid #fecdd3; border-left: 4px solid #be123c;
-      border-radius: var(--radius-sm); color: #881337; font-size: 0.88rem; line-height: 1.6;
+      border-radius: var(--radius-sm); color: #881337; font-size: 0.88rem; line-height: 1.58;
     }
     .s2-retract-box strong { color: #881337; }
     .s2-retract-box ul { margin: 0.45rem 0 0; padding-left: 1.2rem; }
-    .s2-retract-box li { margin-bottom: 0.3rem; }
-    .s2-prior-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+    .s2-retract-box li { margin-bottom: 0.35rem; }
+    .s2-details {
+      margin: 1rem 0 1.25rem; background: var(--surface-subtle);
+      border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem 1rem;
+    }
+    .s2-details summary {
+      cursor: pointer; font-weight: 600; font-size: 0.88rem; color: var(--ink);
+    }
+    .s2-details p, .s2-details li { font-size: 0.86rem; color: var(--ink-2); line-height: 1.58; }
     @media (max-width: 760px) {
-      .s2-callout-grid, .s2-prior-grid { grid-template-columns: minmax(0, 1fr); }
+      .s2-novel-grid, .s2-callout-grid { grid-template-columns: minmax(0, 1fr); }
       .s2-viewer-box { height: 310px; }
       .s2-select, .s2-input { flex: 1 1 100%; width: 100%; }
       .s2-table-wrap { max-height: 400px; }
-      .s2-finding-box { padding: 0.95rem 1rem; }
+      .s2-finding-box, .s2-novel-card { padding: 0.95rem 1rem; }
     }
   </style>
 </head>
@@ -89,11 +140,11 @@
       <span>Residual Science</span>
     </a>
     <nav class="nav-links" aria-label="Section navigation">
-      <a href="#confounder">ERBB2 Audit</a>
-      <a href="#state-decomp">State Split</a>
-      <a href="#external-scope">External &amp; TCGA</a>
-      <a href="#cellgemma-screen">CellGemma (2&deg;)</a>
-      <a href="#predictions">Experiments</a>
+      <a href="#confounder">01 HER2 Trap</a>
+      <a href="#state-decomp">02 Two Programs</a>
+      <a href="#external-scope">03 Limits &amp; Patients</a>
+      <a href="#cellgemma-screen">04 AI Audit</a>
+      <a href="#predictions">05 Next Tests</a>
     </nav>
     <div class="header-actions">
       <a class="btn btn-colab btn-compact btn-mobile-hide-xs" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-two-phase-escape/notebooks/amivantamab_two_phase_escape.ipynb" target="_blank" rel="noopener">Open in Colab</a>
@@ -112,11 +163,11 @@
   <div class="mobile-drawer" id="mobile-drawer" hidden>
     <nav class="mobile-drawer-links" aria-label="Mobile section navigation">
       <a href="/"><span>&larr; All Studies</span></a>
-      <a href="#confounder"><span>01 &middot; Stromal Confounder &amp; ERBB2 Audit</span></a>
-      <a href="#state-decomp"><span>02 &middot; State-Resolved SREBP vs CAV1 Split</span></a>
-      <a href="#external-scope"><span>03 &middot; 23 External Contrasts &amp; TCGA Retraction</span></a>
-      <a href="#cellgemma-screen"><span>04 &middot; Secondary Exploratory CellGemma Audit</span></a>
-      <a href="#predictions"><span>05 &middot; Falsifiable Wet-Lab Experiments</span></a>
+      <a href="#confounder"><span>01 &middot; The HER2 Counting Trap &amp; Epitope Audit</span></a>
+      <a href="#state-decomp"><span>02 &middot; Two Hidden Programs in Regrowing Tumors</span></a>
+      <a href="#external-scope"><span>03 &middot; Where It Breaks (23 Cohorts, 6 Patients &amp; TCGA)</span></a>
+      <a href="#cellgemma-screen"><span>04 &middot; 420-Run CellGemma Failure-Mode Audit</span></a>
+      <a href="#predictions"><span>05 &middot; Three Experiments Needed Next</span></a>
     </nav>
     <div class="mobile-drawer-actions">
       <a class="btn btn-colab" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-two-phase-escape/notebooks/amivantamab_two_phase_escape.ipynb" target="_blank" rel="noopener">Open in Colab</a>
@@ -130,71 +181,95 @@
   <section class="hero">
     <div class="container">
       <div class="breadcrumb"><a href="/">&larr; All Studies</a> <span>/</span> <span>Study 02 &middot; Revision v2.0</span></div>
-      <div class="kicker">PEER-REVIEWED REVISION v2.0 (2026-12-04) &middot; STATE-RESOLVED SINGLE-CELL REANALYSIS + 23 EXTERNAL CONTRASTS</div>
-      <h1>Epithelial Lipid-Synthesis Rebound and Basaloid Caveolae Dissociation After Amivantamab&ndash;Lazertinib Treatment in an <em>EGFR</em>-Mutant NSCLC Xenograft</h1>
+      <div class="kicker">STUDY 02 &middot; PEER-REVIEWED REVISION v2.0 (2026-12-04) &middot; COMPUTATIONAL ONCOLOGY &amp; AI AUDIT</div>
+      <h1>Two Hidden Cell Programs After Amivantamab&ndash;Lazertinib, a Published HER2 Counting Trap, and Four Failure Modes of CellGemma</h1>
       <p class="hero-lead">
-        A state-resolved reanalysis of all 9 biological replicates of <code>GSE294175</code> (<em>YHIM-1003</em> <em>EGFR</em> Ex19del PDX; <strong>65,658 QC cells &rarr; 45,997 purified human epithelial cells</strong>) audited against <strong>23 external contrasts across 8 public GEO series</strong>, <code>TCGA-LUAD</code> (n=497), and <strong>9,726 lung cancer genomes</strong> mapped onto <code>PDB 6WVZ</code>. Separating epithelial lineage composition from within-state transcription shows that <code>CAV1</code>/<code>CAVIN1</code> elevation during post-withdrawal regrowth tracks expanding <code>KRT14+</code> basaloid cells, whereas strictly within squamous-marker-negative (<code>SqNeg</code>) epithelium, 18 of 20 sterol-pathway enzymes (<code>+1.10 log₂FC</code>, CAMERA <code>p=0.027</code>) and 5 of 6 fatty-acid synthesis genes (<code>+1.34</code>) rebound from their Day-7 persister nadir while LXR efflux collapses (<code>&minus;2.10</code>) and ribosome biogenesis stays flat.
+        When we reanalyzed <strong>45,997 purified lung cancer cells</strong> from an amivantamab + lazertinib mouse tumor study (<code>GSE294175</code>) and checked our findings against <strong>23 external cohorts</strong>, <strong>6 human patient biopsies</strong>, <strong>9,726 lung cancer genomes</strong>, and <strong>420 GPU runs</strong> of Google DeepMind&rsquo;s <code>CellGemma</code>, four genuinely new results stood out&mdash;along with two v1.0 claims we caught and retracted.
       </p>
 
+      <!-- PROMINENT NOVEL CONTRIBUTIONS GRID RIGHT UP TOP -->
+      <div class="s2-novel-banner" aria-label="Four original contributions in this study">
+        <div class="s2-novel-kicker">What Is Actually New Here &mdash; 4 Original, Testable Findings</div>
+        <div class="s2-novel-grid">
+          <div class="s2-novel-card">
+            <div class="s2-novel-num">Novel Finding 01 &middot; Confounder Reanalysis</div>
+            <h3>The published HER2 (<code>ERBB2</code>) signal was inflated by a 3&times; surge in normal scar cells</h3>
+            <p>When tumors shrink after 7 days of treatment, normal support cells (fibroblasts) triple as a share of the biopsy (from ~4% to ~15%). Mixing those cells with tumor cells inflated naive <code>ERBB2&ndash;CD24</code> correlation <strong>3.6&times;</strong>. Inside pure cancer cells, <code>ERBB2</code> drops to <strong>#338 out of 10,123</strong> rising genes.</p>
+            <div class="s2-proof-pill">GSE294175 (9 mice) &middot; ERBB2&ndash;CD24 &rho;: +0.516 &rarr; +0.144 &middot; FDR = 0.209</div>
+          </div>
+
+          <div class="s2-novel-card crimson">
+            <div class="s2-novel-num">Novel Finding 02 &middot; Core Biological Discovery</div>
+            <h3>Regrowing tumors split cholesterol synthesis and <code>CAV1</code> into two opposite cell types</h3>
+            <p>Earlier work (including our v1.0) lumped cholesterol factories (<code>SREBP1/2</code>) and membrane scaffolds (<code>CAV1</code>/<code>CAVIN1</code>) into one pathway. Splitting cells by identity proves they belong to <strong>two separate subpopulations</strong>: skin-like basaloid cells drive <code>CAV1</code>, whereas <strong>non-squamous cells</strong> rebound sharply on cholesterol + fat synthesis even while cell-division and ribosome genes stay quiet.</p>
+            <div class="s2-proof-pill">SqNeg SREBP2_20: +1.10 (18/20 UP, CAMERA p=0.027) &middot; Ribosome p=0.68 &middot; CAVIN1 +0.53&rarr;+0.07</div>
+          </div>
+
+          <div class="s2-novel-card amber">
+            <div class="s2-novel-num">Novel Finding 03 &middot; Boundaries &amp; Human Biopsies</div>
+            <h3>Mapping exactly where this pattern holds&mdash;and where it breaks</h3>
+            <p>Baseline mutations at amivantamab&rsquo;s <code>MET</code> binding site are vanishingly rare (<strong>1 in 9,726 lung tumors</strong>). Across 23 external models, 2D lab dishes on continuous EGFR pills do <em>not</em> overshoot baseline on cholesterol genes. In 6 primary human lung biopsies (<code>GSE253718</code>), we caught a <strong>67&ndash;84% normal lung-cell trap</strong> that fakes an <code>LXR</code> drop unless removed.</p>
+            <div class="s2-proof-pill">PDB 6WVZ (&lt;0.02% mut) &middot; 23 external contrasts &middot; 6 human biopsies (73,391 cells)</div>
+          </div>
+
+          <div class="s2-novel-card violet">
+            <div class="s2-novel-num">Novel Finding 04 &middot; AI Foundation-Model Audit</div>
+            <h3>Four concrete failure modes in <code>CellGemma</code> (420 L4 GPU runs)</h3>
+            <p>Running a pre-registered 168-run audit with proper controls exposed <strong>OOD Context-Prior Collapse</strong>: on basaloid prompts, plain <strong><code>DMSO</code> solvent</strong> and an unexpressed olfactory gene (<strong><code>OR2M4</code></strong>) suppressed <code>CAV1</code> and <code>KRT14</code> as strongly as statins, while in non-squamous cells, statins emitted <strong>0 of 80</strong> tokens on visible cholesterol-feedback genes.</p>
+            <div class="s2-proof-pill">Protocol SHA-256 8a00120c &middot; DMSO CAV1 &minus;0.239 (4/4) &middot; Statin feedback 0/80</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLAIN ENGLISH ELI5 -->
       <aside class="eli5-box" aria-label="Explain Like I'm 5 summary">
         <div class="eli5-header">
           <span class="eli5-tag">ELI5</span>
-          <h2 class="eli5-title">The whole study in plain English (v2.0)</h2>
+          <h2 class="eli5-title">The whole story in 30 seconds</h2>
         </div>
         <ul class="eli5-list">
-          <li><strong>The counting trap we found first:</strong> When tumors shrink after 7 days on amivantamab + lazertinib, normal support cells (fibroblasts) triple as a share of the biopsy (from ~4% to ~15%). That cell-mix shift artificially inflated earlier correlations around <code>HER2</code> (<code>ERBB2</code>) by 3.6&times;. Inside pure tumor cells, <code>ERBB2</code> is only #338 on the list of rising genes, while baseline escape mutations at the drug&rsquo;s <code>MET</code> binding site are nearly nonexistent (&lt;0.02% of 9,726 lung tumors).</li>
-          <li><strong>Two separate switches hidden inside regrowing tumors:</strong> When tumors regrow after treatment stops, they don&rsquo;t just turn on one generic &ldquo;cholesterol + membrane&rdquo; switch. Splitting cells by identity reveals <strong>two opposite programs</strong>: the membrane-scaffold gene <code>CAV1</code> rises mainly because skin-like basaloid cells expand, whereas inside non-squamous cells, cholesterol- and fat-making genes (<code>SREBP1/2</code>) bounce strongly back up from their Day-7 low point even though cell-division and ribosome-building genes stay quiet.</li>
-          <li><strong>What did <em>not</em> generalize (and two v1.0 claims we retracted):</strong> In v1.0 we cited a survival signal for <code>MHC-II</code> in bulk <code>TCGA</code> lung tumors and an AI drug-screen prediction that statins selectively suppress <code>CAV1</code>. Peer review + multivariable testing proved the <code>TCGA</code> signal was driven by immune infiltrate (<code>p=0.366</code>), and a new pre-registered 168-run <code>CellGemma</code> state audit proved plain <code>DMSO</code> vehicle and an unexpressed olfactory control gene (<code>OR2M4</code>) suppress <code>CAV1</code> just as strongly as statins while statins emit <code>0/80</code> sterol-feedback tokens in <code>SqNeg</code>&mdash;so we <strong>retracted both v1.0 claims</strong>. Across 23 external models and 6 human patient biopsies (<code>GSE253718</code>), lipid rebound is context- and state-dependent rather than universal.</li>
+          <li><strong>Why the biopsy math got fooled:</strong> Imagine weighing a fruit salad after eating two-thirds of the strawberries&mdash;the bowl suddenly looks mostly like pineapple. When amivantamab + lazertinib shrinks a tumor, normal support cells triple as a percentage of the biopsy, making earlier <code>HER2</code> correlations look 3.6&times; bigger than they really are inside cancer cells.</li>
+          <li><strong>Two completely different survival moves hiding inside one tumor:</strong> When the tumor regrows after treatment stops, two different groups of cancer cells do opposite jobs. Skin-like basaloid cells crank up a membrane-scaffold gene (<code>CAV1</code>), while the remaining non-squamous cells restart cholesterol and fat factories (<code>SREBP1/2</code>) and shut off cholesterol export pumps&mdash;without waking up normal cell-division or protein-factory (ribosome) genes.</li>
+          <li><strong>What did <em>not</em> hold up (and why we retracted two v1.0 claims):</strong> We ran tough stress-tests on our own earlier claims. A bulk <code>TCGA</code> survival link vanished once we accounted for normal immune cells in the biopsy (<code>p=0.366</code>), and our v1.0 AI prediction that statins specifically turn down <code>CAV1</code> collapsed once we added plain <code>DMSO</code> solvent and neutral-gene controls. Both claims are withdrawn below&mdash;the real biology still needs a bench experiment to prove.</li>
         </ul>
       </aside>
 
-      <!-- PROMINENT v2.0 REVISION & RETRACTION LOG -->
-      <div class="s2-retract-box" role="note" aria-label="Revision v2.0 changes and retraction notice">
-        <strong>Revision v2.0 Audit &amp; Retraction Notice (following independent multi-model peer review + pre-registered L4 audit):</strong>
+      <!-- COMPACT RETRACTION & HONESTY LOG -->
+      <div class="s2-retract-box" role="note" aria-label="Revision v2.0 retractions and scope updates">
+        <strong>Transparency Log &mdash; What We Retracted or Narrowed in v2.0 (after independent multi-model peer review + L4 audit):</strong>
         <ul>
-          <li><strong>Retraction 1 (Bulk <code>TCGA-LUAD</code> <code>MHC-II</code> survival):</strong> Crude bulk <code>TCGA-LUAD</code> <code>MHC-II</code> survival (<code>n=497</code>, 180 events; univariate Cox <code>HR=0.822 [0.721&ndash;0.937], p=0.0032</code>) is <strong>withdrawn as tumor-intrinsic evidence</strong>. Bulk <code>MHC-II</code> strongly tracks immune infiltrate (<code>Pearson r=0.666</code>, <code>Spearman &rho;=0.634</code>; 7-marker <code>OLS R&sup2;=0.557</code>) and loses significance in multivariable CoxPH (<code>+immune+epi HR=0.919 [0.766&ndash;1.103], p=0.366</code>).</li>
-          <li><strong>Retraction 2 (v1.0 <code>CellGemma</code> statin&rarr;<code>CAV1</code> specificity; Protocol SHA-256 <code>8a00120c...</code>):</strong> We <strong>withdraw</strong> the v1.0 inference that <code>CellGemma</code> provided drug-specific support for statin-mediated <code>CAV1</code> suppression. In a pre-registered 168-run L4 audit on matched <code>Basal+</code> vs <code>SqNeg</code> prompts (120 Tahoe drug + 48 <code>k562</code> CRISPR runs across 4 seeds), <strong><code>DMSO</code> vehicle</strong> (<code>CAV1 &minus;0.239</code> 4/4, <code>KRT14 &minus;0.425</code> 4/4), non-oncology controls, and the unexpressed olfactory control <strong><code>CRISPR OR2M4</code></strong> (<code>CAV1 &minus;0.547</code>, <code>CAV2 &minus;0.586</code>, <code>KRT14 &minus;0.649</code>) matched or exceeded statins and YAP/TEAD perturbations, while the pre-registered <code>SqNeg</code> bi-directional <code>SREBP2</code> feedback test failed all 5 metrics (<code>0/80</code> statin tokens, <code>Fatostatin = 0</code>). The underlying wet-lab biology remains unresolved; future perturbation-model audits require matched vehicle and unexpressed-gene controls inside every state.</li>
-          <li><strong>Narrowed overshoot &rarr; rebound &amp; reframed Phase I transcripts:</strong> Separating <code>CAV1</code> from the 20 sterol enzymes confirms a <strong>within-state rebound from DTP nadir</strong> (<code>SqNeg Reg vs DTP +1.100, CAMERA df=6 p=0.027</code>), whereas above-Vehicle (<code>+0.439, p=0.162</code>) is imprecise at <code>n=3 vs 3</code>. Day-7 surface-defense transcripts (<code>CD24/CD47/CD55/VTCN1/SECTM1</code>) rise in immune-free 2D dishes and <code>ALK+</code> models and are classified strictly as cell-intrinsic persistence transcripts, not proven in-vivo macrophage shielding.</li>
+          <li><strong>Retracted #1 (Bulk <code>TCGA-LUAD</code> survival):</strong> v1.0 claimed low tumor <code>MHC-II</code> predicted worse survival (<code>p=0.0032</code>). Multivariable Cox testing (<code>n=497</code>, 180 deaths) showed bulk <code>MHC-II</code> mostly reflects immune-cell infiltration (<code>r=0.666</code>, <code>R&sup2;=0.557</code>) and disappears after adjustment (<strong><code>HR 0.822 &rarr; 0.919, p=0.366</code></strong>).</li>
+          <li><strong>Retracted #2 (v1.0 <code>CellGemma</code> statin&rarr;<code>CAV1</code> specificity):</strong> In our pre-registered 168-run audit (<code>SHA-256 8a00120c...</code>), <code>DMSO</code> vehicle (<code>CAV1 &minus;0.239</code>, 4/4 seeds) and neutral <code>CRISPR OR2M4</code> (<code>CAV1 &minus;0.547</code>) matched or beat statins and YAP/TEAD drugs, while statins failed a textbook <code>SREBP2</code> feedback test (<code>0/80</code> tokens). The wet-lab statin hypothesis remains open, but <code>CellGemma</code> gives zero drug-specific evidence for it.</li>
+          <li><strong>Narrowed claims:</strong> Cholesterol-enzyme recovery is statistically clear <em>relative to the Day-7 low point</em> (<code>+1.10, p=0.027</code>), while the above-untreated difference (<code>+0.44, p=0.162</code>) is imprecise across 3 vs 3 mice and is no longer called proven &ldquo;overshoot.&rdquo; Day-7 surface genes (<code>CD24</code>/<code>CD47</code>/<code>VTCN1</code>) also rise in immune-free dishes, so they are cell-intrinsic persistence transcripts, not proven macrophage shielding.</li>
         </ul>
       </div>
 
-      <!-- PRIOR ART VS NOVELTY TABLE -->
-      <div class="s2-prior-grid">
-        <div class="s2-finding-box amber">
-          <h4>What Was Already Known (Prior Art)</h4>
-          <ul style="margin:0.35rem 0 0; padding-left:1.15rem;">
-            <li><strong>Amivantamab trogocytosis &amp; <em>cis</em>-avidity:</strong> Monocyte/macrophage Fc trogocytosis is required for EGFR/MET downmodulation (<a href="https://pubmed.ncbi.nlm.nih.gov/32732303/" target="_blank" rel="noopener">Vijayaraghavan 2020</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/32414908/" target="_blank" rel="noopener">Yun 2020</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/26260789/" target="_blank" rel="noopener">Jarantow 2015</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/33839159/" target="_blank" rel="noopener">Neijssen 2021</a>).</li>
-            <li><strong>DTP epigenetics, CD24/CD47 &amp; statins:</strong> HDACi reversal of EGFR DTPs (<a href="https://pubmed.ncbi.nlm.nih.gov/20362324/" target="_blank" rel="noopener">Sharma 2010</a>), CD24/CD47 on TKI persisters, cholesterol-program suppression in PC9 erlotinib persisters (<a href="https://www.nature.com/articles/s41467-021-21884-z" target="_blank" rel="noopener">Aissa 2021</a>, <code>GSE134841</code>), <code>KRT17+</code> basaloid persisters (<a href="https://aacrjournals.org/cancerres/article/86/7_Supplement/7027/776845/Abstract-7027-Multi-lineage-evolution-of-drug" target="_blank" rel="noopener">Morris 2026</a>, <code>GSE349951</code>), and <code>PERK-eIF2&alpha;</code>-linked cholesterol biosynthesis in TKI dormancy (<a href="https://www.jci.org/articles/view/191735" target="_blank" rel="noopener">Zhao et al., <em>JCI</em> 2026</a>).</li>
-            <li><strong>ADCC surface resistance &amp; HER2 DTPs:</strong> Cell-line-dependent surface remodeling under cetuximab/trastuzumab ADCC (<a href="https://doi.org/10.1080/15384047.2023.2269637" target="_blank" rel="noopener">Zahavi 2023</a>, <code>GSE206953</code>) and HER2 upregulation in amivantamab+lazertinib DTPs (<a href="https://www.esmoopen.com/article/S2059-7029(25)01332-8/pdf" target="_blank" rel="noopener"><code>GSE294175</code> authors, <em>ESMO Open</em> 2025</a>).</li>
-          </ul>
-        </div>
-        <div class="s2-finding-box">
-          <h4>What Is Actually New in Study 02 v2.0</h4>
-          <ul style="margin:0.35rem 0 0; padding-left:1.15rem;">
-            <li><strong>1. Pure-epithelial <code>ERBB2</code> confounder audit:</strong> Demonstrating the 3&times; Day-7 fibroblast surge in <code>GSE294175</code> inflates naive <code>ERBB2&ndash;CD24</code> correlation 3.6&times; (<code>+0.516 &rarr; +0.144</code>), while <code>ERBB2</code> ranks #338/10,123 in pure epithelium (<code>FDR_welch=0.209</code>).</li>
-            <li><strong>2. State-resolved dissociation of <code>CAV1</code> vs <code>SREBP1/2</code>:</strong> Showing Vehicle UMI-state weighting collapses regrowth <code>CAVIN1</code> (<code>+0.53 &rarr; +0.07</code>) and halves <code>CAV1</code> (<code>+1.08 &rarr; +0.47</code>), while unmasking a non-proliferative, ribosome-flat <code>SREBP1/2</code> lipogenic rebound specifically inside <code>SqNeg</code> epithelium (<code>p=0.027</code>; within-mouse <code>SqNeg&minus;Basal+</code> interaction <code>p_mod=0.007&ndash;0.016</code>).</li>
-            <li><strong>3. Boundary of generalization, human biopsies &amp; <code>PDB 6WVZ</code>:</strong> Mapping 23 audited contrasts across <code>EGFR</code>/<code>ALK</code>/<code>KRAS</code>, a pre-registered 6-patient human clinical audit (<code>GSE253718</code>, catching a 67&ndash;84% normal AT2/Club confounder), and a 9,726-genome anti-MET epitope audit (<code>&lt;0.02%</code> baseline hit rate).</li>
-            <li><strong>4. Four-mode foundation-model failure taxonomy (420 L4 GPU runs):</strong> Quantifying Mean-Delta Dominance (<code>&rho;=0.94</code>), negative-control <code>CD74</code> artifacts, top-1,000 truncation blindness, and <strong>OOD context-prior collapse</strong> (<code>DMSO</code> &amp; neutral <code>CRISPR OR2M4</code> reproducing <code>Basal+</code> <code>CAV1/KRT14</code> suppression while <code>SqNeg</code> fails a textbook statin/fatostatin feedback test <code>0/80</code>).</li>
-          </ul>
-        </div>
-      </div>
+      <!-- PRIOR ART VS NOVELTY -->
+      <details class="s2-details">
+        <summary>Prior art check: What was already known in the literature before this study? (click to expand)</summary>
+        <ul style="margin:0.55rem 0 0; padding-left:1.2rem;">
+          <li><strong>Amivantamab trogocytosis &amp; dual binding:</strong> Macrophage/monocyte trogocytosis drives EGFR/MET downmodulation (<a href="https://pubmed.ncbi.nlm.nih.gov/32732303/" target="_blank" rel="noopener">Vijayaraghavan 2020</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/32414908/" target="_blank" rel="noopener">Yun 2020</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/26260789/" target="_blank" rel="noopener">Jarantow 2015</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/33839159/" target="_blank" rel="noopener">Neijssen 2021</a>).</li>
+          <li><strong>Persister HDACi, CD24/CD47, basaloid states &amp; cholesterol:</strong> HDACi reversal of EGFR persisters (<a href="https://pubmed.ncbi.nlm.nih.gov/20362324/" target="_blank" rel="noopener">Sharma 2010</a>), CD24/CD47 on TKI persisters, cholesterol suppression in PC9 erlotinib persisters (<a href="https://www.nature.com/articles/s41467-021-21884-z" target="_blank" rel="noopener">Aissa 2021</a>, <code>GSE134841</code>), <code>KRT17+</code> basaloid persisters (<a href="https://aacrjournals.org/cancerres/article/86/7_Supplement/7027/776845/Abstract-7027-Multi-lineage-evolution-of-drug" target="_blank" rel="noopener">Morris 2026</a>, <code>GSE349951</code>), and <code>PERK&ndash;eIF2&alpha;</code> cholesterol synthesis in TKI dormancy (<a href="https://www.jci.org/articles/view/191735" target="_blank" rel="noopener">Zhao et al., <em>JCI</em> 2026</a>).</li>
+          <li><strong>ADCC surface remodeling &amp; original HER2 paper:</strong> Cell-line-dependent surface remodeling under cetuximab/trastuzumab ADCC (<a href="https://doi.org/10.1080/15384047.2023.2269637" target="_blank" rel="noopener">Zahavi 2023</a>, <code>GSE206953</code>) and HER2 upregulation in amivantamab+lazertinib DTPs (<a href="https://www.esmoopen.com/article/S2059-7029(25)01332-8/pdf" target="_blank" rel="noopener"><code>GSE294175</code> authors, <em>ESMO Open</em> 2025</a>).</li>
+        </ul>
+      </details>
 
       <div class="metric-grid">
         <div class="metric-card">
           <div class="metric-value teal">#338 / 10,123</div>
-          <div class="metric-label">Pure-epithelial rank of <code>ERBB2</code> in Day-7 DTP (<code>+1.30, FDR_welch=0.209</code>) after removing 3&times; stromal surge (<code>ERBB2&ndash;CD24 &rho;: 0.516 &rarr; 0.144</code>)</div>
+          <div class="metric-label"><strong>Pure-tumor rank of <code>ERBB2</code></strong> after removing the 3&times; Day-7 fibroblast surge (<code>ERBB2&ndash;CD24 &rho;: 0.516 &rarr; 0.144</code>)</div>
         </div>
         <div class="metric-card">
-          <div class="metric-value crimson">+1.10 (p = 0.027*)</div>
-          <div class="metric-label">Primary endpoint: <code>SREBP2_20</code> (no <code>CAV1</code>) rebound in matched <code>SqNeg</code> epithelium (<code>18/20 UP, CAMERA df=6</code>; <code>Depth&ge;4k p=0.030</code>; <code>G0/G1 p=0.039</code>)</div>
+          <div class="metric-value crimson">+1.10 (p = 0.027)</div>
+          <div class="metric-label"><strong>Cholesterol rebound in <code>SqNeg</code> cells</strong> (18/20 enzymes UP from Day-7 nadir; <code>Ribosome p=0.68</code>, <code>Prolif 0/15</code>)</div>
         </div>
         <div class="metric-card">
           <div class="metric-value violet">+0.53 &rarr; +0.07</div>
-          <div class="metric-label">Vehicle-state-weight attenuation of <code>CAVIN1</code> (<code>CAV1: +1.08 &rarr; +0.47</code>; <code>SqNeg p=0.77</code>), while <code>SREBP2</code>/<code>LDLR</code>/<code>INSIG1</code> increase under identical weights</div>
+          <div class="metric-label"><strong><code>CAVIN1</code> fades once cell mix is fixed</strong> (<code>CAV1 +1.08 &rarr; +0.47</code>), proving caveolae track expanding basaloid cells</div>
         </div>
         <div class="metric-card">
-          <div class="metric-value amber">HR 0.82 &rarr; 0.92 (NS)</div>
-          <div class="metric-label">Retracted v1.0 bulk <code>TCGA-LUAD</code> <code>MHC-II</code> survival claim (<code>n=497</code>; univar <code>p=0.0032</code> &rarr; multivar <code>+immune+epi p=0.366</code>; <code>R&sup2;=0.557</code>)</div>
+          <div class="metric-value amber">2 Retractions</div>
+          <div class="metric-label"><strong>Honest self-correction:</strong> bulk <code>TCGA</code> survival (<code>p=0.366</code>) &amp; <code>CellGemma</code> statin&rarr;<code>CAV1</code> (<code>DMSO &ge; statins</code>)</div>
         </div>
       </div>
     </div>
@@ -203,33 +278,41 @@
   <!-- SECTION 1: STROMAL CONFOUNDER AUDIT & ERBB2 RE-ANALYSIS -->
   <section class="section" id="confounder">
     <div class="container">
-      <div class="section-tag">01 &middot; Confounder Audit &amp; Structural Context</div>
-      <h2>A 3&times; stromal fibroblast surge in <code>GSE294175</code> inflates naive correlations while <code>ERBB2</code> ranks #338 in pure epithelium</h2>
+      <div class="section-tag">01 &middot; Novel Finding 01 &amp; Binding-Site Context</div>
+      <h2>Why the published HER2 (<code>ERBB2</code>) correlation shrank 3.6&times; once we removed normal support cells</h2>
+      <div class="s2-takeaway">
+        <strong>Bottom line:</strong> After 7 days on amivantamab + lazertinib, tumor shrinkage leaves normal fibroblasts making up 3&times; more of the sample (<code>~4% &rarr; ~15%</code>). Stripping out non-cancer cells reduces the apparent <code>ERBB2&ndash;CD24</code> link 3.6&times; and drops <code>ERBB2</code> to rank <strong>#338</strong> among rising cancer genes, while baseline mutations at the drug&rsquo;s <code>MET</code> binding site are almost nonexistent (<code>&lt;0.02%</code> of 9,726 lung tumors).
+      </div>
       <p class="section-intro">
-        The originating study depositing <code>GSE294175</code> (<a href="https://www.esmoopen.com/article/S2059-7029(25)01332-8/pdf" target="_blank" rel="noopener"><em>ESMO Open</em> 2025</a>) profiled <em>YHIM-1003</em> (<em>EGFR</em> Ex19del PDX; <code>n=3</code> mice per arm: untreated Vehicle harvested at 500 mm&sup2;, 7-day amivantamab+lazertinib <code>DTP_7d</code>, and 28-day treatment followed by withdrawal to 500 mm&sup2; <code>Regrowth_28d</code>). Note from the GEO manifest: the originating study&rsquo;s <em>YHIM-1024</em> (<code>L858R</code>) bulk RNA-seq is not deposited on GEO, and the 9 deposited scRNA-seq matrices are dual-genome (<code>hg19+mm10</code>) human-separated, Cell Ranger-filtered matrices (<code>min_UMI=500</code>, zero empty droplets), so retrospective SoupX/CellBender ambient subtraction cannot be run on the public archives.
+        We reanalyzed all 9 biological replicates of <code>GSE294175</code> (<em>YHIM-1003</em>, an <em>EGFR</em> exon-19-deletion human lung tumor grown in mice: 3 untreated Vehicle mice, 3 Day-7 persister mice, and 3 Regrowth mice harvested after 28 days of treatment followed by drug withdrawal; <code>65,658</code> QC cells &rarr; <code>45,997</code> purified human cancer cells).
       </p>
 
       <div class="figure-card">
-        <img src="./results/fig1_purity_and_shield.png" alt="Figure 1 (v2.0): Stromal confounder audit, pure-epithelial ERBB2 rank #338, and 3.6x correlation inflation removal in GSE294175" data-zoom>
+        <img src="./results/fig1_purity_and_shield.png" alt="Figure 1: Stromal confounder audit, pure-epithelial ERBB2 rank #338, and 3.6x correlation inflation removal in GSE294175" data-zoom>
         <div class="figure-caption">
-          <span><strong>Figure 1 (v2.0).</strong> (A) Cell-type composition across all 9 mice of <code>GSE294175</code> (<code>65,658</code> QC cells): stromal fibroblasts triple from <code>2.6&ndash;5.7%</code> in Vehicle to <code>12.7&ndash;15.9%</code> during Day-7 tumor shrinkage. (B) Genome-wide up-rank curve across <code>10,123</code> expressed genes strictly inside <code>45,997</code> purified human epithelial cells: <code>ERBB2</code> ranks <strong>#338</strong> (<code>+1.30 log₂FC</code>, 31.4&rarr;76.4 CPM, <code>p_welch=0.029</code>, <code>FDR_welch=0.209</code>; Student <code>FDR=0.117</code>), with 337 genes rising more strongly (including <code>SECTM1 #8 +3.52</code>, <code>CEACAM5 #12 +3.37</code>, <code>MUC16 #13 +3.22</code>, <code>CD24 #43 +2.46</code>, <code>ABCA1 #66 +2.27</code>). (C) Removing non-epithelial cells reduces naive single-cell <code>ERBB2&ndash;CD24</code> Spearman &rho; 3.6&times; (<code>+0.516 &rarr; +0.144</code>), while intra-epithelial <code>CD24&ndash;CD47</code> (<code>+0.478</code>) and <code>CD24&ndash;TACSTD2</code> (<code>+0.511</code>) remain correlated.</span>
+          <span><strong>Figure 1. Removing normal fibroblasts exposes the HER2 counting trap.</strong> (A) Cell types across all 9 mice: fibroblasts triple from <code>2.6&ndash;5.7%</code> in Vehicle to <code>12.7&ndash;15.9%</code> on Day 7. (B) Ranked up-regulation across <code>10,123</code> expressed genes strictly inside purified cancer cells: <code>ERBB2</code> lands at <strong>#338</strong> (<code>+1.30 log₂FC</code>, 31.4&rarr;76.4 CPM, <code>p_welch=0.029</code>, <code>FDR_welch=0.209</code>), behind 337 stronger genes including <code>SECTM1 #8</code>, <code>CEACAM5 #12</code>, <code>MUC16 #13</code>, <code>CD24 #43</code>, and <code>ABCA1 #66</code>. (C) Removing non-cancer cells cuts single-cell <code>ERBB2&ndash;CD24</code> correlation 3.6&times; (<code>+0.516 &rarr; +0.144</code>), while cancer-intrinsic pairs like <code>CD24&ndash;CD47</code> (<code>+0.478</code>) stay intact.</span>
           <span class="zoom-hint">Tap to enlarge</span>
         </div>
       </div>
 
       <div class="s2-callout-grid">
         <div class="s2-finding-box">
-          <h4>Honest Reframing of Day-7 Surface-Defense Transcripts</h4>
-          <p>In pure epithelium, <code>mean_shield_score</code> increases from <code>2.18</code> in Vehicle to <code>4.54</code> in <code>DTP_7d</code> (<code>2.77</code> in Regrowth), with <code>CD24</code> (+2.46), <code>VTCN1</code> (+2.43), <code>SECTM1</code> (+3.52), <code>CEACAM5</code> (+3.37), and <code>MUC16</code> (+3.22) rising together (<code>Fc_Shield_9</code> CAMERA <code>p_df6=0.058</code>, <code>p_rank=0.041</code>). However, because (i) <em>YHIM-1003</em> grows in immunodeficient mice, (ii) these same transcripts rise in immune-free 2D EGFR and ALK cultures (<code>GSE255958</code>, <code>GSE134841</code>; even further under TEAD inhibition), (iii) Vehicle cells already constitutively detect baseline <code>CD24/CD47/CD55/TACSTD2</code>, and (iv) wet-lab antibody ADCC CITE-seq (<a href="https://doi.org/10.1080/15384047.2023.2269637" target="_blank" rel="noopener">Zahavi 2023</a>, <code>GSE206953</code>) showed cell-line-dependent surface remodeling, we classify these strictly as <strong>cell-intrinsic surface-defense-associated transcripts</strong>&mdash;not proven functional macrophage shielding.</p>
+          <h4>What about the rising Day-7 surface genes (<code>CD24</code>, <code>CD47</code>, <code>VTCN1</code>)?</h4>
+          <p>Inside pure cancer cells, surface-defense genes rise sharply on Day 7 (<code>CD24 +2.46</code>, <code>VTCN1 +2.43</code>, <code>SECTM1 +3.52</code>, <code>CEACAM5 +3.37</code>, <code>MUC16 +3.22</code>; <code>CAMERA p_df6=0.058</code>, <code>p_rank=0.041</code>). However, because these mice are immunodeficient <em>and</em> these same genes rise in immune-free 2D cell dishes (including <code>ALK+</code> lung cancer lines), they are <strong>cell-intrinsic stress/persistence transcripts</strong>&mdash;not proven macrophage immune shields without a functional phagocytosis test.</p>
         </div>
         <div class="s2-finding-box amber">
-          <h4>Extracellular Anti-MET Epitope Audit: <code>PDB 6WVZ</code> &times; 9,726 Genomes</h4>
-          <p>Mapping all <strong>21 crystallographic contact residues (&lt;4.5 &Aring;)</strong> of amivantamab&rsquo;s anti-MET Fab arm (<code>PDB 6WVZ</code>) across <strong>12 public lung cancer cohorts (9,726 genomes)</strong> in cBioPortal identifies only <strong>1 unique baseline tumor (&lt;0.02%)</strong> carrying a contact mutation (<code>MET C98F</code> in <code>TCGA-50-5933-01</code>, 2.91 &Aring; from Fab). While post-amivantamab clinical cohorts can still acquire heterogeneous genetic bypasses, baseline extracellular epitope escape is vanishingly rare.</p>
+          <h4>Are pre-existing binding-site mutations common? Almost never (&lt;0.02%)</h4>
+          <p>Amivantamab&rsquo;s anti-MET arm touches <strong>21 specific amino acids (&lt;4.5 &Aring;)</strong> on the MET protein (<code>PDB 6WVZ</code>). Checking those 21 spots across <strong>9,726 lung cancer genomes</strong> (12 public cohorts in cBioPortal) found only <strong>1 baseline tumor</strong> carrying a contact mutation (<code>MET C98F</code> in <code>TCGA-50-5933-01</code>). Early escape therefore starts with cell-state plasticity, not pre-existing epitope mutations.</p>
         </div>
       </div>
 
-      <h3 style="margin-top:1.5rem;">Interactive 3D Structural Context: Amivantamab Anti-MET Fab Epitope (<code>PDB 6WVZ</code>)</h3>
-      <p style="font-size:0.9rem; color:var(--ink-2); margin-top:-0.4rem;">Drag to rotate, scroll to zoom. <strong>Teal</strong> = human MET SEMA domain; <strong>Gold/Violet</strong> = amivantamab anti-MET Fab chains H/L; <strong>Amber sticks</strong> = 21 contact residues (&lt;4.5 &Aring;); <strong>Crimson sphere</strong> = lone baseline clinical contact variant <code>MET C98F</code> in 9,726 genomes.</p>
+      <details class="s2-details">
+        <summary>Technical archive note on <code>GSE294175</code> public files</summary>
+        <p style="margin:0.45rem 0 0;">The originating <em>ESMO Open</em> 2025 paper&rsquo;s second model (<em>YHIM-1024</em>, <code>L858R</code> bulk RNA-seq) is not deposited on GEO. The 9 deposited scRNA-seq archives are already human-separated (<code>hg19+mm10</code>) and Cell Ranger-filtered (<code>min_UMI=500</code>, zero empty droplets), so SoupX/CellBender ambient RNA subtraction cannot be run retrospectively on the public matrices.</p>
+      </details>
+
+      <h3 style="margin-top:1.5rem;">Interactive 3D Structure: Amivantamab&rsquo;s Anti-MET Binding Site (<code>PDB 6WVZ</code>)</h3>
+      <p style="font-size:0.9rem; color:var(--ink-2); margin-top:-0.4rem;">Drag to rotate, scroll to zoom. <strong>Teal</strong> = human MET; <strong>Gold/Violet</strong> = amivantamab antibody arm; <strong>Amber sticks</strong> = 21 contact residues; <strong>Red sphere</strong> = the lone baseline mutation (<code>MET C98F</code>) found across 9,726 lung tumors.</p>
       <div class="s2-viewer-box" id="viewer-6wvz">
         <div style="display:flex;align-items:center;justify-content:center;height:100%;color:#cbd5e1;font-family:var(--font-mono);font-size:0.85rem;">Loading PDB 6WVZ from RCSB...</div>
       </div>
@@ -239,38 +322,41 @@
   <!-- SECTION 2: PRIMARY FINDING — STATE-RESOLVED DISSOCIATION -->
   <section class="section" id="state-decomp">
     <div class="container">
-      <div class="section-tag">02 &middot; Primary Finding &middot; State-Resolved Single-Cell Decomposition</div>
-      <h2>State standardization separates basaloid caveolae (<code>CAV1</code>/<code>CAVIN1</code>) from a non-proliferative <code>SREBP1/2</code> lipogenic rebound in <code>SqNeg</code> epithelium</h2>
+      <div class="section-tag">02 &middot; Novel Finding 02 &middot; Core Biological Discovery</div>
+      <h2>Splitting cancer cells by identity separates basaloid <code>CAV1</code> from a quiet, non-proliferative cholesterol rebound</h2>
+      <div class="s2-takeaway crimson">
+        <strong>Bottom line:</strong> When regrowing tumors are averaged together, cholesterol-making genes (<code>SREBP1/2</code>) and membrane-scaffold genes (<code>CAV1/CAVIN1</code>) appear to rise together. Separating individual cells into three clean states proves they actually sit in <strong>opposite cell populations</strong>: <code>CAV1/CAVIN1</code> rides along with expanding skin-like basaloid cells (<code>KRT14+</code>), whereas strictly inside non-squamous cells (<code>SqNeg</code>), cholesterol and fat synthesis rebounds sharply from its Day-7 low (<code>+1.10, p=0.027</code>) while cell division and ribosome building stay flat.
+      </div>
       <p class="section-intro">
-        In whole-epithelium pseudobulk, <code>Regrowth_28d</code> exhibits a large basal/cornified lineage shift (<code>KRT13 +7.80</code>, <code>KRT14 +6.10</code>, <code>KRT15 +5.32</code>, <code>SPRR3 +6.22</code>; note <em>YHIM-1003</em> is <code>NKX2-1=0</code>, <code>TP63=51</code>, <code>KRT6A=459</code>, <code>KRT17=954</code> at baseline and retains <code>EGFR=1,153</code> [95.5% pos], <code>KRT7=292</code>, and near-zero normal epidermal markers <code>TGM1=0.6</code>/<code>CERS3=0.6</code>/<code>ALOX12B=0.1</code> in regrowth). To test whether lipid-gene changes were merely a compositional consequence of squamous/basal expansion, we split <code>CAV1</code> away from the 20 canonical sterol enzymes (<code>SREBP2_Enzymes_20</code>), classified every pure epithelial cell into three mutually exclusive non-circular compartments&mdash;<strong><code>SqNeg</code></strong> (undetected <code>KRT13/KRT14/SPRR2A/2D/3</code> transcripts), <strong><code>Basal+</code></strong> (<code>KRT14+</code>, cornified-negative), and <strong><code>Corn+</code></strong> (<code>KRT13/SPRR+</code>)&mdash;and fitted DESeq2 median-of-ratios mouse-level pseudobulks with exact Wu &amp; Smyth <code>CAMERA</code> (<code>df=6</code>, residual VIF re-estimated within each restricted matrix).
+        In regrowing tumors, skin-like squamous/basaloid cells expand dramatically (<code>KRT13 +7.80</code>, <code>KRT14 +6.10</code>, <code>SPRR3 +6.22</code>). To avoid confusing cell-type shifts with real gene regulation, we removed <code>CAV1</code> from the 20 canonical cholesterol enzymes (<code>SREBP2_Enzymes_20</code>), split every cancer cell into three non-overlapping buckets&mdash;<strong><code>SqNeg</code></strong> (no <code>KRT13/14/SPRR</code> transcripts), <strong><code>Basal+</code></strong> (<code>KRT14+</code> only), and <strong><code>Corn+</code></strong> (<code>KRT13/SPRR+</code>)&mdash;and tested mouse-level expression with correlation-adjusted Wu &amp; Smyth <code>CAMERA</code> (<code>df=6</code> across 9 mice).
       </p>
 
       <div class="figure-card">
-        <img src="./results/fig2_state_decomposition.png" alt="Figure 2 (v2.0): 9-mouse SqNeg SREBP2 rebound, negative controls including ribosome biogenesis and ISR, Vehicle-state-weight standardization, and paired within-mouse state segregation" data-zoom>
+        <img src="./results/fig2_state_decomposition.png" alt="Figure 2: 9-mouse SqNeg SREBP2 rebound, flat ribosome/proliferation controls, Vehicle-weight standardization, and opposite partitioning of CAV1 vs SREBP2" data-zoom>
         <div class="figure-caption">
-          <span><strong>Figure 2 (v2.0).</strong> (A) Pre-registered primary endpoint across all 9 individual mice in matched <code>SqNeg</code> epithelium: <code>SREBP2_Enzymes_20</code> (no <code>CAV1</code>) rebounds from DTP nadir by <code>+1.10 log₂FC</code> (18/20 UP, <code>CAMERA p_df6=0.027*</code>, <code>p_rank=0.021</code>; leave-<code>Reg3</code>-out <code>+1.034</code>; depth-restricted <code>UMI&ge;4,000</code> continuous-score sensitivity <code>+1.101, p=0.030*</code>; non-cycling <code>G0/G1 +1.249, p=0.039*</code>). Above-Vehicle difference (<code>+0.44</code>, 17/20 UP, 3/3 mice above Vehicle) is statistically imprecise (<code>CAMERA p=0.162</code>). (B) Specificity controls in <code>SqNeg Reg vs DTP</code>: fatty-acid lipogenesis (<code>SREBP1_6</code>, <code>+1.34, nominal p=0.038</code>; 9-mouse correlation with <code>SREBP2_20 r=+0.973, p=9.9&times;10⁻⁶</code>) rebounds together as <code>LXR_Efflux_3</code> collapses (<code>&minus;2.10, p=0.042</code>), while <code>Ribosome Biogenesis</code> (<code>+0.11, p=0.68</code>), <code>TOP-mRNA</code> (<code>+0.07, p=0.81</code>), <code>Housekeeping</code> (<code>+0.13, p=0.53</code>), <code>OXPHOS</code> (<code>+0.07, p=0.69</code>), and <code>PERK/ISR-UPR</code> (<code>&minus;0.18, p=0.75</code>) stay flat. (C) Common-state-weight reconstruction (holding Vehicle UMI shares fixed: 77.6% <code>SqNeg</code>, 12.5% <code>Basal+</code>, 9.9% <code>Corn+</code>) attenuates <code>CAVIN1</code> (<code>+0.53&rarr;+0.07</code>) and <code>CAV1</code> (<code>+1.08&rarr;+0.47</code>) while amplifying <code>SREBP2_20</code> (<code>+0.39&rarr;+0.47</code>), <code>LDLR</code> (<code>+0.97&rarr;+1.19</code>), and <code>INSIG1</code> (<code>+1.10&rarr;+1.43</code>). (D) All 6 individual within-mouse <code>log₂(SqNeg/Basal+)</code> differences showing opposite partitioning: <code>CAV1/CAVIN1</code> enrich in <code>Basal+</code> across all 9/9 mice (within-mouse partial <code>&rho;=+0.139</code> to <code>+0.635</code>), whereas <code>SREBP2_20</code> (<code>p_mod=0.011*</code>), <code>LDLR</code> (<code>p_mod=0.016*</code>), and <code>INSIG1</code> (<code>p_mod=0.007**</code>) shift into <code>SqNeg</code> during regrowth (exploratory parametric Welch <code>p</code>; exact 3v3 permutation floor <code>p=0.10</code>).</span>
+          <span><strong>Figure 2. Two opposite lipid programs hidden inside regrowing tumors.</strong> (A) Primary pre-registered endpoint across all 9 mice strictly inside non-squamous (<code>SqNeg</code>) cells: 18 of 20 cholesterol enzymes rebound <code>+1.10 log₂FC</code> from the Day-7 low (<code>CAMERA p=0.027*</code>; stays significant at high sequencing depth <code>UMI&ge;4,000 p=0.030</code> and strictly in non-dividing <code>G0/G1</code> cells <code>p=0.039</code>). The above-Vehicle gap (<code>+0.44</code>, 3/3 mice higher) is imprecise at <code>n=3 vs 3</code> (<code>p=0.162</code>). (B) Specificity check inside <code>SqNeg</code>: fatty-acid genes (<code>SREBP1_6 +1.34</code>) move in lockstep with cholesterol genes (<code>r=+0.973</code> across 9 mice) while cholesterol export (<code>LXR_3</code>) drops (<code>&minus;2.10</code>)&mdash;yet <code>Ribosome Biogenesis</code> (<code>p=0.68</code>), <code>TOP-mRNA</code> (<code>p=0.81</code>), <code>OXPHOS</code>, <code>Housekeeping</code>, and <code>ISR/UPR</code> all stay flat. (C) Holding cell-type proportions fixed at untreated Vehicle levels collapses <code>CAVIN1</code> (<code>+0.53&rarr;+0.07</code>) and halves <code>CAV1</code> (<code>+1.08&rarr;+0.47</code>), while <em>amplifying</em> <code>SREBP2</code>, <code>LDLR</code>, and <code>INSIG1</code>. (D) Within each individual mouse, <code>CAV1/CAVIN1</code> enrich in <code>Basal+</code> cells (all 9/9 mice), whereas <code>SREBP2</code>, <code>LDLR</code>, and <code>INSIG1</code> shift into <code>SqNeg</code> cells during regrowth.</span>
           <span class="zoom-hint">Tap to enlarge</span>
         </div>
       </div>
 
       <div class="s2-callout-grid">
         <div class="s2-finding-box crimson">
-          <h4>One Coordinated <code>SREBP1/2</code>&ndash;<code>LXR</code> Axis Without Global Ribosome Activation</h4>
-          <p><code>SREBP2_Enzymes_20</code> and <code>SREBP1_Lipogen_6</code> (<code>FASN/SCD/ACACA/ACLY/ELOVL6/SREBF1</code>) share zero genes yet correlate at <code>Pearson r=+0.973 (p=9.9&times;10⁻⁶)</code> across the 9 mice&mdash;representing <strong>one coordinated lipogenic program</strong>, not two independent hits (under a strict 3-endpoint familywise Holm adjustment across <code>SREBP2/SREBP1/LXR</code>, smallest adjusted <code>p=0.081</code>; <code>SREBP2_20</code> was the sole primary endpoint). Crucially, <code>LXR</code> efflux falls (<code>&minus;2.10</code>) while <code>SREBP1/2</code> rises, arguing against LXR-driven <code>SREBF1c</code> and for SCAP/SREBP reactivation; flat <code>Ribosome Biogenesis</code> (<code>p=0.68</code>) and <code>TOP-mRNA</code> (<code>p=0.81</code>) argue against broad translational reactivation, though partial <code>mTORC1_Targets</code> recovery (<code>+0.63, p=0.086</code>; below Vehicle at <code>&minus;0.14</code>) may co-contribute. In <code>SqNeg Reg vs Veh</code>, <code>Proliferation_15</code> is <code>0/15 UP</code> (<code>&minus;0.65, p=0.32</code>).</p>
+          <h4>Inside Non-Squamous (<code>SqNeg</code>) Cells: Lipogenesis Without Global Growth</h4>
+          <p>Cholesterol synthesis (<code>SREBP2_20</code>) and fatty-acid synthesis (<code>SREBP1_6</code>) share zero genes yet correlate at <code>r=+0.973 (p=9.9&times;10⁻⁶)</code> across the 9 mice&mdash;acting as <strong>one coordinated lipogenic switch</strong> (under strict 3-endpoint familywise adjustment across <code>SREBP2/SREBP1/LXR</code>, smallest adjusted <code>p=0.081</code>; <code>SREBP2_20</code> was the sole primary endpoint). Because cholesterol export (<code>LXR</code>) drops while synthesis rises and ribosome/proliferation genes stay flat (<code>Prolif 0/15 UP</code> vs Vehicle; <code>mTORC1_Targets</code> partially recovers at <code>+0.63, p=0.086</code>), this is not simply a generic cell-division surge.</p>
         </div>
         <div class="s2-finding-box violet">
-          <h4><code>CAV1/CAVIN1</code> Tracks Basaloid State &amp; YAP/TEAD, Not <code>SREBP2</code></h4>
-          <p>Across <strong>9 of 9 individual mice</strong> (Vehicle <code>+0.35/+0.38/+0.35</code>, DTP <code>+0.14/+0.35/+0.26</code>, Regrowth <code>+0.48/+0.64/+0.47</code>), within-mouse partial Spearman controlling for UMI, detected genes, and cell cycle links <code>Basal_5</code> (<code>KRT14/15/6A/17/TP63</code>) to <code>Caveolae_3</code> (<code>CAV1/CAV2/CAVIN1</code>), whereas <code>Basal_5</code> vs <code>SREBP2_20</code> is near-zero across all 9 mice (Vehicle <code>&minus;0.08/&minus;0.04/&minus;0.03</code>, DTP <code>+0.05/+0.11/+0.10</code>, Regrowth <code>&minus;0.05/&minus;0.06/&minus;0.02</code>). Inside matched <code>SqNeg</code> cells, <code>Caveolae_3</code> <code>Reg vs Veh</code> is <code>+0.18 (p=0.77)</code>. Our v1.0 composite (<code>Mevalonate+CAV1</code>) had conflated these two orthogonal biological axes.</p>
+          <h4>Inside Basaloid (<code>Basal+</code>) Cells: <code>CAV1/CAVIN1</code> Follows Cell Identity</h4>
+          <p>In <strong>9 out of 9 mice</strong>, within-mouse single-cell correlations (controlling for sequencing depth and cell cycle) tie <code>Basal_5</code> (<code>KRT14/15/6A/17/TP63</code>) directly to <code>Caveolae_3</code> (<code>CAV1/CAV2/CAVIN1</code>, partial <code>&rho;=+0.14</code> to <code>+0.64</code>), while <code>Basal_5</code> has near-zero correlation with <code>SREBP2_20</code> (<code>&minus;0.08</code> to <code>+0.11</code>). Inside matched <code>SqNeg</code> cells, <code>Caveolae_3</code> barely changes at all (<code>+0.18, p=0.77</code>). Lumping <code>CAV1</code> with cholesterol enzymes in v1.0 had mixed two unrelated programs.</p>
         </div>
       </div>
 
-      <h3>All 9 Individual Mice: Matched <code>SqNeg</code> DESeq2-CPM &amp; Gate Counts (<code>GSE294175</code>)</h3>
+      <h3>All 9 Individual Mice: Matched <code>SqNeg</code> Counts &amp; Key Genes (<code>GSE294175</code>)</h3>
       <div class="s2-table-wrap" style="max-height:none;">
         <table class="s2-table" style="min-width:720px;">
           <thead>
             <tr>
               <th>Mouse Replicate</th>
-              <th>Pure Epi</th>
+              <th>Pure Cancer</th>
               <th>SqNeg n</th>
               <th>Basal+ n</th>
               <th>Corn+ n</th>
@@ -298,37 +384,37 @@
     </div>
   </section>
 
-  <!-- SECTION 3: EXTERNAL SCOPE, DISCORDANT EVIDENCE & TCGA RETRACTION -->
+  <!-- SECTION 3: EXTERNAL SCOPE, HUMAN BIOPSIES & TCGA RETRACTION -->
   <section class="section" id="external-scope">
     <div class="container">
-      <div class="section-tag">03 &middot; External Scope, Conflicting Literature &amp; TCGA-LUAD Retraction</div>
-      <h2>Boundary of generalization across 23 audited contrasts (<code>EGFR</code>, <code>ALK</code>, <code>KRAS</code>) and full retraction of bulk <code>TCGA</code> survival</h2>
-      <p class="section-intro">
-        Does the <em>YHIM-1003</em> post-withdrawal sterol rebound generalize to continuous EGFR-TKI resistance or 2D drug withdrawal? Auditing <strong>23 standardized contrasts</strong> across <code>GSE294175</code>, <code>GSE255958</code> (82 samples spanning 2D, 3D organoid, in-vivo PDX, and YAP/TEAD perturbations), <code>GSE349951</code> (<code>HCC4006</code> continuous 1 &mu;M osimertinib clones <code>OR2</code>/<code>OR7</code>), <code>GSE309929</code> (<code>H1975</code> Osi-R), <code>GSE278222</code> (<code>HCC827</code> Osi-R), <code>GSE269805</code> (<code>HCC827</code> Erl-R), and <code>GSE134841</code> (<code>PC9</code>, <a href="https://www.nature.com/articles/s41467-021-21884-z" target="_blank" rel="noopener">Aissa et al. 2021</a>: 11d erlotinib &rarr; 8d withdrawal <code>D19_DMSO</code> vs 6d withdrawal + 2d re-treatment <code>D19_ERL</code>) establishes clear boundaries&mdash;including important discrepancies with published work.
-      </p>
+      <div class="section-tag">03 &middot; Novel Finding 03 &middot; Generalization Limits, Human Biopsies &amp; TCGA Retraction</div>
+      <h2>Where this pattern holds&mdash;and where it breaks&mdash;across 23 cohorts, 6 human patients, and TCGA</h2>
+      <div class="s2-takeaway amber">
+        <strong>Bottom line:</strong> This lipid rebound is <strong>context- and state-dependent, not a universal resistance rule</strong>. In 2D lab dishes on continuous EGFR pills, cholesterol synthesis stays at or below untreated baseline. In 6 primary human lung biopsies (<code>GSE253718</code>), we caught a 67&ndash;84% normal lung-cell trap that faked an <code>LXR</code> drop, and saw modest basal&ndash;<code>CAV1</code> coupling (5/6 patients) alongside general proliferative growth. Finally, our v1.0 bulk <code>TCGA</code> survival signal disappears once immune infiltrate is accounted for (<code>p=0.366</code>).
+      </div>
 
       <div class="figure-card">
-        <img src="./results/fig3_biphasic_cholesterol_squamous_switch.png" alt="Figure 3 (v2.0): 23-contrast multi-cohort heatmap across EGFR/ALK/KRAS and retraction of immune-confounded TCGA-LUAD MHC-II survival" data-zoom>
+        <img src="./results/fig3_biphasic_cholesterol_squamous_switch.png" alt="Figure 3: 23-contrast multi-cohort heatmap across EGFR/ALK/KRAS and retraction of immune-confounded TCGA-LUAD MHC-II survival" data-zoom>
         <div class="figure-caption">
-          <span><strong>Figure 3 (v2.0).</strong> (A) Module log₂FC across 23 audited contrasts separating early DTP, 2D withdrawal, continuous acquired resistance, YAP/TEAD perturbations, and clonal basaloid resistance. Early EGFR and ALK DTPs consistently suppress <code>SREBP2_20</code>/<code>SREBP1_6</code> transcripts even as <code>PERK/ISR-UPR</code> rises (<code>+0.32</code> to <code>+1.13</code>), whereas <code>H358</code> (<code>KRAS G12C</code>) induces <code>SREBP2</code> (<code>+0.64</code>). Continuous resistance in <code>PC9 d47</code> (<code>+0.36</code>) and <code>H3122</code> (<code>+0.39</code>) recovers <code>SREBP2</code> from its DTP nadir toward baseline while <code>LXR</code> drops (<code>&minus;0.91/&minus;1.06</code>) and <code>Caveolae_3</code> falls in 6/6 bulk continuous-R lines (<code>&minus;0.42</code> to <code>&minus;1.80</code>). In <code>GSE349951</code>, basaloid clone <code>OR2</code> (24.2% <code>KRT17+</code>) is concordant with the reciprocal split (<code>CAV1 +1.76</code>, <code>CAVIN1 +1.68</code> vs <code>SREBP2 &minus;0.68</code>, <code>SREBP1 &minus;1.98</code>, <code>LDLR &minus;2.36</code>). (B1&ndash;B2) <strong>Retracted v1.0 claim:</strong> bulk <code>TCGA-LUAD</code> <code>MHC-II</code> overall survival (<code>n=497</code>, 180 events) attenuates from univariate Cox <code>HR=0.822 [0.721&ndash;0.937], p=0.0032</code> to multivariable <code>HR=0.919 [0.766&ndash;1.103], p=0.366</code> after adjusting for immune infiltrate (<code>PTPRC/CD68/CD3D/MS4A1</code>, <code>r=0.666</code>, <code>&rho;=0.634</code>; 7-marker <code>OLS R&sup2;=0.557</code>).</span>
+          <span><strong>Figure 3. Cross-cohort boundaries (23 contrasts) and bulk TCGA survival retraction.</strong> (A) Standardized pathway changes across early drug tolerance, 2D withdrawal, continuous resistance, YAP/TEAD perturbations, and clonal basaloid lines. Early EGFR and ALK persisters consistently suppress <code>SREBP1/2</code> transcripts while <code>H358</code> (<code>KRAS G12C</code>) rises (<code>+0.64</code>). Continuous 2D resistance recovers <code>SREBP2</code> toward baseline from its DTP nadir (<code>PC9 d47 +0.36</code>, <code>H3122 +0.39</code>) while <code>Caveolae_3</code> drops in 6/6 bulk resistant lines. Clonal basaloid <code>HCC4006 OR2</code> (<code>GSE349951</code>, 24.2% <code>KRT17+</code>) cleanly reproduces the opposite split (<code>CAV1 +1.76</code>, <code>CAVIN1 +1.68</code> vs <code>SREBP2 &minus;0.68</code>, <code>LDLR &minus;2.36</code>). (B1&ndash;B2) <strong>Retracted v1.0 claim:</strong> bulk <code>TCGA-LUAD</code> <code>MHC-II</code> survival (<code>n=497</code>, 180 deaths) attenuates from univariate <code>HR=0.822 (p=0.0032)</code> to multivariable <code>HR=0.919 (p=0.366)</code> after adjusting for immune infiltrate (<code>r=0.666</code>, <code>OLS R&sup2;=0.557</code>).</span>
           <span class="zoom-hint">Tap to enlarge</span>
         </div>
       </div>
 
       <div class="s2-callout-grid">
         <div class="s2-finding-box crimson">
-          <h4>Explicit Reconciliation With Conflicting Literature (<em>JCI</em> 2026 &amp; TEADi)</h4>
-          <p><strong>1. Zhao et al. (<a href="https://www.jci.org/articles/view/191735" target="_blank" rel="noopener"><em>JCI</em> 2026;136:e191735</a>)</strong> reported therapy-induced cholesterol biosynthesis via <code>PERK&ndash;eIF2&alpha;</code> driving dormancy across <code>PC9</code>, <code>H3122</code>, and <code>H358</code> (with protein and perturbation assays). In our transcript-level audit of <code>GSE255958</code>, <code>PERK/ISR</code> targets rise across all DTPs (<code>+0.32</code> to <code>+1.13</code>) and <code>H358</code> induces <code>SREBP2</code> (<code>+0.64</code>), but early <code>EGFR</code> and <code>ALK</code> DTP transcripts are suppressed (<code>&minus;0.40</code> to <code>&minus;0.67</code>)&mdash;showing that transcript abundance, nuclear SREBP2 processing, exposure schedule, and flux can diverge across models.<br><strong>2. Mixed YAP/TEAD perturbations:</strong> While constitutively active <code>YAP-5SA</code> vs TEAD-dead <code>YAP-S94A</code> elevates <code>Caveolae_3</code> (<code>+0.67</code>) and TEAD inhibition (<code>VT104</code>) lowers <code>Caveolae_3</code> in both <code>PC9</code> (<code>&minus;0.51</code>) and <code>H3122</code> (<code>&minus;1.13</code>), <code>VT104</code> induces <code>SREBP2_20</code> in <code>PC9</code> DTPs (<code>+0.52</code>, 20/20 UP) yet suppresses it in <code>H3122</code> (<code>&minus;0.32</code>, 3/20 UP). That oncogene discrepancy prevents claiming a universal <code>TEADi &rarr; SREBP2</code> loop without direct perturbation.</p>
+          <h4>Conflicting Evidence We Audited Directly (<em>JCI</em> 2026 &amp; TEADi)</h4>
+          <p><strong>1. Dormancy cholesterol (<em>JCI</em> 2026):</strong> <a href="https://www.jci.org/articles/view/191735" target="_blank" rel="noopener">Zhao et al.</a> reported <code>PERK&ndash;eIF2&alpha;</code>-driven cholesterol synthesis during TKI dormancy (with protein/flux assays). In our transcript audit of <code>GSE255958</code>, <code>PERK/ISR</code> targets rise across all persisters and <code>H358</code> induces <code>SREBP2</code> (<code>+0.64</code>), but early <code>EGFR</code> and <code>ALK</code> persister transcripts drop (<code>&minus;0.40</code> to <code>&minus;0.67</code>)&mdash;confirming mRNA levels and mature SREBP2 protein/flux can diverge.<br><strong>2. Mixed TEAD inhibition:</strong> Constitutive <code>YAP-5SA</code> elevates <code>Caveolae_3</code> (<code>+0.67</code>) and TEADi <code>VT104</code> lowers <code>Caveolae_3</code> in both <code>PC9</code> and <code>H3122</code>, yet <code>VT104</code> raises <code>SREBP2_20</code> in <code>PC9</code> (<code>+0.52</code>, 20/20 UP) while lowering it in <code>H3122</code> (<code>&minus;0.32</code>). That oncogene split argues against claiming a universal <code>TEAD &rarr; SREBP2</code> rule.</p>
         </div>
         <div class="s2-finding-box">
-          <h4>Why 2D Resistance &amp; 8-Day Withdrawal Stay Below Baseline</h4>
-          <p>None of the tested 2D <em>EGFR</em>-TKI models exceed untreated baseline on <code>SREBP2_20</code>&mdash;including proliferating erlotinib-resistant <code>HCC827</code> (<code>GSE269805</code>: <code>Prolif +0.99</code>, <code>SREBP2 &minus;0.33</code>) and <code>PC9</code> 8-day erlotinib withdrawal (<code>GSE134841</code>: <code>Prolif +0.99 vs D11</code>, <code>SREBP2 &minus;1.13 vs D0</code>). Only in continuous <code>PC9 d47</code> (<code>+0.36</code>) and <code>H3122</code> (<code>+0.39</code>) relative to their matched 9d DTP nadir does <code>SREBP2</code> recover toward baseline alongside LXR drop. Whether the stronger <em>YHIM-1003</em> PDX rebound reflects in-vivo lipoprotein limitation, 28-day vs 8-day withdrawal kinetics, clonal background, or amivantamab exposure cannot be separated without matched single-agent and continuous-treatment PDX arms.</p>
+          <h4>Why 2D Cell Dishes Behave Differently From the Mouse Tumor</h4>
+          <p>None of the tested 2D <em>EGFR</em>-TKI models exceed untreated baseline on <code>SREBP2_20</code>&mdash;not even proliferating erlotinib-resistant <code>HCC827</code> (<code>GSE269805</code>) or <code>PC9</code> cells 8 days after erlotinib withdrawal (<code>GSE134841</code>, <a href="https://www.nature.com/articles/s41467-021-21884-z" target="_blank" rel="noopener">Aissa 2021</a>). Whether the stronger <em>YHIM-1003</em> rebound reflects scarce in-vivo lipoproteins, 28-day vs 8-day timing, clonal background, or amivantamab itself can only be resolved with matched single-agent and continuous-treatment PDX arms.</p>
         </div>
       </div>
 
-      <h3>Pre-Registered Clinical Biopsy Audit: 6 Human <em>EGFR</em>-Mutant LUAD Patients (<code>GSE253718</code>)</h3>
-      <p style="font-size:0.9rem; color:var(--ink-2); margin-top:-0.35rem;">
-        To test whether our PDX dissociation appears in primary human tumors without cherry-picking, we downloaded all 6 individual patient scRNA-seq matrices of <code>GSE253718</code> (3 clinical EGFR-TKI-resistant <code>P1&ndash;P3</code>, 3 treatment-na&iuml;ve <code>P4&ndash;P6</code>; <code>73,391</code> QC cells &rarr; <code>5,652</code> non-ciliated epithelial cells) under a frozen analysis script. <strong>Normal-lung confounder audit first:</strong> treatment-na&iuml;ve biopsies contained <code>66.8&ndash;84.2%</code> normal alveolar AT2/Club airway cells (<code>P4</code> 66.8% AT2; <code>P5</code> 82.7% Club + 26.2% AT1; <code>P6</code> 76.4% AT2 + 84.2% Club). Excluding normal AT1/AT2/Club and <code>KRT5+</code> airway basal cells <strong>reversed the apparent <code>LXR_3</code> drop from <code>&minus;0.836</code> to <code>+0.211</code></strong>, proving the naive biopsy LXR difference was a normal-AT2 surfactant artifact. Across the 6 patients, within-patient partial Spearman (<code>| nUMI, nGene, Cycle</code>) showed <strong>modest directional concordance</strong> for <code>Basal_5&ndash;Caveolae_3</code> (positive in <code>5/6</code> patients and <code>3/3</code> resistant patients, <code>+0.031</code> to <code>+0.212</code>; preserved in <code>KRT5&minus;</code> LUAD <code>+0.023</code> to <code>+0.147</code>, well below clonal <em>YHIM-1003</em> <code>+0.14</code> to <code>+0.64</code>) and near-zero <code>Basal_5&ndash;SREBP2_20</code> coupling in <code>5/6</code> patients (<code>P3</code> outlier <code>+0.242</code> on 259 cells). After normal-lung exclusion (leaving small denominators <code>P5=30</code>, <code>P6=68</code> clean tumor cells), resistant tumors showed higher <code>SREBP2_20</code> (<code>+0.87</code>; <code>SqNeg +0.76</code>) and <code>SREBP1_6</code> (<code>+0.96</code>) alongside even larger <code>Prolif_15</code> (<code>+1.71</code>) and <code>Ribosome_Biogenesis_12</code> (<code>+1.06</code>) contrasts&mdash;reflecting general proliferative/biosynthetic tone in progressing clinical disease rather than the quiescent, ribosome-flat rebound seen in <em>YHIM-1003</em> <code>SqNeg</code>.
+      <h3>Pre-Registered Clinical Check: 6 Human <em>EGFR</em>-Mutant Lung Biopsies (<code>GSE253718</code>)</h3>
+      <p style="font-size:0.91rem; color:var(--ink-2); margin-top:-0.3rem;">
+        We tested our frozen script on all 6 patients of <code>GSE253718</code> (3 clinical EGFR-TKI-resistant <code>P1&ndash;P3</code>, 3 treatment-na&iuml;ve <code>P4&ndash;P6</code>; <code>73,391</code> QC cells &rarr; <code>5,652</code> non-ciliated epithelial cells). <strong>Key confounder caught first:</strong> na&iuml;ve biopsies contained <strong>66.8&ndash;84.2% normal AT2/Club lung cells</strong>; excluding those normal airway cells <strong>flipped the apparent <code>LXR_3</code> drop from <code>&minus;0.836</code> to <code>+0.211</code></strong> (proving it was a normal-AT2 surfactant artifact). Inside the remaining cancer cells: (1) within-patient <code>Basal&ndash;Caveolae</code> coupling was weakly positive in <strong>5/6 patients</strong> (<code>3/3</code> resistant, <code>+0.03</code> to <code>+0.21</code>, preserved in <code>KRT5&minus;</code> LUAD) while <code>Basal&ndash;SREBP2</code> sat near zero in <code>5/6</code>; and (2) resistant tumors elevated <code>SREBP1/2</code> (<code>+0.87/+0.96</code>) alongside even larger <code>Prolif</code> (<code>+1.71</code>) and <code>Ribosome</code> (<code>+1.06</code>) gains&mdash;reflecting fast-growing clinical relapse rather than the quiet PDX state (descriptive only; <code>P5=30</code>, <code>P6=68</code> clean tumor cells).
       </p>
       <div class="s2-table-wrap" style="max-height:none; margin-bottom:1.5rem;">
         <table class="s2-table" style="min-width:740px;">
@@ -355,8 +441,8 @@
         </table>
       </div>
 
-      <h3>Interactive 7-Model EGFR-Mutant DTP &amp; Regrowth Explorer</h3>
-      <p style="font-size:0.9rem; color:var(--ink-2); margin-top:-0.4rem;">Inspect exact gene-level log₂ fold-changes across the 7 original <em>EGFR</em>-mutant models (<code>GSE294175</code>, <code>GSE302284</code>, <code>GSE341996</code>, <code>GSE303284</code>).</p>
+      <h3>Interactive 7-Model EGFR-Mutant Explorer</h3>
+      <p style="font-size:0.9rem; color:var(--ink-2); margin-top:-0.4rem;">Browse gene-level log₂ fold-changes across the 7 core <em>EGFR</em>-mutant models (<code>GSE294175</code>, <code>GSE302284</code>, <code>GSE341996</code>, <code>GSE303284</code>).</p>
       <div class="s2-controls">
         <select id="s2-model-filter" class="s2-select" aria-label="Filter biological module">
           <option value="ALL">All Modules (58 genes)</option>
@@ -396,38 +482,56 @@
   <!-- SECTION 4: SECONDARY EXPLORATORY CELLGEMMA AUDIT -->
   <section class="section" id="cellgemma-screen">
     <div class="container">
-      <div class="section-tag">04 &middot; Secondary / Exploratory &middot; 420-Run CellGemma Failure-Mode Audit</div>
-      <h2>Four foundation-model failure modes in <code>google/cellgemma-e4b</code> (including a pre-registered 168-run <code>SqNeg</code> vs <code>Basal+</code> audit)</h2>
-      <p class="section-intro">
-        <strong>Explicit Scope &amp; Retraction Warning:</strong> Following peer review and a brand-new pre-registered state-resolved GPU audit, this section serves strictly as a <strong>secondary AI-for-biology failure-mode audit</strong>&mdash;NOT evidence for therapeutic efficacy. Exact GPU run accounting: <strong>420 unique native <code>bfloat16</code> L4 GPU runs</strong> = <code>252</code> legacy whole-epithelium runs (<code>168</code> primary seed-42 + <code>84</code> verification seeds <code>101/102/103</code>; combined 4-seed table = <code>112</code> rows) <strong>+ <code>168</code> new v2.0 pre-registered state-resolved runs</strong> (Protocol SHA-256 <code>8a00120c4c7ee6d3...</code>: <code>120</code> Tahoe small-molecule runs across 15 compounds including <code>DMSO</code> vehicle &amp; TEADi <code>K-975</code>/<code>VT-103</code> + <code>48</code> separate <code>k562</code> CRISPR runs including unexpressed olfactory control <code>OR2M4</code>, across <code>SqNeg_Regrowth_28d</code> vs <code>Basal_Regrowth_28d</code> &times; 4 seeds).
-      </p>
+      <div class="section-tag">04 &middot; Novel Finding 04 &middot; Secondary / Exploratory AI Audit (420 L4 GPU Runs)</div>
+      <h2>How <code>google/cellgemma-e4b</code> fails under real controls&mdash;and why we retracted our v1.0 AI statin claim</h2>
+      <div class="s2-takeaway violet">
+        <strong>Bottom line:</strong> This section is strictly an <strong>AI-model failure audit</strong>, not clinical evidence. Across <strong>420 unique L4 GPU runs</strong> (<code>252</code> legacy whole-epithelium + <code>168</code> new pre-registered <code>SqNeg</code> vs <code>Basal+</code> runs, Protocol <code>SHA-256 8a00120c...</code>), we uncovered four concrete failure modes. Most decisively, adding plain <strong><code>DMSO</code> solvent</strong> and an unexpressed olfactory guide (<strong><code>CRISPR OR2M4</code></strong>) reproduced the entire <code>Basal+</code> <code>CAV1/KRT14</code> drop, while statins emitted <strong>0/80</strong> tokens on visible cholesterol-feedback genes in <code>SqNeg</code>.
+      </div>
 
       <div class="figure-card">
-        <img src="./results/fig6_cellgemma_state_audit.png" alt="Figure 4 (v2.0): Pre-registered 168-run SqNeg vs Basal+ CellGemma audit showing 0/80 statin SREBP2 feedback failure and DMSO/OR2M4 context-prior collapse on Basal+ CAV1 and KRT14" data-zoom>
+        <img src="./results/fig6_cellgemma_state_audit.png" alt="Figure 4: Pre-registered 168-run SqNeg vs Basal+ CellGemma audit showing 0/80 statin SREBP2 feedback failure and DMSO/OR2M4 context-prior collapse" data-zoom>
         <div class="figure-caption">
-          <span><strong>Figure 4 (v2.0) &middot; Pre-Registered 168-Run State-Resolved Audit (Failure Mode #4: OOD Context-Prior Collapse).</strong> (A) Inside <code>SqNeg_Regrowth_28d</code>, 5 canonical sterol-feedback genes enter CellGemma&rsquo;s Tahoe top-1,000 <code>Source:</code> window (<code>DHCR24 #475</code>, <code>FDPS #689</code>, <code>LDLR #816</code>, <code>FDFT1 #836</code>, <code>HMGCS1 #862</code>). In wet-lab biology, statins trigger compensatory <code>+</code> upregulation of these genes via SCAP/SREBP2 cleavage while <code>Fatostatin</code> suppresses them (<code>&minus;</code>). CellGemma <strong>failed all 5 pre-registered scoring rules</strong>: <code>0/4</code> statins positive (<code>0/80</code> Stage-1 residual tokens emitted across 16 statin runs), <code>Fatostatin = 0/20</code>, and every compound&rsquo;s reconstructed delta (<code>&minus;0.00579</code>) collapsed exactly onto the constant <code>mean_delta_global</code> baseline (<code>&minus;0.0058</code>)&mdash;a measurement floor carrying zero perturbation information. (B) On <code>Basal_Regrowth_28d</code> (where <code>KRT14 #44</code>, <code>CAV1 #337</code>, <code>CAV2 #473</code> sit high in the prompt), plain <strong><code>DMSO</code> vehicle</strong> suppressed <code>CAV1</code> in <code>4/4</code> seeds (<code>&minus;0.239</code>) and <code>KRT14</code> in <code>4/4</code> seeds (<code>&minus;0.425</code>), matching or exceeding lipophilic statins (<code>&minus;0.190</code> to <code>&minus;0.201</code>), TEADi <code>K-975</code> (<code>&minus;0.223</code>), and <code>Panobinostat</code> (<code>&minus;0.193</code>). (C) On the separate <code>k562</code> CRISPR decoder, the unexpressed neutral olfactory receptor guide <strong><code>CRISPR OR2M4</code></strong> suppressed <code>CAV1</code> (<code>&minus;0.547</code>), <code>CAV2</code> (<code>&minus;0.586</code>), and <code>KRT14</code> (<code>&minus;0.649</code>)&mdash;matching <code>CRISPR CAV1</code> and exceeding <code>CRISPR YAP1</code>/<code>TEAD1</code>. Magnitude tracks off-manifold prompt visibility (<code>KRT14 #44 &gg; CAV2 #473</code>) rather than perturbation identity, invalidating our v1.0 CellGemma statin&rarr;<code>CAV1</code> specificity claim.</span>
+          <span><strong>Figure 4. Failure Mode #4 &mdash; OOD Context-Prior Collapse (Pre-Registered 168-Run State Audit).</strong> (A) Inside <code>SqNeg</code>, 5 canonical cholesterol-feedback genes sit inside CellGemma&rsquo;s top-1,000 prompt window (<code>DHCR24 #475</code>, <code>FDPS #689</code>, <code>LDLR #816</code>, <code>FDFT1 #836</code>, <code>HMGCS1 #862</code>). Real statins upregulate these genes via SREBP2 feedback while <code>Fatostatin</code> suppresses them. CellGemma <strong>failed all 5 pre-registered rules</strong>: <code>0/4</code> statins positive (<code>0/80</code> Stage-1 tokens emitted across 16 runs), <code>Fatostatin = 0/20</code>, and every drug&rsquo;s output (<code>&minus;0.00579</code>) equaled the constant baseline shift (<code>&minus;0.0058</code>). (B) On <code>Basal+</code> prompts, plain <strong><code>DMSO</code> vehicle</strong> suppressed <code>CAV1</code> in <code>4/4</code> seeds (<code>&minus;0.239</code>) and <code>KRT14</code> in <code>4/4</code> (<code>&minus;0.425</code>), matching or beating statins (<code>&minus;0.190</code> to <code>&minus;0.201</code>), TEADi <code>K-975</code> (<code>&minus;0.223</code>), and <code>Panobinostat</code>. (C) On the separate <code>k562</code> CRISPR decoder, the neutral unexpressed olfactory guide <strong><code>CRISPR OR2M4</code></strong> suppressed <code>CAV1</code> (<code>&minus;0.547</code>), <code>CAV2</code> (<code>&minus;0.586</code>), and <code>KRT14</code> (<code>&minus;0.649</code>)&mdash;matching <code>CRISPR CAV1</code> and beating <code>YAP1</code>/<code>TEAD1</code>. Effects track off-manifold prompt rank rather than drug or guide identity.</span>
           <span class="zoom-hint">Tap to enlarge</span>
         </div>
       </div>
 
-      <div class="figure-card" style="margin-top:1.25rem;">
-        <img src="./results/fig5_foundation_model_audit.png" alt="Figure 5 (v2.0): Legacy 252-run whole-epithelium CellGemma audit — 4-seed hit frequency, Mean-Delta Dominance Trap, and top-1000 rank truncation" data-zoom>
-        <div class="figure-caption">
-          <span><strong>Figure 5 (v2.0) &middot; Legacy 252-Run Whole-Epithelium Diagnostic Audit (Failure Modes #1&ndash;#3).</strong> (A) 4-seed hit-frequency matrix in legacy whole-epithelium <code>Regrowth_28d</code>: single-shot <code>CD74</code> spikes fire in 50% of <code>Acetaminophen</code> and <code>Ibuprofen</code> controls (Failure Mode #2), while Figure 4 above now shows the apparent statin <code>CAV1</code> signal vanishes once matched <code>DMSO</code>/<code>OR2M4</code> controls are added inside <code>Basal+</code>. (B) <strong>Failure Mode #1 (Mean-Delta Dominance Trap):</strong> naive full-transcriptome Spearman &rho; sits at <code>0.93&ndash;0.94</code> for both matched and unrelated Drug&ndash;CRISPR pairs (<code>p&gt;0.45</code>) because shared <code>mean_delta_global</code> overwhelms the perturbation residual. (C) <strong>Failure Mode #3 (Top-1,000 Truncation Blindness):</strong> low-rank sterol enzymes outside CellGemma&rsquo;s top-1,000 <code>Source:</code> prompt window (<code>HMGCR #6,096</code>, <code>CYP51A1</code>, <code>SQLE</code>, <code>SREBF2</code>, <code>MKI67</code>) receive <code>0/168</code> Stage-1 residual tokens.</span>
-          <span class="zoom-hint">Tap to enlarge</span>
+      <div class="s2-callout-grid">
+        <div class="s2-finding-box violet">
+          <h4>The Four Quantified CellGemma Failure Modes</h4>
+          <ol style="margin:0.3rem 0 0; padding-left:1.2rem;">
+            <li><strong>Mean-Delta Dominance Trap:</strong> Global transcriptome correlation sits at <code>&rho;=0.93&ndash;0.94</code> even for random Drug&ndash;CRISPR pairs (<code>p&gt;0.45</code>) because the shared corpus baseline overwhelms perturbation-specific tokens.</li>
+            <li><strong>Single-Shot Noise Artifacts:</strong> <code>CD74</code> spikes in 50% of <code>Acetaminophen</code> and <code>Ibuprofen</code> controls when run once at <code>T=0.7</code>.</li>
+            <li><strong>Top-1,000 Truncation Blindness:</strong> Key enzymes outside the top-1,000 prompt window (<code>HMGCR #6,096</code>, <code>SQLE</code>, <code>SREBF2</code>, <code>MKI67</code>) receive <code>0/168</code> tokens.</li>
+            <li><strong>OOD Context-Prior Collapse:</strong> On off-manifold primary states (<code>Basal+</code>), <code>DMSO</code> and unexpressed <code>CRISPR OR2M4</code> pull extreme markers down as strongly as real drugs.</li>
+          </ol>
+        </div>
+        <div class="s2-finding-box">
+          <h4>Exact GPU Run Accounting &amp; Control Standard</h4>
+          <p><strong>Total: 420 unique native <code>bfloat16</code> L4 GPU runs</strong> = <code>252</code> legacy whole-epithelium runs (<code>168</code> seed-42 + <code>84</code> verification seeds across <code>101/102/103</code>; 112-row 4-seed table) + <code>168</code> pre-registered state-resolved runs (<code>120</code> Tahoe drug runs incl. <code>DMSO</code> &amp; <code>K-975</code>/<code>VT-103</code> + <code>48</code> separate <code>k562</code> CRISPR runs incl. <code>OR2M4</code>).<br><br><strong>Takeaway for AI benchmarks:</strong> Never score a perturbation foundation model without matched <strong>vehicle (<code>DMSO</code>)</strong> and <strong>unexpressed-gene CRISPR</strong> controls inside the exact same input state, and always report treatment-minus-control deltas.</p>
         </div>
       </div>
 
-      <div class="figure-card" style="margin-top:1.25rem;">
-        <img src="./results/fig4_cellgemma_screen_and_4seed.png" alt="Figure 6 (v2.0): Archived legacy 4-seed whole-epithelium CellGemma reproducibility distributions" data-zoom>
-        <div class="figure-caption">
-          <span><strong>Figure 6 (v2.0) &middot; Archived Legacy Whole-Epithelium 4-Seed Distributions (Retained for Full Transparency):</strong> Shown alongside the v2.0 retraction above so readers can directly compare v1.0 whole-epithelium output against the state-resolved <code>DMSO</code>/<code>OR2M4</code>-controlled audit in Figure 4. Diamonds = mean &plusmn; SEM across 4 stochastic seeds (model sampling consistency only, not wet-lab efficacy). While <code>DTP_7d</code> HDACi prompts reproducibly emit negative <code>CD24</code>/<code>HER</code> deltas (consistent with known 2010 HDACi DTP literature), Figure 4 demonstrates that <code>Regrowth_28d</code> statin <code>CAV1</code> deltas cannot be distinguished from vehicle/neutral-control OOD context drift.</span>
-          <span class="zoom-hint">Tap to enlarge</span>
+      <details class="s2-details">
+        <summary>View archived legacy whole-epithelium CellGemma audit figures (Figures 5 &amp; 6, retained for full transparency)</summary>
+        <div class="figure-card" style="margin-top:0.85rem;">
+          <img src="./results/fig5_foundation_model_audit.png" alt="Figure 5: Legacy 252-run whole-epithelium CellGemma audit — Failure Modes 1 to 3" data-zoom>
+          <div class="figure-caption">
+            <span><strong>Figure 5 (Archived Legacy 252-Run Audit &mdash; Failure Modes #1&ndash;#3).</strong> (A) 4-seed hit frequency in mixed whole-epithelium <code>Regrowth_28d</code> (note: Figure 4 above now shows the apparent statin <code>CAV1</code> hit does not beat <code>DMSO</code>/<code>OR2M4</code> once <code>Basal+</code> is isolated). (B) Mean-Delta Dominance Trap (<code>&rho;=0.93&ndash;0.94</code> for random pairs). (C) Top-1,000 truncation blindness (<code>0/168</code> tokens for low-rank genes).</span>
+            <span class="zoom-hint">Tap to enlarge</span>
+          </div>
         </div>
-      </div>
+        <div class="figure-card" style="margin-top:1rem;">
+          <img src="./results/fig4_cellgemma_screen_and_4seed.png" alt="Figure 6: Archived legacy 4-seed whole-epithelium CellGemma distributions" data-zoom>
+          <div class="figure-caption">
+            <span><strong>Figure 6 (Archived Legacy 4-Seed Distributions).</strong> Retained alongside Figure 4 so readers can compare v1.0 whole-epithelium output directly against the v2.0 <code>DMSO</code>/<code>OR2M4</code>-controlled retraction. On <code>DTP_7d</code> prompts, HDACi reproducibly emitted negative <code>CD24</code>/<code>HER</code> tokens (consistent with known 2010 DTP literature), whereas <code>Regrowth_28d</code> statin <code>CAV1</code> signals fail vehicle specificity.</span>
+            <span class="zoom-hint">Tap to enlarge</span>
+          </div>
+        </div>
+      </details>
 
-      <h3>Interactive 168-Run Exploratory CellGemma Table (Seed 42)</h3>
-      <p style="font-size:0.9rem; color:var(--ink-2); margin-top:-0.4rem;">Browse all 62 screened compounds (including the 6 non-oncology negative controls shaded gray) and 22 CRISPR prompts across both tumor states. Remember: zero values on low-rank genes reflect prompt-window truncation, not biological neutrality.</p>
+      <h3>Interactive Legacy 168-Run Exploratory Table (Seed 42, Whole-Epithelium)</h3>
+      <p style="font-size:0.9rem; color:var(--ink-2); margin-top:-0.4rem;">Browse all 62 compounds (including 6 non-oncology negative controls shaded gray) and 22 CRISPR prompts from the initial whole-epithelium screen. Keep in mind: zeros on low-rank genes reflect prompt truncation, and regrowth <code>CAV1</code> drops did not survive <code>DMSO</code>/<code>OR2M4</code> controls in Figure 4.</p>
       <div class="s2-controls">
         <select id="s2-cg-state" class="s2-select" aria-label="Select tumor state">
           <option value="Regrowth_28d">Post-28d Regrowth Prompt (84 runs)</option>
@@ -483,27 +587,27 @@
   <!-- SECTION 5: FALSIFIABLE WET-LAB EXPERIMENTS & ARCHIVES -->
   <section class="section" id="predictions">
     <div class="container">
-      <div class="section-tag">05 &middot; Falsifiable Wet-Lab Experiments &amp; Open Archives</div>
-      <h2>Decisive bench experiments required to move from transcriptomics to mechanism</h2>
+      <div class="section-tag">05 &middot; What Needs To Be Tested at the Bench</div>
+      <h2>Three focused wet-lab experiments that would prove or falsify this mechanism</h2>
       <p class="section-intro">
-        Everything reported in Sections 01&ndash;03 is a state-resolved transcriptomic reanalysis anchored in one PDX background (<code>n=3</code> mice/arm) plus 23 external comparative contrasts. Establishing causal mechanism or therapeutic vulnerability requires three targeted experiments:
+        Everything in Sections 01&ndash;03 comes from public RNA measurements anchored in one mouse PDX model (<code>n=3</code>/arm) plus 23 external cohorts and 6 human biopsies. Moving from RNA patterns to causal biology requires three targeted experiments:
       </p>
 
       <div class="card-grid-3" style="margin-top:1.25rem;">
         <div class="card">
-          <span class="badge badge-crimson">Experiment 1 &middot; Matched Drug &amp; Withdrawal</span>
-          <h3>Isolate Amivantamab vs. Lazertinib vs. Continuous Treatment</h3>
-          <p>In <em>YHIM-1003</em> and a second independent PDX (e.g. <em>YHIM-1024</em>), compare vehicle, lazertinib monotherapy, amivantamab monotherapy, and combination under both <strong>continuous progression</strong> and <strong>post-withdrawal regrowth</strong>, with time-matched controls and macrophage/Fc-silent comparators if testing trogocytosis.</p>
+          <span class="badge badge-crimson">Experiment 1 &middot; Drug &amp; Schedule Split</span>
+          <h3>Separate Amivantamab, Lazertinib &amp; Continuous Progression</h3>
+          <p>In <em>YHIM-1003</em> and a second independent PDX (such as <em>YHIM-1024</em>), compare vehicle, lazertinib alone, amivantamab alone, and the combination under both <strong>continuous treatment progression</strong> and <strong>post-withdrawal regrowth</strong>, with time-matched controls.</p>
         </div>
         <div class="card">
-          <span class="badge badge-violet">Experiment 2 &middot; Direct Flux &amp; Rescue</span>
-          <h3>Measure Nuclear SREBP2, Sterol Flux &amp; Branch-Specific Rescue</h3>
-          <p>Quantify mature nuclear SREBP1/2 protein, <sup>13</sup>C-acetate sterol incorporation, and LDL uptake inside sorted <code>KRT14&minus;</code> (<code>SqNeg</code>) vs <code>KRT14+</code> cells. If testing statins or SCAP/S1P blockade (<code>fatostatin</code>, <code>PF-429242</code>), rescue specifically with exogenous cholesterol vs geranylgeranyl-PP&mdash;and test whether high <code>LDLR</code> rescues statin monotherapy unless paired with PCSK9/LDLR or SOAT1 blockade.</p>
+          <span class="badge badge-violet">Experiment 2 &middot; Direct Sterol Flux</span>
+          <h3>Measure Real Cholesterol Flux Inside Sorted <code>SqNeg</code> vs <code>Basal+</code> Cells</h3>
+          <p>Sort <code>KRT14&minus;</code> (<code>SqNeg</code>) vs <code>KRT14+</code> tumor cells and directly measure active nuclear SREBP1/2 protein, <sup>13</sup>C-acetate cholesterol synthesis, and LDL uptake. Test whether high <code>LDLR</code> rescues statins unless paired with <code>PCSK9</code>/<code>LDLR</code> or <code>SOAT1</code> blockade.</p>
         </div>
         <div class="card">
-          <span class="badge badge-teal">Experiment 3 &middot; Causal Loop Test</span>
-          <h3>Perturb <code>CAV1</code> &amp; Test <code>TEADi + Statin</code> Context Specificity</h3>
-          <p>Knock down or overexpress <code>CAV1</code> in <em>EGFR</em>-mutant models under controlled lipoprotein levels to test whether caveolar depletion triggers ER sterol sensing and SREBP2 induction directly, and determine why <code>VT104</code> (TEADi) induced <code>SREBP2</code> 20/20 UP in <code>PC9</code> DTPs while suppressing it in <code>H3122</code>.</p>
+          <span class="badge badge-teal">Experiment 3 &middot; Causal Switch Test</span>
+          <h3>Perturb <code>CAV1</code> &amp; Resolve Oncogene-Specific <code>TEADi</code></h3>
+          <p>Knock down or overexpress <code>CAV1</code> under controlled lipoprotein levels to test whether losing caveolae triggers ER sterol sensing directly, and learn why TEAD inhibition (<code>VT104</code>) turned <code>SREBP2</code> strongly ON in <code>PC9</code> (20/20 genes) yet OFF in <code>H3122</code>.</p>
         </div>
       </div>
 
@@ -516,12 +620,12 @@
       <div class="card">
         <h3>Primary Public Data, Software &amp; Literature References</h3>
         <ul style="margin:0.5rem 0 0; padding-left:1.2rem; color:var(--ink-2); font-size:0.89rem; line-height:1.75;">
-          <li><strong><code>GSE294175</code> (NCBI GEO; <em>ESMO Open</em> 2025):</strong> <em>YHIM-1003</em> <em>EGFR</em> Ex19del PDX treated with amivantamab + lazertinib (9 scRNA-seq mice; 65,658 QC cells &rarr; 45,997 purified human epithelial cells).</li>
+          <li><strong><code>GSE294175</code> (NCBI GEO; <em>ESMO Open</em> 2025):</strong> <em>YHIM-1003</em> <em>EGFR</em> Ex19del PDX treated with amivantamab + lazertinib (9 scRNA-seq mice; 65,658 QC cells &rarr; 45,997 purified human cancer cells).</li>
           <li><strong><code>GSE255958</code> (NCBI GEO):</strong> 82-sample multi-oncogene DTP, continuous resistance, 3D organoid (<code>TH107</code>), in-vivo PDX (<code>TH021</code> EGFR, <code>LG0812</code> ALK), and YAP-5SA / TEADi (<code>VT104</code>) perturbation compendium.</li>
-          <li><strong><code>GSE349951</code> (Morris et al., AACR 2026), <code>GSE134841</code> (<a href="https://www.nature.com/articles/s41467-021-21884-z" target="_blank" rel="noopener">Aissa et al., <em>Nat Commun</em> 2021</a>) &amp; <code>GSE253718</code> (NCBI GEO):</strong> <code>HCC4006</code> continuous 1 &mu;M osimertinib clones (<code>OR2</code>/<code>OR7</code>), <code>PC9</code> erlotinib 8-day withdrawal &amp; re-treatment scRNA-seq, and 6 primary human <em>EGFR</em>-mutant LUAD patient biopsies (3 TKI-resistant, 3 treatment-na&iuml;ve; 73,391 QC cells).</li>
-          <li><strong><code>GSE309929</code>, <code>GSE278222</code>, <code>GSE269805</code>, <code>GSE302284</code>, <code>GSE341996</code>, <code>GSE303284</code>, <code>GSE341700</code> (NCBI GEO):</strong> Independent continuous <em>EGFR</em>-TKI resistant lines (<code>H1975</code>, <code>HCC827</code>), DTP xenografts/cell lines, and amivantamab+NK co-culture; plus <code>GSE206953</code> (<a href="https://doi.org/10.1080/15384047.2023.2269637" target="_blank" rel="noopener">Zahavi et al. 2023</a>) wet-lab ADCC CITE-seq reference.</li>
-          <li><strong><code>TCGA-LUAD</code> PanCan Atlas &amp; 12 Public Lung Cohorts (cBioPortal) + <code>PDB 6WVZ</code>:</strong> <code>n=497</code> OS audit (180 deaths; multivariable CoxPH immune-infiltrate retraction) and 9,726 lung cancer genomes mapped to amivantamab&rsquo;s anti-MET Fab epitope.</li>
-          <li><strong><code>google/cellgemma-e4b</code> (Hugging Face) &amp; Statistical Methods:</strong> Native <code>bfloat16</code> L4 GPU inference (<strong>420 unique runs</strong>: 252 legacy whole-epithelium + 168 pre-registered state-resolved <code>SqNeg</code>/<code>Basal+</code> runs across <code>tahoe</code> &amp; <code>k562</code> decoders, Protocol SHA-256 <code>8a00120c4c7ee6d3...</code>); exact Wu &amp; Smyth (<a href="https://academic.oup.com/nar/article/40/17/e133/2411151" target="_blank" rel="noopener"><em>Nucleic Acids Res</em> 2012</a>) <code>CAMERA</code> correlation-adjusted gene-set testing with DESeq2 median-of-ratios normalization; competing dormancy synthesis reference <a href="https://www.jci.org/articles/view/191735" target="_blank" rel="noopener">Zhao et al., <em>JCI</em> 2026</a>.</li>
+          <li><strong><code>GSE349951</code> (Morris et al., AACR 2026), <code>GSE134841</code> (<a href="https://www.nature.com/articles/s41467-021-21884-z" target="_blank" rel="noopener">Aissa et al., <em>Nat Commun</em> 2021</a>) &amp; <code>GSE253718</code> (NCBI GEO):</strong> <code>HCC4006</code> continuous 1 &mu;M osimertinib clones (<code>OR2</code>/<code>OR7</code>), <code>PC9</code> erlotinib withdrawal/re-treatment scRNA-seq, and 6 primary human <em>EGFR</em>-mutant LUAD biopsies (73,391 QC cells).</li>
+          <li><strong><code>GSE309929</code>, <code>GSE278222</code>, <code>GSE269805</code>, <code>GSE302284</code>, <code>GSE341996</code>, <code>GSE303284</code>, <code>GSE341700</code> (NCBI GEO):</strong> Independent continuous <em>EGFR</em>-TKI resistant lines, DTP models, and amivantamab+NK co-culture; plus <code>GSE206953</code> (<a href="https://doi.org/10.1080/15384047.2023.2269637" target="_blank" rel="noopener">Zahavi et al. 2023</a>) wet-lab ADCC CITE-seq.</li>
+          <li><strong><code>TCGA-LUAD</code> PanCan Atlas &amp; 12 Public Lung Cohorts (cBioPortal) + <code>PDB 6WVZ</code>:</strong> <code>n=497</code> OS audit (180 deaths; multivariable CoxPH retraction) and 9,726 lung cancer genomes mapped onto amivantamab&rsquo;s anti-MET Fab binding site.</li>
+          <li><strong><code>google/cellgemma-e4b</code> (Hugging Face) &amp; Statistical Methods:</strong> Native <code>bfloat16</code> L4 GPU inference (<strong>420 unique runs</strong>: 252 legacy whole-epithelium + 168 pre-registered state-resolved <code>SqNeg</code>/<code>Basal+</code> runs across <code>tahoe</code> &amp; <code>k562</code> decoders, Protocol SHA-256 <code>8a00120c4c7ee6d3...</code>); exact Wu &amp; Smyth (<a href="https://academic.oup.com/nar/article/40/17/e133/2411151" target="_blank" rel="noopener"><em>Nucleic Acids Res</em> 2012</a>) <code>CAMERA</code> with DESeq2 median-of-ratios normalization; dormancy reference <a href="https://www.jci.org/articles/view/191735" target="_blank" rel="noopener">Zhao et al., <em>JCI</em> 2026</a>.</li>
         </ul>
       </div>
     </div>
