@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Residual Science — How Amivantamab Acts on EGFR Exon 20 Insertion NSCLC</title>
+  <meta name="description" content="A multi-modal mechanistic study of amivantamab (EGFR x MET bispecific IgG1 antibody) in EGFR exon 20 insertion lung adenocarcinoma using CellGemma, 3D crystal structures, TCGA-LUAD, and wet-lab single-cell RNA-seq.">
+  <meta property="og:title" content="Residual Science — Amivantamab in EGFR Exon 20 Insertion NSCLC">
+  <meta property="og:description" content="Integrating Google DeepMind's CellGemma (bfloat16 on L4 GPU), 3D PDB structures, TCGA-LUAD exon 20 tumors, and real wet-lab GSE294175 & GSE341700 RNA-seq.">
+  <meta property="og:image" content="https://residualscience.com/studies/amivantamab-egfr-exon20/results/fig4_real_nk_adcc_amivantamab.png">
+  <meta property="og:url" content="https://residualscience.com/studies/amivantamab-egfr-exon20/">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" alt="Residual Science logo">
+      <span>Residual Science</span>
+    </a>
+    <nav class="nav-links" aria-label="Section navigation">
+      <a href="#mechanisms">Mechanisms</a>
+      <a href="#structures">3D Structures</a>
+      <a href="#cellgemma">CellGemma</a>
+      <a href="#wetlab-tumor">Wet-Lab Tumor</a>
+      <a href="#nk-adcc">NK Killing</a>
+      <a href="#artifacts">Files &amp; Code</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-colab" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-egfr-exon20/notebooks/cellgemma_amivantamab_egfr_ex20ins.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+      <a class="btn btn-primary" href="https://github.com/theamanbhargava/residualscience.com" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">&larr; All Studies</a> <span>/</span> <span>Study 01</span></div>
+      <div class="kicker">COMPUTATIONAL ONCOLOGY · CELLGEMMA + PUBLIC MULTI-OMICS</div>
+      <h1>How Amivantamab Acts on <em>EGFR</em> Exon 20 Insertion Lung Adenocarcinoma</h1>
+      <p class="hero-lead">
+        A multi-modal mechanistic investigation of <strong>amivantamab</strong> (an EGFR &times; MET bispecific IgG1 monoclonal antibody) in lung adenocarcinoma driven by a near-loop <strong><em>EGFR</em> exon 20 insertion (<code>D770delinsGY</code>)</strong> with co-occurring <strong><em>TP53</em> loss-of-function (<code>I254fs</code>)</strong> and high tumor mutational burden (<code>24.01 mut/Mb</code>). We combine X-ray crystal structures, full <code>bfloat16</code> simulations with Google DeepMind's <strong>CellGemma</strong> (<code>google/cellgemma-e4b</code>), real human TCGA-LUAD exon 20 tumors, and real wet-lab amivantamab scRNA-seq and NK-cell RNA-seq.
+      </p>
+
+      <div class="hero-meta">
+        <span class="pill">Driver: <strong>EGFR D770delinsGY</strong></span>
+        <span class="pill">Co-mutation: <strong>TP53 I254fs</strong></span>
+        <span class="pill">TMB: <strong>24.01 mut/Mb</strong></span>
+        <span class="pill">Model: <strong>google/cellgemma-e4b (L4 bf16)</strong></span>
+        <span class="pill">Wet-lab GEO: <strong>GSE294175 · GSE341700</strong></span>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="metric-value teal">r = 0.71</div>
+          <div class="metric-label">CellGemma concordance between dual <code>EGFR+MET</code> knockdown and small-molecule EGFR+MET TKI surrogates</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value crimson">+0.074 &rarr; &minus;0.084</div>
+          <div class="metric-label">Real wet-lab MHC-I (<code>B2M</code>/<code>HLA-A</code>) immune-visibility surge on Day 7 flipping negative upon Regrowth (<code>GSE294175</code>)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value amber">3.3&times; (+1.46)</div>
+          <div class="metric-label">Fc&gamma;RIIIa trigger <code>EGR1</code> plus <code>TNF</code>, <code>GZMB</code>, <code>CSF2</code>, and <code>XCL2</code> surge in human NK cells with amivantamab (<code>GSE341700</code>)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value blue">3&times; higher r</div>
+          <div class="metric-label">In-distribution CellGemma proxies (<code>r=+0.24</code>) vs. zero-shot text prompting (<code>r=+0.08</code>) on real human NSCLC cells</div>
+        </div>
+      </div>
+
+      <div class="disclaimer-banner">
+        <strong>Research scope &amp; scientific honesty:</strong> CellGemma predicts <em>intracellular transcriptional shifts</em> from baseline RNA expression&mdash;not DNA mutations directly, not antibody Fc-mediated immune killing, and not clinical efficacy. All analyses here use de-identified genomic architecture plus public datasets strictly for mechanistic and educational understanding, not clinical decision-making.
+      </div>
+    </div>
+  </section>
+
+  <!-- MECHANISMS OVERVIEW -->
+  <section class="section" id="mechanisms">
+    <div class="container">
+      <div class="section-tag">01 · Mechanistic Architecture</div>
+      <h2>Three physical fronts&mdash;and what each data modality captures</h2>
+      <p class="section-intro">
+        Unlike oral tyrosine kinase inhibitors that must fit inside EGFR's intracellular ATP-binding pocket, amivantamab attacks <em>EGFR</em> exon 20 insertion tumors from outside the cell on three simultaneous fronts. No single AI model captures all three, so this study pairs CellGemma with crystallography and real wet-lab RNA-seq.
+      </p>
+
+      <div class="card-grid-3">
+        <div class="card">
+          <span class="badge badge-blue">Mechanism 1 · Cell-Intrinsic</span>
+          <h3>Extracellular Binding &amp; Receptor Destruction</h3>
+          <p>
+            Grabs the <strong>extracellular domains</strong> of EGFR and MET simultaneously&mdash;completely unaffected by the intracellular <code>D770delinsGY</code> wedge&mdash;crosslinking both receptors and routing them for lysosomal degradation.
+          </p>
+          <p>
+            Collapses downstream <strong>MAPK/ERK</strong> and <strong>PI3K/AKT</strong> signaling, activates ER-stress/BIM apoptosis, blocks MET bypass escape, and raises tumor MHC-I (<code>B2M</code>, <code>HLA-A</code>) and <code>CALR</code> surface visibility.
+          </p>
+          <p class="mono" style="font-size:0.78rem; color:var(--muted);">Captured in: PDB 4LRM/6WVZ/1YY9 · CellGemma · GSE294175</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-teal">Mechanism 2 · Innate Membrane Stripping</span>
+          <h3>Macrophage Trogocytosis (ADCT)</h3>
+          <p>
+            Amivantamab is engineered with a <strong>low-fucose Fc region</strong> with high affinity for Fc&gamma;RIIIa on monocytes and macrophages.
+          </p>
+          <p>
+            Immune effector cells latch onto antibody-coated tumor cells and physically <strong>strip EGFR- and MET-bearing membrane patches</strong> off the tumor surface&mdash;depleting mutant receptors far faster than internalization alone.
+          </p>
+          <p class="mono" style="font-size:0.78rem; color:var(--muted);">Captured in: CSF2/GM-CSF &amp; CCL3/CCL4 surge (GSE341700)</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-crimson">Mechanism 3 · Cytotoxic &amp; Adaptive Axis</span>
+          <h3>NK-Cell Killing (ADCC) &amp; cDC1 Recruitment</h3>
+          <p>
+            The same low-fucose Fc tail bridges natural killer (NK) cells directly to EGFR+/MET+ tumor cells, firing Fc&gamma;RIIIa (<code>EGR1</code>) and releasing <strong>TNF-&alpha;</strong>, <strong>IFN-&gamma;</strong>, <strong>Granzyme B</strong>, and <strong>FasL</strong>.
+          </p>
+          <p>
+            Simultaneously releases <code>XCL1</code>/<code>XCL2</code> chemokines that draw cross-presenting <strong>cDC1 dendritic cells</strong> into the tumor&mdash;a compelling match for a high-TMB (<code>24.01 mut/Mb</code>) tumor shedding neoantigens.
+          </p>
+          <p class="mono" style="font-size:0.78rem; color:var(--muted);">Captured in: Real wet-lab NK co-culture (GSE341700)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D STRUCTURES -->
+  <section class="section" id="structures">
+    <div class="container">
+      <div class="section-tag">02 · Structural Biology (Interactive 3D)</div>
+      <h2>Why extracellular antibody binding bypasses the intracellular <code>D770</code> wedge</h2>
+      <p class="section-intro">
+        Rotate and zoom the actual X-ray crystal structures fetched live from RCSB PDB. Inserting residues at <code>D770</code> jams EGFR's intracellular &alpha;C-helix permanently ON and crowds out 1st/2nd-generation oral TKIs (erlotinib, gefitinib, afatinib), while amivantamab's Fab arms grip EGFR and MET on the outside of the cell membrane.
+      </p>
+
+      <div class="viewer-shell">
+        <div class="viewer-tabs">
+          <div class="tab-group" role="tablist">
+            <button class="tab-btn active" data-pdb="4LRM" role="tab" aria-selected="true">4LRM · EGFR D770 Exon 20 Kinase</button>
+            <button class="tab-btn" data-pdb="6WVZ" role="tab" aria-selected="false">6WVZ · Amivantamab Fab + MET</button>
+            <button class="tab-btn" data-pdb="1YY9" role="tab" aria-selected="false">1YY9 · Anti-EGFR Fab + Domain III</button>
+          </div>
+          <div class="viewer-controls">
+            <button class="btn" id="btn-spin" type="button">Spin: Off</button>
+            <button class="btn" id="btn-reset" type="button">Reset View</button>
+          </div>
+        </div>
+
+        <div class="viewer-stage">
+          <div class="viewer-status" id="viewer-status">Loading crystal structure from RCSB PDB&hellip;</div>
+          <div id="mol-canvas" style="width:100%; height:100%;"></div>
+        </div>
+
+        <div class="viewer-caption">
+          <div class="viewer-caption-text" id="viewer-desc"></div>
+          <a class="btn" id="viewer-rcsb" href="https://www.rcsb.org/structure/4LRM" target="_blank" rel="noopener">View on RCSB PDB &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CELLGEMMA SIMULATION -->
+  <section class="section" id="cellgemma">
+    <div class="container">
+      <div class="section-tag">03 · CellGemma (google/cellgemma-e4b · NVIDIA L4 bfloat16)</div>
+      <h2>Intracellular pathway shutdown: dual <code>EGFR+MET</code> blockade vs. single targets</h2>
+      <p class="section-intro">
+        Because amivantamab is a 146 kDa biologic without a SMILES string, we ran <strong>6 perturbation arms</strong> across <strong>5 <code>EGFR+</code>/<code>MET+</code> <code>tahoe</code> NSCLC single cells</strong> (skipping default <code>cell_idx=0</code>, where <code>EGFR</code> ranks #2,186 and gets truncated out of the top-1,000 <code>Source:</code> prompt) plus <strong>two real human TCGA-LUAD tumors</strong> matching the report's mutational architecture: <code>TCGA-44-5645-01</code> (<em>EGFR</em> <code>A767_V769dup</code> + truncating <em>TP53</em> <code>Q354*</code>) and <code>TCGA-50-6673-01</code> (<em>EGFR</em> <code>H773dup</code> + <em>TP53</em> <code>R337C</code>).
+      </p>
+
+      <div class="figure-card">
+        <img src="./results/fig1_cellgemma_pathways_and_met_delta.png" alt="CellGemma predicted pathway shifts across 6 perturbation arms and TCGA-LUAD tumors, plus differential genes added by MET blockade over EGFR alone" data-zoom>
+        <div class="figure-caption">
+          <span><strong>Figure 1.</strong> Left: Mean predicted log-expression shifts across 6 curated oncology pathways for all 6 perturbation arms on <code>tahoe</code> EGFR+/MET+ NSCLC cells and both TCGA-LUAD exon 20 tumors. Right: Specific transcriptional leverage added by dual <code>EGFR+MET</code> blockade beyond <code>EGFR</code> knockdown alone.</span>
+          <span class="zoom-hint">Click image to enlarge</span>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="./results/fig2_concordance_and_marker_genes.png" alt="Genetic vs chemical target-drug concordance scatter plot (r=0.71) and key marker gene heatmap" data-zoom>
+        <div class="figure-caption">
+          <span><strong>Figure 2.</strong> Left: Cross-modality target&ndash;drug concordance between dual genetic <code>EGFR+MET</code> knockdown and in-distribution small-molecule surrogates (Sunvozertinib+Capmatinib and Lazertinib+Capmatinib, both <code>r = 0.71</code>). Right: Individual signaling, apoptosis, surface-antigen, and bypass markers across all 6 arms.</span>
+          <span class="zoom-hint">Click image to enlarge</span>
+        </div>
+      </div>
+
+      <div class="findings-list">
+        <div class="finding">
+          <h4>ER-stress &amp; growth arrest hit #1 and #2 genome-wide in TCGA Exon 20 + TP53*</h4>
+          <p>In <code>TCGA-44-5645-01</code> (near-loop exon 20 ins + truncating <em>TP53</em>), dual <code>EGFR+MET</code> knockdown drove <code>PPP1R15A</code> (GADD34, <code>+0.349</code>) and <code>ATF4</code> (<code>+0.299</code>) to the top of the entire transcriptome, while <code>TCGA-50-6673-01</code> showed deep MAPK/ERK shutdown (<code>&minus;0.031</code>).</p>
+        </div>
+        <div class="finding">
+          <h4>What MET adds beyond EGFR alone</h4>
+          <p>Adding MET blockade drove <strong>Bypass / HER2 / EMT tracks 3&times; lower</strong> (<code>&minus;0.012</code> vs <code>&minus;0.004</code>; <code>MET_KD</code> alone <code>&minus;0.033</code>), suppressing extracellular-matrix/invasion and lipid-survival genes (<code>LAMC1</code>, <code>ACSL3</code>, <code>USP34</code>, <code>FTH1</code>, <code>LRP1</code>) while lifting pro-apoptotic <code>PDCD5</code>.</p>
+        </div>
+        <div class="finding">
+          <h4>MAPK &amp; mitochondrial respiration collapse</h4>
+          <p>Every dual/TKI arm suppressed <code>EGFR</code> (<code>&minus;0.14</code> to <code>&minus;0.28</code>), nuclear ERK feedback phosphatase <code>DUSP5</code> (<code>&minus;0.13</code> to <code>&minus;0.17</code>), <code>CCND1</code> (<code>&minus;0.05</code>), and mitochondrial Complex I/IV/V subunits (<code>MT-CO3</code>, <code>MT-ATP6</code>, <code>MT-CO1</code>, <code>MT-ND1</code>).</p>
+        </div>
+        <div class="finding">
+          <h4>Cell-intrinsic immune visibility rises</h4>
+          <p>Even inside isolated cancer cells, every Tahoe arm turned UP <code>B2M</code> (<code>+0.06</code> to <code>+0.11</code>, MHC Class I presentation) and <code>CALR</code> (<code>+0.05</code>, calreticulin &ldquo;eat-me&rdquo; chaperone for macrophage clearance).</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="pathway-table" aria-label="CellGemma and wet-lab pathway score table">
+          <thead>
+            <tr>
+              <th>Cohort &amp; Perturbation Arm</th>
+              <th class="num">MAPK / ERK</th>
+              <th class="num">PI3K / AKT</th>
+              <th class="num">Proliferation</th>
+              <th class="num">Apoptosis / Arrest</th>
+              <th class="num">Immune Visibility</th>
+              <th class="num">Bypass / HER2 / EMT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="7" class="val-neu">Loading pathway scores from results/summary.json&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- WET-LAB HUMAN NSCLC (GSE294175) -->
+  <section class="section" id="wetlab-tumor">
+    <div class="container">
+      <div class="section-tag">04 · Real Wet-Lab Human NSCLC scRNA-seq (GSE294175 · 22,854 Cells)</div>
+      <h2>Tracking real human tumors from treatment response to eventual escape&mdash;and validating CellGemma</h2>
+      <p class="section-intro">
+        To ground CellGemma against real experimental biology, we analyzed 22,854 human <em>EGFR</em>-mutant lung adenocarcinoma single cells from NCBI GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE294175" target="_blank" rel="noopener"><code>GSE294175</code></a> (Vehicle, 7-day Amivantamab + Lazertinib drug-tolerant persisters, and 28-day Regrowth), then fed pseudobulked Vehicle cells directly into CellGemma for a blind head-to-head check.
+      </p>
+
+      <div class="timeline-grid">
+        <div class="timeline-step">
+          <span class="badge badge-blue">Baseline · 8,084 Cells</span>
+          <h4>Untreated Vehicle</h4>
+          <ul>
+            <li>High baseline <code>EGFR</code> (<code>0.808</code>), active MAPK (<code>DUSP6</code> <code>0.107</code>, <code>ETV4</code> <code>0.032</code>), proliferating (<code>MKI67</code> <code>0.094</code>, <code>CCND1</code> <code>0.234</code>).</li>
+            <li>Low baseline <code>ERBB2</code>/HER2 (<code>0.050</code>) and <code>BCL2L11</code>/BIM (<code>0.020</code>).</li>
+          </ul>
+        </div>
+
+        <div class="timeline-step">
+          <span class="badge badge-teal">Day 7 On-Treatment · 8,803 Cells</span>
+          <h4>Active Shutdown + MHC-I Surge</h4>
+          <ul>
+            <li><code>EGFR</code> drops (<code>&minus;0.206</code>), <code>DUSP6</code> falls <strong>5&times;</strong>, <code>ETV4</code> falls <strong>6&times;</strong>, <code>MKI67</code> halves, pro-apoptotic <strong>BIM (<code>BCL2L11</code>) more than doubles</strong>.</li>
+            <li><strong>Massive immune-visibility spike (<code>+0.074</code>):</strong> <code>B2M</code> jumps <code>2.269 &rarr; 2.519</code> and <code>HLA-A</code> jumps <code>1.006 &rarr; 1.137</code>.</li>
+            <li>Early persister survival rewiring: <code>ERBB2</code> (~2&times;), <code>ERBB3</code> (&gt;2.5&times;), and <code>VIM</code> (2&times;) rise.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-step">
+          <span class="badge badge-crimson">Day 28 Regrowth · 5,967 Cells</span>
+          <h4>Immune Hiding &amp; Pathway Rebound</h4>
+          <ul>
+            <li><strong>Immune visibility flips from <code>+0.074</code> to <code>&minus;0.084</code>:</strong> <code>B2M</code> plunges <code>&minus;0.205</code> and <code>HLA-A</code> drops <code>&minus;0.108</code> as escaping cells hide MHC-I.</li>
+            <li><code>EGFR</code> (<code>1.030</code>), <code>MET</code> (<code>0.264</code>, 2&times; baseline), <code>MYC</code> (&gt;2&times;), and <code>MKI67</code>/<code>CCND1</code> rebound.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="./results/fig3_real_gse294175_and_cellgemma_validation.png" alt="Real wet-lab GSE294175 pathway trajectory vs CellGemma predictions and Top-200 DEG scatter validation" data-zoom>
+        <div class="figure-caption">
+          <span><strong>Figure 3.</strong> Left: Wet-lab Day 7 DTP and Day 28 Regrowth pathways vs. CellGemma predictions on the exact same Vehicle tumor cells. Center: Gene-level Day 7 vs. Day 28 shifts. Right: Head-to-head top-200 real DEG correlation&mdash;in-distribution <code>LAZ_PLUS_CAP</code> (<code>r = +0.243</code>) and <code>DUAL_EGFR_MET_KD</code> (<code>r = +0.210</code>) beat zero-shot <code>AMI_ZEROSHOT</code> (<code>r = +0.079</code>) by 3&times;, and <code>LAZ_PLUS_CAP</code> matches the exact wet-lab MAPK shutdown magnitude (<code>&minus;0.033</code> vs. <code>&minus;0.033</code>).</span>
+          <span class="zoom-hint">Click image to enlarge</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WET-LAB NK ADCC (GSE341700) -->
+  <section class="section" id="nk-adcc">
+    <div class="container">
+      <div class="section-tag">05 · Real Wet-Lab Immune Killing (GSE341700 · Sorted Human NK Cells)</div>
+      <h2>What isolated tumor models miss: low-fucose Fc&gamma;RIIIa killing &amp; immune recruitment</h2>
+      <p class="section-intro">
+        In NCBI GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE341700" target="_blank" rel="noopener"><code>GSE341700</code></a>, purified human NK cells were co-cultured with EGFR+/MET+ tumor cells <strong>without drug</strong> vs. <strong>with amivantamab</strong>. Adding amivantamab ignites direct NK cytotoxicity, macrophage/trogocytosis chemokines, and cDC1 dendritic-cell recruitment&mdash;a potent partner for the MHC-I surge seen on Day 7 and a high-TMB (<code>24.01 mut/Mb</code>) tumor.
+      </p>
+
+      <div class="figure-card">
+        <img src="./results/fig4_real_nk_adcc_amivantamab.png" alt="Volcano plot and effector bar chart of sorted human NK cells co-cultured with tumor cells plus amivantamab (GSE341700)" data-zoom>
+        <div class="figure-caption">
+          <span><strong>Figure 4.</strong> Left: Volcano plot of sorted human NK cells co-cultured with EGFR+/MET+ tumor cells + amivantamab vs. no drug (Welch's t-test across n=3 replicates). Right: Fold changes and absolute FPKM expression across Fc&gamma;RIIIa activation, direct cytolysis, macrophage/trogocytosis chemokine, and cDC1 recruitment modules.</span>
+          <span class="zoom-hint">Click image to enlarge</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="nk-table" aria-label="NK-cell ADCC effector gene shifts in GSE341700">
+          <thead>
+            <tr>
+              <th>Gene</th>
+              <th>Immune Role</th>
+              <th class="num">No Drug (FPKM)</th>
+              <th class="num">+ Amivantamab (FPKM)</th>
+              <th class="num">log2 Fold Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="5" class="val-neu">Loading NK-cell ADCC readouts from results/summary.json&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTIFACTS & REPRODUCIBILITY -->
+  <section class="section" id="artifacts">
+    <div class="container">
+      <div class="section-tag">06 · Reproducible Code, Notebooks &amp; Primary Sources</div>
+      <h2>Inspect, download, or re-run everything</h2>
+      <p class="section-intro">
+        Every figure, number, and 3D structure on this page is generated directly from the notebook below (executed end-to-end on a Google Colab NVIDIA L4 GPU in full <code>bfloat16</code>).
+      </p>
+
+      <div class="download-grid">
+        <div class="download-card">
+          <div>
+            <h3>Reproducible Colab Notebook (Clean)</h3>
+            <p>Self-contained notebook with automatic L4/A100 <code>bfloat16</code> or free-T4 4-bit loading, batched inference (<code>batch_size=5</code>), disk caching, cBioPortal live fetch, and GEO loaders.</p>
+          </div>
+          <div class="download-actions">
+            <a class="btn btn-colab" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-egfr-exon20/notebooks/cellgemma_amivantamab_egfr_ex20ins.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+            <a class="btn" href="./notebooks/cellgemma_amivantamab_egfr_ex20ins.ipynb" download>Download .ipynb</a>
+            <span class="file-size">78 KB</span>
+          </div>
+        </div>
+
+        <div class="download-card">
+          <div>
+            <h3>Executed Notebook (Full L4 bfloat16 Run)</h3>
+            <p>Complete executed notebook containing all 53 CellGemma generations, embedded 3D PDB viewers, printed logs, pathway tables, and high-resolution figures.</p>
+          </div>
+          <div class="download-actions">
+            <a class="btn btn-primary" href="./notebooks/cellgemma_amivantamab_egfr_ex20ins_executed.ipynb" download>Download Executed .ipynb</a>
+            <span class="file-size">9.1 MB</span>
+          </div>
+        </div>
+
+        <div class="download-card">
+          <div>
+            <h3>Structured Results (JSON)</h3>
+            <p>Machine-readable pathway scores across all 6 CellGemma arms, TCGA exon 20 tumors, real <code>GSE294175</code> Day 7 / Day 28 shifts, and <code>GSE341700</code> NK-cell FPKMs.</p>
+          </div>
+          <div class="download-actions">
+            <a class="btn" href="./results/summary.json" target="_blank" rel="noopener">View summary.json</a>
+            <a class="btn" href="./results/summary.json" download>Download JSON</a>
+            <span class="file-size">4.7 KB</span>
+          </div>
+        </div>
+
+        <div class="download-card">
+          <div>
+            <h3>Public GitHub Repository</h3>
+            <p>Full source of this site, notebooks, and figures under the Apache 2.0 license, continuously deployed to <code>residualscience.com</code> via Cloudflare Pages.</p>
+          </div>
+          <div class="download-actions">
+            <a class="btn btn-primary" href="https://github.com/theamanbhargava/residualscience.com" target="_blank" rel="noopener">theamanbhargava/residualscience.com &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:2.2rem; font-size:1.05rem;">Primary Sources &amp; Public Datasets</h3>
+      <ol class="ref-list">
+        <li>Google DeepMind (2026). <em>CellGemma (<code>google/cellgemma-e4b</code>): Predicting Transcriptional Responses to Diverse Perturbations</em>. <a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">Hugging Face</a> · <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">Technical Report PDF</a>.</li>
+        <li>Yun J. et al. (2020). <em>Antitumor Activity of Amivantamab (JNJ-61186372), an EGFR&ndash;MET Bispecific Antibody, in Diverse Models of EGFR Exon 20 Insertion&ndash;Driven NSCLC</em>. <em>Cancer Discovery</em> 10(8):1194&ndash;1209.</li>
+        <li>RCSB Protein Data Bank crystal structures: <a href="https://www.rcsb.org/structure/4LRM" target="_blank" rel="noopener"><code>4LRM</code></a> (EGFR D770_N771insNPG kinase), <a href="https://www.rcsb.org/structure/6WVZ" target="_blank" rel="noopener"><code>6WVZ</code></a> (amivantamab anti-MET Fab + MET), <a href="https://www.rcsb.org/structure/1YY9" target="_blank" rel="noopener"><code>1YY9</code></a> (anti-EGFR Fab + EGFR domain III).</li>
+        <li>TCGA-LUAD PanCancer Atlas via <a href="https://www.cbioportal.org/" target="_blank" rel="noopener">cBioPortal</a> (samples <code>TCGA-44-5645-01</code> and <code>TCGA-50-6673-01</code>).</li>
+        <li>NCBI GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE294175" target="_blank" rel="noopener"><code>GSE294175</code></a>: <em>HER2 Overexpression Drives Drug-Tolerant Persisters to First-Line Amivantamab and Lazertinib in EGFR-Mutant NSCLC</em>.</li>
+        <li>NCBI GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE341700" target="_blank" rel="noopener"><code>GSE341700</code></a>: <em>NK cells co-cultured with EGFR+/MET+ tumor cells with and without Amivantamab</em>.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span><strong>Residual Science</strong> &middot; Open computational biology notes (Apache 2.0)</span>
+    <span><a href="/">All Studies</a> &middot; <a href="https://github.com/theamanbhargava/residualscience.com" target="_blank" rel="noopener">GitHub</a> &middot; <a href="./results/summary.json">summary.json</a></span>
+  </div>
+</footer>
+
+<!-- Image Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure viewer">
+  <button class="lightbox-close" id="lightbox-close" type="button">ESC &times;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script src="https://3dmol.org/build/3Dmol-min.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>

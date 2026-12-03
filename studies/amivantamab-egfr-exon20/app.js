@@ -255,7 +255,7 @@
 
   async function hydrateTables() {
     try {
-      const resp = await fetch("/results/summary.json");
+      const resp = await fetch("./results/summary.json");
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = await resp.json();
 
