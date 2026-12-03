@@ -135,7 +135,7 @@
     if (rcsbEl) rcsbEl.href = `https://www.rcsb.org/structure/${pdbId}`;
   }
 
-  async function loadPdbStructure(pdbId) {
+  async function loadPdbStructure(pdbId, attempt = 0) {
     currentPdb = pdbId;
     renderCaption(pdbId);
 
@@ -144,7 +144,15 @@
     if (!canvasEl) return;
 
     if (typeof window.$3Dmol === "undefined") {
-      if (statusEl) {
+      if (attempt < 20) {
+        if (statusEl) {
+          statusEl.style.display = "flex";
+          statusEl.textContent = `Loading 3D viewer for PDB ${pdbId}…`;
+        }
+        setTimeout(() => {
+          if (currentPdb === pdbId) loadPdbStructure(pdbId, attempt + 1);
+        }, 400);
+      } else if (statusEl) {
         statusEl.textContent = "3Dmol.js unavailable offline — use the RCSB PDB link below.";
       }
       return;
@@ -307,6 +315,42 @@
   }
 
   // ---------------------------------------------------------------------------
+  // 0. Mobile Navigation Drawer
+  // ---------------------------------------------------------------------------
+  function initMobileMenu() {
+    const toggle = document.getElementById("menu-toggle");
+    const drawer = document.getElementById("mobile-drawer");
+    if (!toggle || !drawer) return;
+
+    function setOpen(open) {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      drawer.classList.toggle("open", open);
+      drawer.hidden = !open;
+    }
+
+    toggle.addEventListener("click", () => {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (drawer.hidden) return;
+      if (!drawer.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1020 && !drawer.hidden) setOpen(false);
+    });
+  }
+
+  // ---------------------------------------------------------------------------
   // 3. Figure Lightbox
   // ---------------------------------------------------------------------------
   function initLightbox() {
@@ -336,8 +380,15 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    initMobileMenu();
     init3DViewer();
     hydrateTables();
     initLightbox();
+
+    window.addEventListener("resize", () => {
+      if (viewer && typeof viewer.resize === "function") {
+        viewer.resize();
+      }
+    });
   });
 })();

@@ -10,6 +10,7 @@ Live site: **[https://residualscience.com](https://residualscience.com)**
 
 | # | Date | Domain | Study | Notebook |
 | :--- | :--- | :--- | :--- | :--- |
+| **02** | 2026-12-03 | Computational Oncology | [**The Two-Phase Escape Architecture of Amivantamab in *EGFR*-Mutant NSCLC**](https://residualscience.com/studies/amivantamab-two-phase-escape/) — Epithelial-purified `GSE294175` (45,997 cells), 6 independent validation cohorts (`GSE302284`, `GSE341996`, `GSE303284`, `GSE341700`, `TCGA-LUAD` n=510, 9,726 genomes × `PDB 6WVZ`), and 252 negative-control-calibrated 4-seed `CellGemma` GPU simulations nominating stage-locked HDACi & statin countermeasures. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-two-phase-escape/notebooks/amivantamab_two_phase_escape.ipynb) |
 | **01** | 2026-12-03 | Computational Oncology | [**How Amivantamab Acts on *EGFR* Exon 20 Insertion Lung Adenocarcinoma**](https://residualscience.com/studies/amivantamab-egfr-exon20/) — CellGemma (`google/cellgemma-e4b`, L4 `bfloat16`), 3D crystal structures (`4LRM`, `6WVZ`, `1YY9`), TCGA-LUAD exon 20 tumors, and real wet-lab `GSE294175` & `GSE341700` RNA-seq. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-egfr-exon20/notebooks/cellgemma_amivantamab_egfr_ex20ins.ipynb) |
 
 ---

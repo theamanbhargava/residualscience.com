@@ -1,5 +1,31 @@
 [
   {
+    "id": "02",
+    "slug": "amivantamab-two-phase-escape",
+    "url": "/studies/amivantamab-two-phase-escape/",
+    "title": "The Two-Phase Escape Architecture of Amivantamab in EGFR-Mutant NSCLC",
+    "date": "2026-12-03",
+    "domain": "Computational Oncology",
+    "tags": [
+      "Novel Discovery",
+      "Amivantamab",
+      "scRNA-seq",
+      "CellGemma",
+      "Lipid Rafts & Statins",
+      "HDAC Inhibitors",
+      "PDB 6WVZ"
+    ],
+    "summary": "Auditing 65,658 single cells (45,997 purified epithelial tumor cells across all 9 replicates of GSE294175), 6 independent validation cohorts (GSE302284, GSE341996, GSE303284, GSE341700, TCGA-LUAD n=510, and 9,726 lung genomes against PDB 6WVZ), and 252 negative-control-calibrated CellGemma L4 GPU runs uncovers a two-phase amivantamab escape program: an unreported Day-7 Fc-evasion shield (CD24/CD47/VTCN1/SECTM1/CEACAM5/MUC16) and a biphasic LXR-efflux to Mevalonate/CAV1 lipid-raft overdrive + squamous/MHC-II collapse in regrowth—paired with 4-seed validated HDACi and statin countermeasures.",
+    "highlights": [
+      "11/11 pure-epithelial Fc-evasion shield UP in Day-7 DTP (MW p=2.1e-7; 80.8% carry >=3 shields)",
+      "Biphasic LXR efflux -> 20/21 Mevalonate + 22x CAV1 overdrive & 9/9 MHC-II collapse (TCGA OS p=0.0046)",
+      "4-seed CellGemma vs 6 negative controls: HDACi collapses DTP/CD24/Squamous (p<0.001) & Statins collapse Phase II CAV1 (p=0.001, 87.5% = CRISPR HMGCR)"
+    ],
+    "figure": "/studies/amivantamab-two-phase-escape/results/fig2_seven_model_conservation.png",
+    "colab_url": "https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-two-phase-escape/notebooks/amivantamab_two_phase_escape.ipynb",
+    "summary_json": "/studies/amivantamab-two-phase-escape/results/summary.json"
+  },
+  {
     "id": "01",
     "slug": "amivantamab-egfr-exon20",
     "url": "/studies/amivantamab-egfr-exon20/",
@@ -16,9 +42,9 @@
     ],
     "summary": "A multi-modal dissection of how amivantamab (an EGFR x MET bispecific IgG1 antibody) acts on EGFR D770delinsGY + TP53-mutant high-TMB lung adenocarcinoma—integrating X-ray crystallography (4LRM, 6WVZ, 1YY9), full bfloat16 CellGemma simulations across TCGA-LUAD exon 20 tumors, and real wet-lab amivantamab scRNA-seq (GSE294175) and NK-cell ADCC RNA-seq (GSE341700).",
     "highlights": [
-      "r = 0.71 genetic ↔ chemical concordance in CellGemma",
-      "MHC-I visibility +0.074 on Day 7 → −0.084 at Regrowth (GSE294175)",
-      "3.3× EGR1 + TNF/GZMB/CSF2/XCL2 surge in NK cells (GSE341700)"
+      "r = 0.71 genetic <-> chemical concordance in CellGemma",
+      "MHC-I visibility +0.074 on Day 7 -> -0.084 at Regrowth (GSE294175)",
+      "3.3x EGR1 + TNF/GZMB/CSF2/XCL2 surge in NK cells (GSE341700)"
     ],
     "figure": "/studies/amivantamab-egfr-exon20/results/fig4_real_nk_adcc_amivantamab.png",
     "colab_url": "https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-egfr-exon20/notebooks/cellgemma_amivantamab_egfr_ex20ins.ipynb",

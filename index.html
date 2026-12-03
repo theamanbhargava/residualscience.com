@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Residual Science — Open Computational Experiments &amp; Mechanistic Deep Dives</title>
-  <meta name="description" content="Residual Science is an open scientific lab notebook: reproducible computational experiments, interactive visualizations, and honest validation against real-world data across biology, chemistry, physics, and scientific AI.">
-  <meta property="og:title" content="Residual Science">
-  <meta property="og:description" content="Open computational experiments, mechanistic deep dives, and reproducible notebooks across science — separating real signal from background noise.">
-  <meta property="og:image" content="https://residualscience.com/studies/amivantamab-egfr-exon20/results/fig4_real_nk_adcc_amivantamab.png">
+  <meta name="description" content="Residual Science is an open scientific lab notebook: reproducible computational experiments, interactive visualizations, and honest validation against real-world data across biology, chemistry, physics, materials, and scientific AI.">
+  <meta property="og:title" content="Residual Science — Open Computational Experiments">
+  <meta property="og:description" content="Reproducible computational experiments, mechanistic deep dives, and honest validation against public experimental data across science.">
+  <meta property="og:image" content="https://residualscience.com/studies/amivantamab-two-phase-escape/results/fig2_seven_model_conservation.png">
   <meta property="og:url" content="https://residualscience.com">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -26,10 +26,30 @@
     </a>
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="#studies">Studies</a>
-      <a href="#ethos">Approach</a>
-      <a href="#upcoming">What's Next</a>
+      <a href="#ethos">Methodology</a>
+      <a href="#upcoming">Scope</a>
     </nav>
     <div class="header-actions">
+      <a class="btn hide-mobile" href="/studies.json" target="_blank" rel="noopener">studies.json</a>
+      <a class="btn btn-primary btn-compact btn-mobile-hide-xs" href="https://github.com/theamanbhargava/residualscience.com" target="_blank" rel="noopener">GitHub</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <svg class="icon-menu" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+      <a href="#studies"><span>Published Studies</span><span aria-hidden="true">&rarr;</span></a>
+      <a href="#ethos"><span>Methodology</span><span aria-hidden="true">&rarr;</span></a>
+      <a href="#upcoming"><span>Multi-Domain Scope</span><span aria-hidden="true">&rarr;</span></a>
+    </nav>
+    <div class="mobile-drawer-actions">
       <a class="btn" href="/studies.json" target="_blank" rel="noopener">studies.json</a>
       <a class="btn btn-primary" href="https://github.com/theamanbhargava/residualscience.com" target="_blank" rel="noopener">GitHub</a>
     </div>
@@ -38,18 +58,51 @@
 
 <main>
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero hero-home">
     <div class="container">
-      <div class="kicker">OPEN SCIENTIFIC NOTEBOOK · REPRODUCIBLE COMPUTATIONAL STUDIES</div>
+      <div class="kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>OPEN SCIENTIFIC NOTEBOOK &middot; MULTI-DOMAIN COMPUTATIONAL STUDIES</span>
+      </div>
       <h1>Residual Science</h1>
       <p class="hero-lead">
-        Open computational experiments, mechanistic deep dives, and reproducible notebooks across biology, chemistry, physics, and scientific AI&mdash;built as new open foundation models and public experimental datasets become available. Named for the <strong>residual</strong>: the context-specific signal that remains once you subtract out the average.
+        Independent computational experiments, mechanistic deep dives, and reproducible notebooks across <strong>biology, chemistry, physics, materials, and scientific AI</strong>&mdash;published as open foundation models and real-world datasets arrive. Named for the <strong>residual</strong>: the context-specific signal that remains once you subtract out the average.
       </p>
-      <div class="hero-meta">
-        <span class="pill">Format: <strong>Open Notebooks + Interactive Web</strong></span>
-        <span class="pill">License: <strong>Apache 2.0</strong></span>
-        <span class="pill">Hosting: <strong>Cloudflare Pages</strong></span>
-        <span class="pill">Catalog: <strong><a href="/studies.json">/studies.json</a></strong></span>
+
+      <div class="hero-cta-row">
+        <a class="btn btn-primary" id="hero-latest-cta" href="/studies/amivantamab-two-phase-escape/">Read Latest Study (02) &rarr;</a>
+        <a class="btn" href="#studies">Browse All Studies</a>
+      </div>
+
+      <div class="hero-submeta">
+        <span>Zero-build static publication</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>Apache 2.0</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>Catalog: <a href="/studies.json">/studies.json</a></span>
+      </div>
+
+      <div class="ledger-grid" aria-label="Publication summary metrics">
+        <div class="ledger-card">
+          <div class="ledger-value teal" id="stat-studies">2</div>
+          <div class="ledger-label">Published Studies</div>
+          <div class="ledger-sub" id="stat-domains">Self-contained notebooks &amp; interactive web</div>
+        </div>
+        <div class="ledger-card">
+          <div class="ledger-value blue" id="stat-cells">100k+</div>
+          <div class="ledger-label">Single Cells Analyzed</div>
+          <div class="ledger-sub">4 public GEO series &middot; 7 NSCLC models + TCGA</div>
+        </div>
+        <div class="ledger-card">
+          <div class="ledger-value violet" id="stat-runs">305</div>
+          <div class="ledger-label">GPU Model Simulations</div>
+          <div class="ledger-sub">bfloat16 CellGemma runs (252 negative-control audited)</div>
+        </div>
+        <div class="ledger-card">
+          <div class="ledger-value amber" id="stat-repro">100%</div>
+          <div class="ledger-label">Reproducible Notebooks</div>
+          <div class="ledger-sub">Runnable Colab .ipynb + structured summary.json</div>
+        </div>
       </div>
     </div>
   </section>
@@ -57,14 +110,83 @@
   <!-- PUBLISHED STUDIES -->
   <section class="section" id="studies">
     <div class="container">
-      <div class="section-tag">Published Studies</div>
-      <h2>Experiments &amp; Deep Dives</h2>
-      <p class="section-intro">
-        Every study lives in its own self-contained folder under <code>/studies/&lt;slug&gt;/</code> with runnable notebooks, raw quantitative outputs, and interactive figures.
-      </p>
+      <div class="section-header-row">
+        <div>
+          <div class="section-tag">Published Studies</div>
+          <h2>Experiments &amp; Mechanistic Deep Dives</h2>
+          <p class="section-intro">
+            Each study ships in its own folder under <code>/studies/&lt;slug&gt;/</code> with runnable notebooks, structured quantitative outputs, and interactive explorers.
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-bar" aria-label="Filter studies by scientific domain">
+        <div class="filter-pills" id="domain-filters" role="group" aria-label="Scientific domain filters">
+          <button class="filter-pill active" type="button" data-domain="ALL" aria-pressed="true">
+            <span>All Studies</span>
+            <span class="filter-count">2</span>
+          </button>
+          <button class="filter-pill" type="button" data-domain="Computational Oncology" aria-pressed="false">
+            <span>Computational Oncology</span>
+            <span class="filter-count">2</span>
+          </button>
+        </div>
+        <span class="filter-status" id="filter-status">Showing 2 of 2 studies</span>
+      </div>
 
       <div class="study-list" id="study-list">
-        <!-- Static fallback for Study 01 (also hydrated dynamically from /studies.json) -->
+        <!-- Static fallback: Featured Latest Study (Study 02) -->
+        <article class="study-card study-card-featured">
+          <div>
+            <div class="study-eyebrow">
+              <span class="badge badge-ink">LATEST &middot; STUDY 02</span>
+              <span class="badge badge-teal">Novel Discovery</span>
+              <div class="study-meta">
+                <span>COMPUTATIONAL ONCOLOGY</span>
+                <span>&middot;</span>
+                <span>2026-12-03</span>
+              </div>
+            </div>
+            <h3>
+              <a href="/studies/amivantamab-two-phase-escape/">The Two-Phase Escape Architecture of Amivantamab in <em>EGFR</em>-Mutant NSCLC</a>
+            </h3>
+            <p class="study-summary">
+              Auditing 65,658 single cells (45,997 purified epithelial tumor cells across all 9 replicates of <code>GSE294175</code>), 6 independent validation cohorts (<code>GSE302284</code>, <code>GSE341996</code>, <code>GSE303284</code>, <code>GSE341700</code>, TCGA-LUAD n=510, and 9,726 lung genomes against <code>PDB 6WVZ</code>), and 252 negative-control-calibrated CellGemma L4 GPU runs uncovers a two-phase amivantamab escape program: an unreported Day-7 Fc-evasion shield (CD24/<wbr>CD47/<wbr>VTCN1/<wbr>SECTM1/<wbr>CEACAM5/<wbr>MUC16) and a biphasic LXR-efflux to Mevalonate/<wbr>CAV1 lipid-raft overdrive + squamous/<wbr>MHC-II collapse in regrowth&mdash;paired with 4-seed validated HDACi and statin countermeasures.
+            </p>
+            <ul class="study-highlights">
+              <li>11/11 pure-epithelial Fc-evasion shield UP in Day-7 DTP (MW p=2.1e-7; 80.8% carry &ge;3 shields)</li>
+              <li>Biphasic LXR efflux &rarr; 20/21 Mevalonate + 22&times; CAV1 overdrive &amp; 9/9 MHC-II collapse (TCGA OS p=0.0046)</li>
+              <li>4-seed CellGemma vs 6 negative controls: HDACi collapses DTP/<wbr>CD24/<wbr>Squamous (p&lt;0.001) &amp; Statins collapse Phase II CAV1 (p=0.001, 87.5% = CRISPR HMGCR)</li>
+            </ul>
+            <div class="study-tags">
+              <span class="pill">Novel Discovery</span>
+              <span class="pill">Amivantamab</span>
+              <span class="pill">scRNA-seq</span>
+              <span class="pill">CellGemma</span>
+              <span class="pill">Lipid Rafts &amp; Statins</span>
+              <span class="pill">HDAC Inhibitors</span>
+              <span class="pill">PDB 6WVZ</span>
+            </div>
+            <div class="download-actions">
+              <a class="btn btn-primary" href="/studies/amivantamab-two-phase-escape/">Read Study 02 &rarr;</a>
+              <a class="btn btn-colab" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-two-phase-escape/notebooks/amivantamab_two_phase_escape.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+              <a class="btn" href="/studies/amivantamab-two-phase-escape/results/summary.json" target="_blank" rel="noopener">summary.json</a>
+            </div>
+          </div>
+          <a class="study-thumb-wrap" href="/studies/amivantamab-two-phase-escape/">
+            <div class="study-thumb-stage">
+              <img src="/studies/amivantamab-two-phase-escape/results/fig2_seven_model_conservation.png" alt="Preview figure from Study 02: Seven-model cross-cohort conservation heatmap">
+            </div>
+            <div class="study-thumb-caption">
+              <span><strong>Key Figure</strong> &middot; 7-model cross-cohort matrix</span>
+              <span>Inspect &rarr;</span>
+            </div>
+          </a>
+        </article>
+
+        <div class="archive-divider">Earlier Studies</div>
+
+        <!-- Static fallback: Study 01 Archive Card -->
         <article class="study-card">
           <div>
             <div class="study-meta">
@@ -81,25 +203,32 @@
               A multi-modal dissection of how amivantamab (an EGFR &times; MET bispecific IgG1 antibody) acts on <code>EGFR D770delinsGY</code> + <code>TP53</code>-mutant high-TMB lung adenocarcinoma&mdash;integrating X-ray crystallography (<code>4LRM</code>, <code>6WVZ</code>, <code>1YY9</code>), full <code>bfloat16</code> CellGemma simulations across TCGA-LUAD exon 20 tumors, and real wet-lab amivantamab scRNA-seq (<code>GSE294175</code>) and NK-cell ADCC RNA-seq (<code>GSE341700</code>).
             </p>
             <ul class="study-highlights">
-              <li><strong>r = 0.71</strong> genetic (<code>EGFR+MET</code> KD) &harr; chemical (Sunvozertinib/Lazertinib + Capmatinib) concordance in CellGemma</li>
-              <li>Real wet-lab MHC-I visibility surges <strong>+0.074</strong> on Day 7 and flips to <strong>&minus;0.084</strong> upon immune-evading Regrowth (<code>GSE294175</code>)</li>
-              <li><strong>3.3&times;</strong> Fc&gamma;RIIIa trigger <code>EGR1</code> + <code>TNF</code>, <code>GZMB</code>, <code>CSF2</code>, and <code>XCL2</code> surge in sorted NK cells (<code>GSE341700</code>)</li>
+              <li>r = 0.71 genetic &harr; chemical concordance in CellGemma</li>
+              <li>MHC-I visibility +0.074 on Day 7 &rarr; &minus;0.084 at Regrowth (GSE294175)</li>
+              <li>3.3&times; EGR1 + TNF/<wbr>GZMB/<wbr>CSF2/<wbr>XCL2 surge in NK cells (GSE341700)</li>
             </ul>
             <div class="study-tags">
               <span class="pill">CellGemma</span>
               <span class="pill">EGFR Exon 20</span>
-              <span class="pill">3D PDB</span>
+              <span class="pill">Bispecific Antibody</span>
+              <span class="pill">3D Structural Biology</span>
               <span class="pill">scRNA-seq</span>
               <span class="pill">NK ADCC</span>
             </div>
             <div class="download-actions">
-              <a class="btn btn-primary" href="/studies/amivantamab-egfr-exon20/">Read Study &rarr;</a>
+              <a class="btn btn-primary" href="/studies/amivantamab-egfr-exon20/">Read Study 01 &rarr;</a>
               <a class="btn btn-colab" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-egfr-exon20/notebooks/cellgemma_amivantamab_egfr_ex20ins.ipynb" target="_blank" rel="noopener">Open in Colab</a>
               <a class="btn" href="/studies/amivantamab-egfr-exon20/results/summary.json" target="_blank" rel="noopener">summary.json</a>
             </div>
           </div>
-          <a class="study-thumb" href="/studies/amivantamab-egfr-exon20/">
-            <img src="/studies/amivantamab-egfr-exon20/results/fig4_real_nk_adcc_amivantamab.png" alt="Preview figure from Study 01: NK-cell ADCC activation by amivantamab">
+          <a class="study-thumb-wrap" href="/studies/amivantamab-egfr-exon20/">
+            <div class="study-thumb-stage">
+              <img src="/studies/amivantamab-egfr-exon20/results/fig4_real_nk_adcc_amivantamab.png" alt="Preview figure from Study 01: NK-cell ADCC activation by amivantamab">
+            </div>
+            <div class="study-thumb-caption">
+              <span><strong>Key Figure</strong> &middot; Sorted NK-cell ADCC (GSE341700)</span>
+              <span>Inspect &rarr;</span>
+            </div>
           </a>
         </article>
       </div>
@@ -111,21 +240,24 @@
     <div class="container">
       <div class="section-tag">Methodology</div>
       <h2>How every study here is built</h2>
+      <p class="section-intro">
+        Scientific AI models are powerful hypothesis generators&mdash;and prone to silent confounders. Every study here pairs in-silico inference with negative controls and primary experimental benchmarks.
+      </p>
       <div class="card-grid-3">
         <div class="card">
-          <span class="badge badge-teal">01 · Model Meets Reality</span>
+          <span class="badge badge-teal">01 &middot; Model Meets Reality</span>
           <h3>Benchmarked Against Real Data</h3>
-          <p>Foundation models are fascinating, and they also have real blind spots. Every in-silico experiment here is tested head-to-head against public wet-lab or experimental measurements&mdash;reporting honest numbers wherever models succeed or fall short.</p>
+          <p>Foundation models have real blind spots. Every computational claim is audited head-to-head against public experimental archives and matched negative controls&mdash;documenting failures alongside hits.</p>
         </div>
         <div class="card">
-          <span class="badge badge-blue">02 · End-to-End Reproducible</span>
+          <span class="badge badge-blue">02 &middot; End-to-End Reproducible</span>
           <h3>Runnable Notebooks &amp; Raw Outputs</h3>
-          <p>No mystery screenshots. Each study ships its runnable Colab notebook, executed outputs, structured <code>summary.json</code>, and citations back to the primary public archives (PDB, GEO, cBioPortal, Hugging Face, arXiv).</p>
+          <p>No mystery screenshots. Every study ships a runnable Colab notebook, executed outputs, structured <code>summary.json</code>, and citations back to primary public records (GEO, PDB, cBioPortal, Hugging Face).</p>
         </div>
         <div class="card">
-          <span class="badge badge-amber">03 · Multi-Domain &amp; Open</span>
-          <h3>Built to Expand</h3>
-          <p>Residual Science isn't limited to a single field. As new open scientific models, datasets, and questions appear&mdash;across biology, chemistry, physics, or materials&mdash;each becomes a self-contained study under <code>/studies/</code>.</p>
+          <span class="badge badge-amber">03 &middot; Multi-Domain &amp; Open</span>
+          <h3>Built to Expand Across Science</h3>
+          <p>Residual Science is not tied to one discipline. As compelling open models and datasets emerge across biology, chemistry, physics, or materials, each becomes a self-contained study under <code>/studies/</code>.</p>
         </div>
       </div>
     </div>
@@ -134,23 +266,32 @@
   <!-- EXPANDING HORIZONS -->
   <section class="section" id="upcoming">
     <div class="container">
-      <div class="section-tag">Expanding Scope</div>
-      <h2>Areas open for future studies</h2>
+      <div class="section-tag">Multi-Domain Scope</div>
+      <h2>Research domains &amp; open horizons</h2>
       <p class="section-intro">
-        New studies are added organically as open models and compelling scientific questions come up.
+        Domain filter pills above expand automatically from <code>/studies.json</code> as new experiments are published across disciplines.
       </p>
       <div class="topic-grid">
         <div class="topic-card">
+          <div class="topic-card-top">
+            <span class="badge badge-teal" id="bio-study-badge">Active &middot; 2 Studies</span>
+          </div>
           <h3>Molecular &amp; Cellular Biology</h3>
-          <p>Perturbation foundation models, structural protein-ligand complexes, single-cell dynamics, and immune-microenvironment datasets.</p>
+          <p>Perturbation foundation models, structural protein-ligand complexes, single-cell dynamics, and immune-microenvironment cohorts.</p>
         </div>
-        <div class="topic-card">
+        <div class="topic-card is-horizon">
+          <div class="topic-card-top">
+            <span class="badge badge-blue">Open Horizon</span>
+          </div>
           <h3>Chemistry &amp; Materials</h3>
-          <p>Small-molecule property prediction, catalyst &amp; crystal structure screening, and open computational chemistry benchmarks.</p>
+          <p>Small-molecule property prediction, catalyst &amp; crystal structure screening, battery electrolytes, and open quantum-chemistry benchmarks.</p>
         </div>
-        <div class="topic-card">
+        <div class="topic-card is-horizon">
+          <div class="topic-card-top">
+            <span class="badge badge-violet">Open Horizon</span>
+          </div>
           <h3>Physics, Earth &amp; Scientific AI</h3>
-          <p>Neural surrogates for physical systems, open scientific datasets, and rigorous failure-mode evaluations of new AI-for-science releases.</p>
+          <p>Neural surrogates for physical systems, open observational datasets, and negative-control failure-mode audits of new AI-for-science releases.</p>
         </div>
       </div>
     </div>

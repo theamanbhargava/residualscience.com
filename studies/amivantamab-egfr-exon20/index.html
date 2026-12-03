@@ -26,13 +26,37 @@
     </a>
     <nav class="nav-links" aria-label="Section navigation">
       <a href="#mechanisms">Mechanisms</a>
-      <a href="#structures">3D Structures</a>
+      <a href="#structures">3D PDB</a>
       <a href="#cellgemma">CellGemma</a>
-      <a href="#wetlab-tumor">Wet-Lab Tumor</a>
-      <a href="#nk-adcc">NK Killing</a>
-      <a href="#artifacts">Files &amp; Code</a>
+      <a href="#wetlab-tumor">Wet-Lab</a>
+      <a href="#nk-adcc">NK ADCC</a>
+      <a href="#artifacts">Files</a>
     </nav>
     <div class="header-actions">
+      <a class="btn btn-colab btn-compact btn-mobile-hide-xs" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-egfr-exon20/notebooks/cellgemma_amivantamab_egfr_ex20ins.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+      <a class="btn btn-primary btn-compact hide-mobile" href="https://github.com/theamanbhargava/residualscience.com" target="_blank" rel="noopener">GitHub</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle section menu">
+        <svg class="icon-menu" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav class="mobile-drawer-links" aria-label="Mobile section navigation">
+      <a href="/"><span>&larr; All Studies</span></a>
+      <a href="#mechanisms"><span>01 &middot; Mechanistic Architecture</span></a>
+      <a href="#structures"><span>02 &middot; Interactive 3D Structures</span></a>
+      <a href="#cellgemma"><span>03 &middot; CellGemma Simulations</span></a>
+      <a href="#wetlab-tumor"><span>04 &middot; Wet-Lab NSCLC (GSE294175)</span></a>
+      <a href="#nk-adcc"><span>05 &middot; NK-Cell ADCC (GSE341700)</span></a>
+      <a href="#artifacts"><span>06 &middot; Notebooks &amp; Primary Sources</span></a>
+    </nav>
+    <div class="mobile-drawer-actions">
       <a class="btn btn-colab" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-egfr-exon20/notebooks/cellgemma_amivantamab_egfr_ex20ins.ipynb" target="_blank" rel="noopener">Open in Colab</a>
       <a class="btn btn-primary" href="https://github.com/theamanbhargava/residualscience.com" target="_blank" rel="noopener">GitHub</a>
     </div>
@@ -229,6 +253,7 @@
           </tbody>
         </table>
       </div>
+      <div class="table-scroll-hint">Swipe table horizontally to view all pathways &harr;</div>
     </div>
   </section>
 
@@ -314,6 +339,7 @@
           </tbody>
         </table>
       </div>
+      <div class="table-scroll-hint">Swipe table horizontally to view all FPKM columns &harr;</div>
     </div>
   </section>
 
@@ -368,7 +394,7 @@
             <p>Full source of this site, notebooks, and figures under the Apache 2.0 license, continuously deployed to <code>residualscience.com</code> via Cloudflare Pages.</p>
           </div>
           <div class="download-actions">
-            <a class="btn btn-primary" href="https://github.com/theamanbhargava/residualscience.com" target="_blank" rel="noopener">theamanbhargava/residualscience.com &rarr;</a>
+            <a class="btn btn-primary" href="https://github.com/theamanbhargava/residualscience.com" target="_blank" rel="noopener">Open GitHub Repository &rarr;</a>
           </div>
         </div>
       </div>
@@ -399,7 +425,7 @@
   <img id="lightbox-img" src="" alt="">
 </div>
 
-<script src="https://3dmol.org/build/3Dmol-min.js" defer></script>
+<script src="https://3dmol.org/build/3Dmol-min.js" async></script>
 <script src="./app.js" defer></script>
 </body>
 </html>

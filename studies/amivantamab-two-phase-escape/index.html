@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Residual Science — The Two-Phase Escape Architecture of Amivantamab in EGFR-Mutant NSCLC</title>
+  <meta name="description" content="Multi-cohort single-cell and negative-control-calibrated CellGemma discovery of coordinated innate-immune shielding (CD24/CD47/VTCN1/SECTM1/CEACAM5/MUC16), biphasic LXR-to-mevalonate/CAV1 lipid-raft rewiring, and stage-specific HDACi and statin countermeasures in amivantamab-treated EGFR-mutant NSCLC.">
+  <meta property="og:title" content="The Two-Phase Escape Architecture of Amivantamab in EGFR-Mutant NSCLC">
+  <meta property="og:description" content="65,658 single cells (45,997 purified epithelial tumor cells), 7 independent EGFR-mutant NSCLC models, TCGA-LUAD survival, PDB 6WVZ epitope audit, and 252 negative-control-calibrated CellGemma L4 GPU simulations.">
+  <meta property="og:image" content="https://residualscience.com/studies/amivantamab-two-phase-escape/results/fig2_seven_model_conservation.png">
+  <meta property="og:url" content="https://residualscience.com/studies/amivantamab-two-phase-escape/">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://3Dmol.org/build/3Dmol-min.js" async></script>
+  <style>
+    .s2-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 1rem 0 0.85rem; }
+    .s2-select, .s2-input {
+      font-family: var(--font-sans); font-size: 0.84rem; padding: 0.48rem 0.72rem;
+      border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+      min-width: 0; max-width: 100%; flex: 1 1 180px;
+    }
+    .s2-table-meta {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.4rem 1rem; margin: 0 0 0.55rem; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted);
+    }
+    .s2-table-wrap {
+      width: 100%; max-width: 100%; max-height: 460px; overflow: auto; -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
+    }
+    .s2-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.82rem; min-width: 680px; }
+    .s2-table th {
+      position: sticky; top: 0; z-index: 2; text-align: left; padding: 0.68rem 0.72rem;
+      background: var(--surface-subtle); border-bottom: 1px solid var(--border-strong);
+      font-family: var(--font-mono); font-size: 0.73rem; color: var(--ink-2); white-space: nowrap;
+    }
+    .s2-table td { padding: 0.54rem 0.72rem; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; background: var(--surface); }
+    .s2-table th:first-child,
+    .s2-table td:first-child {
+      position: sticky; left: 0; z-index: 1; border-right: 1px solid var(--border); white-space: nowrap;
+    }
+    .s2-table th:first-child { z-index: 3; background: var(--surface-subtle); }
+    .s2-table tr:last-child td { border-bottom: none; }
+    .s2-table tr:hover td { background: #f8fafc; }
+    .s2-table tr.is-neg td { background: #f8fafc; color: var(--muted); }
+    .s2-num-up { color: #b91c1c; font-weight: 600; font-family: var(--font-mono); white-space: nowrap; }
+    .s2-num-dn { color: #0f766e; font-weight: 600; font-family: var(--font-mono); white-space: nowrap; }
+    .s2-num-neu { color: var(--muted); font-family: var(--font-mono); white-space: nowrap; }
+    .s2-chip { display: inline-block; padding: 0.14rem 0.48rem; border-radius: 999px; font-family: var(--font-mono); font-size: 0.71rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink-2); white-space: nowrap; }
+    .s2-chip.hdac { background: #f5f3ff; border-color: #c4b5fd; color: #5b21b6; }
+    .s2-chip.statin { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+    .s2-chip.neg { background: #f1f5f9; border-color: #cbd5e1; color: #475569; }
+    .s2-chip.crispr { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .s2-viewer-box { position: relative; width: 100%; max-width: 100%; height: 420px; border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; background: #0f172a; }
+    .s2-callout-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+    .s2-finding-box { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: var(--radius-sm); padding: 1rem 1.15rem; box-shadow: var(--shadow); min-width: 0; }
+    .s2-finding-box.crimson { border-left-color: var(--crimson); }
+    .s2-finding-box.violet { border-left-color: var(--violet); }
+    .s2-finding-box.amber { border-left-color: var(--amber); }
+    .s2-finding-box h4 { margin: 0 0 0.4rem; font-size: 0.96rem; color: var(--ink); }
+    .s2-finding-box p { margin: 0; font-size: 0.88rem; color: var(--ink-2); }
+    @media (max-width: 760px) {
+      .s2-callout-grid { grid-template-columns: minmax(0, 1fr); }
+      .s2-viewer-box { height: 310px; }
+      .s2-select, .s2-input { flex: 1 1 100%; width: 100%; }
+      .s2-table-wrap { max-height: 400px; }
+      .s2-finding-box { padding: 0.95rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" alt="Residual Science logo">
+      <span>Residual Science</span>
+    </a>
+    <nav class="nav-links" aria-label="Section navigation">
+      <a href="#confounder">Shield</a>
+      <a href="#seven-models">7-Model</a>
+      <a href="#lipid-switch">Lipid &amp; MHC-II</a>
+      <a href="#cellgemma-screen">CellGemma</a>
+      <a href="#model-audit">Audit</a>
+      <a href="#predictions">Predictions</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-colab btn-compact btn-mobile-hide-xs" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-two-phase-escape/notebooks/amivantamab_two_phase_escape.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+      <a class="btn btn-primary btn-compact hide-mobile" href="./results/summary.json" target="_blank" rel="noopener">summary.json</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle section menu">
+        <svg class="icon-menu" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav class="mobile-drawer-links" aria-label="Mobile section navigation">
+      <a href="/"><span>&larr; All Studies</span></a>
+      <a href="#confounder"><span>01 &middot; Confounder &amp; Phase I Shield</span></a>
+      <a href="#seven-models"><span>02 &middot; 7-Model Matrix &amp; PDB 6WVZ</span></a>
+      <a href="#lipid-switch"><span>03 &middot; Biphasic Lipid &amp; MHC-II Flip</span></a>
+      <a href="#cellgemma-screen"><span>04 &middot; 252-Run CellGemma Screen</span></a>
+      <a href="#model-audit"><span>05 &middot; Foundation-Model Audit</span></a>
+      <a href="#predictions"><span>06 &middot; Predictions &amp; Files</span></a>
+    </nav>
+    <div class="mobile-drawer-actions">
+      <a class="btn btn-colab" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-two-phase-escape/notebooks/amivantamab_two_phase_escape.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+      <a class="btn btn-primary" href="./results/summary.json" target="_blank" rel="noopener">summary.json</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">&larr; All Studies</a> <span>/</span> <span>Study 02</span></div>
+      <div class="kicker">NOVEL DISCOVERY · MULTI-COHORT SINGLE-CELL + 252-RUN CELLGEMMA SCREEN</div>
+      <h1>The Two-Phase Escape Architecture of Amivantamab in <em>EGFR</em>-Mutant NSCLC</h1>
+      <p class="hero-lead">
+        How do <em>EGFR</em>-mutant lung tumors survive <strong>amivantamab</strong>—an Fc-enhanced EGFR &times; MET bispecific antibody that triggers receptor degradation, macrophage trogocytosis, and NK-cell ADCC? Auditing <strong>65,658 single cells</strong> (45,997 purified epithelial tumor cells across all 9 replicates of <code>GSE294175</code>), <strong>6 independent validation cohorts</strong> (<code>GSE302284</code> human residual tumor &amp; xenografts, <code>GSE341996</code>, <code>GSE303284</code>, <code>GSE341700</code> NK cells, <code>TCGA-LUAD</code> n=510, and <strong>9,726 lung genomes</strong> against <code>PDB 6WVZ</code>), and <strong>252 negative-control-calibrated <code>google/cellgemma-e4b</code> L4 GPU simulations</strong> uncovers an unreported, stage-locked two-phase escape program—and stage-specific epigenetic &amp; mevalonate countermeasures.
+      </p>
+
+      <div class="hero-meta">
+        <span class="pill">Purified Epithelial Cells: <strong>45,997</strong></span>
+        <span class="pill">Cross-Cohort Models: <strong>7 + Patient Biopsy + TCGA (n=510)</strong></span>
+        <span class="pill">GPU Screen: <strong>252 CellGemma bf16 Runs (4-Seed Audited)</strong></span>
+        <span class="pill">Epitope Audit: <strong>9,726 Genomes &times; PDB 6WVZ</strong></span>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="metric-value teal">11 / 11 UP</div>
+          <div class="metric-label">Pure-epithelial Day-7 DTP innate-immune shield (<code>SECTM1</code>, <code>CEACAM5</code>, <code>MUC16</code>, <code>CD24</code>, <code>VTCN1</code>, <code>CD47</code>, <code>CD55</code>; MW <code>p=2.1&times;10⁻⁷</code>, 80.8% carry &ge;3 shields)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value crimson">20 / 21 UP (+22&times; CAV1)</div>
+          <div class="metric-label">Biphasic LXR-efflux &rarr; Mevalonate &amp; Caveolin-1 overdrive in post-28d regrowth, overshooting above untreated Vehicle (MW <code>p=3.2&times;10⁻¹⁰</code>)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value violet">p &lt; 0.001***</div>
+          <div class="metric-label">4-seed CellGemma HDACi reversal of Day-7 DTP &amp; <code>CD24</code> (<code>p=0.003</code>) + Phase II squamous armor (<code>p&lt;0.001</code>) &amp; <code>HER</code> bypass vs 6 negative controls</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value amber">p = 0.001*** (87.5%)</div>
+          <div class="metric-label">Stage-specific statin collapse of Phase II <code>CAV1</code> (4/4 statins = 14/16 seeds, phenocopying <code>CRISPR HMGCR</code> 75% vs 31% NegCtrl &amp; 25% LXR agonist)</div>
+        </div>
+      </div>
+
+      <div class="disclaimer-banner">
+        <strong>Scientific scope &amp; honesty:</strong> All findings here are computational discoveries derived from public primary archives and in-silico perturbation modeling—not wet-lab proof or medical advice. Every candidate hit is audited against stromal composition confounders, matched non-oncology negative controls, 4-seed stochastic replication, and CellGemma's documented failure modes (Section 05).
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: CONFOUNDER AUDIT & PHASE I SHIELD -->
+  <section class="section" id="confounder">
+    <div class="container">
+      <div class="section-tag">01 · Confounder Audit &amp; Phase I Discovery</div>
+      <h2>Removing a 3&times; stromal confounder exposes a pure-epithelial Fc-evasion shield larger than HER2</h2>
+      <p class="section-intro">
+        The original study depositing <code>GSE294175</code> (<em>YHIM-1003</em> <em>EGFR</em> Ex19del PDX treated with first-line amivantamab + lazertinib across 9 biological replicates) reported <code>ERBB2</code> (HER2) upregulation as the headline driver of Day-7 drug-tolerant persisters (DTPs). When we audited every cell across all 9 replicates (<strong>65,658 QC-passed cells</strong>), we uncovered a critical compositional trap: as tumor bulk shrank on Day 7, the fraction of <code>DCN+</code>/<code>LUM+</code>/<code>COL1A1+</code> stromal fibroblasts tripled from <strong>2.6–5.7%</strong> in Vehicle to <strong>12.7–15.9%</strong> in DTP. Left unfiltered, stromal dilution artificially inflates single-cell correlations (e.g., <code>ERBB2</code> vs. <code>CD24</code> Spearman &rho; drops from <code>+0.516</code> unfiltered to <code>+0.144</code> in purified epithelial cells).
+      </p>
+
+      <div class="figure-card">
+        <img src="./results/fig1_purity_and_shield.png" alt="Figure 1: Stromal confounder audit and pure-epithelial Day-7 Fc-evasion shield in GSE294175" data-zoom>
+        <div class="figure-caption">
+          <span><strong>Figure 1.</strong> (A) Cell-type composition across all 9 biological replicates of <code>GSE294175</code> showing the 3&times; stromal fibroblast surge during Day-7 shrinkage. (B) Strictly inside 45,997 verified pure-epithelial tumor cells, all 11 core innate-immune / anti-trogocytosis shield genes rise together (mean <code>+1.94 log₂FC</code>, Mann-Whitney <code>p=2.11&times;10⁻⁷</code>, 10,000-permutation <code>p&lt;10⁻⁴</code>)&mdash;dwarfing published <code>ERBB2</code> (<code>+1.30</code>). (C) Single-cell co-expression inside 9,582 pure-epithelial Day-7 DTP cells: <strong>80.8%</strong> co-express &ge;3 shield genes simultaneously, including <strong>58.2%</strong> of <code>ERBB2&minus;</code> persisters.</span>
+          <span class="zoom-hint">Tap to enlarge</span>
+        </div>
+      </div>
+
+      <div class="s2-callout-grid">
+        <div class="s2-finding-box">
+          <h4>Coordinated Multi-Layer Fc-Effector Armor</h4>
+          <p>Pure-epithelial Day-7 persisters simultaneously upregulate macrophage "don't-eat-me" checkpoints (<strong><code>CD24</code> +5.5&times;</strong> to 1,843 CPM, <code>p=1.3&times;10⁻⁴</code>; <strong><code>CD47</code> +1.7&times;</strong>, co-expressed with <code>CD24</code> at <code>&rho;=+0.478, p&lt;10⁻³⁰⁰</code>), complement decay-accelerating factor (<strong><code>CD55</code> +1.9&times;</strong>), T/NK checkpoints (<strong><code>SECTM1</code> +15.5&times;</strong>, #1 genome-wide FDR <code>q=0.008</code>; <strong><code>VTCN1</code>/B7-H4 +5.4&times;</strong>), and bulky glycocalyx / NK-synapse shields (<strong><code>CEACAM5</code> +12.2&times;</strong>; <strong><code>MUC16</code> +10.5&times;</strong>).</p>
+        </div>
+        <div class="s2-finding-box amber">
+          <h4>Why HER2 Monotherapy Alone Is Incomplete</h4>
+          <p>Inside 9,582 pure-epithelial DTPs, <strong>34.4%</strong> of persisters are <code>ERBB2</code>-negative—yet <strong>58.2%</strong> of those <code>ERBB2&minus;</code> survivors still carry &ge;3 Fc-evasion shield genes, while <strong>92.7%</strong> of <code>ERBB2+</code> survivors layer &ge;3 Fc-evasion shields on top of HER2 (mean checkpoints/cell surges from <code>2.18</code> in Vehicle to <code>4.54</code> in DTP).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 7-MODEL VALIDATION & CRYSTALLOGRAPHIC EPITOPE AUDIT -->
+  <section class="section" id="seven-models">
+    <div class="container">
+      <div class="section-tag">02 · Cross-Cohort Validation &amp; Structural Context</div>
+      <h2>Seven independent <em>EGFR</em>-mutant models dissect pan-EGFR priming from in-vivo amivantamab divergence</h2>
+      <p class="section-intro">
+        To separate universal <em>EGFR</em>-blockade persister biology from adaptations specifically amplified in vivo and under bispecific antibody Fc pressure, we integrated <strong>7 independent <em>EGFR</em>-mutant NSCLC models</strong> across 4 GEO series (<code>GSE294175</code>, <code>GSE302284</code>, <code>GSE341996</code>, <code>GSE303284</code>; &gt;100,000 single cells), a real human post-EGFR-TKI residual tumor biopsy (<code>T357</code>), sorted human NK cells co-cultured with amivantamab (<code>GSE341700</code>), <code>TCGA-LUAD</code> (n=510), and a 9,726-genome clinical audit of amivantamab's crystallographic anti-MET epitope (<code>PDB 6WVZ</code>).
+      </p>
+
+      <div class="figure-card">
+        <img src="./results/fig2_seven_model_conservation.png" alt="Figure 2: Seven-model cross-cohort log2FC heatmap" data-zoom>
+        <div class="figure-caption">
+          <span><strong>Figure 2.</strong> Head-to-head comparison across 3 in-vivo models (<code>YHIM-1003</code> Amivantamab+Lazertinib PDX; <code>DFCI282</code> &amp; <code>PC9</code> Osimertinib xenografts, <code>GSE302284</code>) and 4 in-vitro 2D Osimertinib DTP models (<code>PC9</code>, <code>H1975</code>, <code>HCC4006</code>, <code>HCC827</code>). Block 1 (<code>SECTM1</code>, <code>CD24</code>, <code>VTCN1</code>, <code>CD47</code>, <code>TACSTD2</code>) is conserved in up to 7/7 models; Block 2 (<code>CEACAM5</code>, <code>MUC16</code>, <code>ABCA1</code>, <code>MYLIP</code>) emerges selectively <em>in vivo</em> and peaks under amivantamab+lazertinib; Block 3 (<code>CAV1</code>, <code>ICAM1</code>, <code>KRT17</code>) flips sharply opposite to 2D Osimertinib DTPs.</span>
+          <span class="zoom-hint">Tap to enlarge</span>
+        </div>
+      </div>
+
+      <h3>Interactive 7-Model Cross-Cohort Explorer</h3>
+      <p style="font-size:0.9rem; color:var(--ink-2); margin-top:-0.4rem;">Filter genes by biological module to inspect exact log₂ fold-changes across all 7 independent models plus post-28-day amivantamab regrowth.</p>
+      <div class="s2-controls">
+        <select id="s2-model-filter" class="s2-select" aria-label="Filter biological module">
+          <option value="ALL">All Modules (58 genes)</option>
+          <option value="SHIELD">1. Pan-EGFR Core Fc Shield</option>
+          <option value="INVIVO">2. In-Vivo / Amivantamab-Amplified</option>
+          <option value="DIV">3. Amivantamab-Divergent (CAV1/ICAM1/KRT17)</option>
+          <option value="MEV">4. Biphasic Mevalonate / Cholesterol</option>
+          <option value="SQ">5. Squamous Armor &amp; MHC-II</option>
+        </select>
+        <input id="s2-model-search" class="s2-input" type="search" placeholder="Search gene (e.g. CD24, CAV1, VTCN1)..." aria-label="Search gene">
+      </div>
+      <div class="s2-table-meta">
+        <span id="s2-seven-count">Loading 7-model matrix&hellip;</span>
+        <span>Scroll horizontally &amp; vertically to inspect all cohorts &harr;</span>
+      </div>
+      <div class="s2-table-wrap">
+        <table class="s2-table" id="s2-seven-table">
+          <thead>
+            <tr>
+              <th>Gene</th>
+              <th>Ami+Laz DTP</th>
+              <th>Ami+Laz Reg</th>
+              <th>DFCI282 Vivo</th>
+              <th>PC9 Vivo</th>
+              <th>PC9 Vitro</th>
+              <th>H1975 Vitro</th>
+              <th>HCC4006 Vitro</th>
+              <th>HCC827 Vitro</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="9" style="color:var(--muted);">Loading summary.json...</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="s2-callout-grid" style="margin-top:1.75rem;">
+        <div class="s2-finding-box">
+          <h4>Why Escape Is Non-Genetic: <code>PDB 6WVZ</code> &times; 9,726 Genomes</h4>
+          <p>Mapping all <strong>21 crystallographic contact residues (&lt;4.5 &Aring;)</strong> of amivantamab's anti-MET Fab arm (<code>PDB 6WVZ</code>) across <strong>12 public lung cancer cohorts (9,726 genomes)</strong> in cBioPortal reveals only <strong>1 unique tumor (&lt;0.02%)</strong> carrying a baseline epitope mutation (<code>MET C98F</code> in <code>TCGA-50-5933-01</code>, a disulfide-bond cysteine 2.91 &Aring; from the Fab). Because extracellular epitope escape is vanishingly rare—and bivalent EGFR&times;MET binding resists single-arm loss—tumors rely on membrane-level immune shielding and lipid-raft remodeling instead.</p>
+        </div>
+        <div class="s2-finding-box violet">
+          <h4>Baseline Priming &amp; Cognate NK-Cell Receptors</h4>
+          <p>Even before treatment, <code>TCGA-LUAD</code> <em>EGFR</em>-mutant tumors (n=66 vs 444 WT) are basally primed with higher <code>Fc_Shield_z</code> (<code>p=3.38&times;10⁻³</code>) and <code>VTCN1</code>/B7-H4 (<code>+1.00 log₂, p=4.96&times;10⁻³</code>), with <em>EGFR</em> Exon 20 insertions showing the highest basal <code>CD24</code> (<code>14.02</code>). Reciprocally, amivantamab-engaged human NK cells (<code>GSE341700</code>) constitutively express cognate inhibitory receptors (<code>CD7=61.8</code>, <code>ADGRE5=329.3</code>, <code>KLRC1=96.6</code>, <code>HAVCR2=318.3 FPKM</code>) while inducing <code>TNF</code> (<code>+0.86, p=0.014</code>), <code>CSF2</code> (<code>+0.64, p=0.046</code>), and early exhaustion TF <code>NR4A1</code> (<code>+0.53, p=0.031</code>).</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:1.75rem;">Interactive 3D Structural View: Amivantamab Anti-MET Fab Epitope (<code>PDB 6WVZ</code>)</h3>
+      <p style="font-size:0.9rem; color:var(--ink-2); margin-top:-0.4rem;">Drag to rotate, scroll to zoom. <strong>Teal</strong> = human MET SEMA domain; <strong>Gold/Violet</strong> = amivantamab anti-MET Fab chains H/L; <strong>Amber sticks</strong> = 21 crystallographic contact residues (&lt;4.5 &Aring;); <strong>Crimson sphere</strong> = the lone baseline clinical contact variant <code>MET C98F</code> found across 9,726 lung cancer genomes.</p>
+      <div class="s2-viewer-box" id="viewer-6wvz">
+        <div style="display:flex;align-items:center;justify-content:center;height:100%;color:#cbd5e1;font-family:var(--font-mono);font-size:0.85rem;">Loading PDB 6WVZ from RCSB...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: BIPHASIC CHOLESTEROL / CAV1 & SQUAMOUS / MHC-II SWITCH -->
+  <section class="section" id="lipid-switch">
+    <div class="container">
+      <div class="section-tag">03 · Phase II Discovery — Heritable Escape Memory</div>
+      <h2>Post-28-day regrowth flips LXR cholesterol efflux into Mevalonate/<code>CAV1</code> overdrive and destroys survival-linked MHC-II</h2>
+      <p class="section-intro">
+        In <code>GSE294175</code>, the Regrowth cohort received 28 days of amivantamab + lazertinib followed by drug withdrawal until tumors regrew to 500 mm&sup2;. Remarkably, pure-epithelial regrowth cells (<strong>12,163 cells</strong>) do <em>not</em> return to their untreated Vehicle baseline—instead, they lock in an epigenetic escape program that completely inverts Day-7 membrane lipid metabolism while erecting a cornified squamous armor and silencing MHC Class II.
+      </p>
+
+      <div class="figure-card">
+        <img src="./results/fig3_biphasic_cholesterol_squamous_switch.png" alt="Figure 3: Biphasic LXR-to-mevalonate/CAV1 switch, squamous armor surge, MHC-II collapse, and TCGA-LUAD Kaplan-Meier survival" data-zoom>
+        <div class="figure-caption">
+          <span><strong>Figure 3.</strong> (A) Pure-epithelial biphasic lipid-raft flip: Day-7 DTPs activate LXR efflux (<code>ABCA1 +2.27</code>, <code>ABCG1 +1.94</code>, <code>MYLIP +1.62</code>) while suppressing 18/21 mevalonate enzymes (<code>p=3.6&times;10⁻⁸</code>) and <code>CAV1</code> (<code>&minus;2.59</code>); post-28d regrowth collapses LXR efflux (<code>q=0.016</code>) and hyperactivates 20/21 mevalonate enzymes (<code>p=3.2&times;10⁻¹⁰</code>, 18/21 <em>above Vehicle</em>, <code>p=2.7&times;10⁻⁶</code>) plus <code>CAV1</code> (<code>+22&times;</code> vs DTP, <code>q=0.018</code>). (B) Simultaneous 18/18 cornified squamous armor surge (<code>+3.83</code>, <code>p=3.4&times;10⁻¹³</code>) and 9/9 MHC-II collapse (<code>&minus;2.89</code>, <code>p=1.1&times;10⁻⁶</code>). (C) Clinical relevance in <code>TCGA-LUAD</code> (n=501, 181 deaths): high tumor MHC-II (<code>CD74</code>/<code>HLA-DRA</code>) predicts significantly better overall survival (O/E=0.80, log-rank <code>p=0.0046</code>).</span>
+          <span class="zoom-hint">Tap to enlarge</span>
+        </div>
+      </div>
+
+      <div class="s2-callout-grid">
+        <div class="s2-finding-box crimson">
+          <h4>Biophysical Link to Amivantamab Trogocytosis</h4>
+          <p>EGFR and MET reside in cholesterol-rich membrane caveolae and lipid rafts (<code>CAV1</code>), the exact microdomains stripped off tumor membranes during amivantamab-induced internalization and Fc&gamma;RIIIa macrophage trogocytosis. Surviving Day-7 DTPs transiently jettison cholesterol (<code>ABCA1</code>/<code>MYLIP</code>&uarr;, <code>CAV1</code>&darr;&darr;), whereas escaping clones hyper-rebuild cholesterol biosynthesis (<code>HMGCR</code>, <code>MVD</code>, <code>IDI1</code>, <code>SQLE</code>, <code>LSS +4.1&times; q=0.030</code>, <code>CYP51A1 +1.75&times; q=0.039</code>, <code>LDLR +3.3&times;</code>) and caveolae (<code>CAV1 +22&times;</code>) above baseline to sustain EGFR/MET signaling—creating a brand-new statin/mevalonate vulnerability.</p>
+        </div>
+        <div class="s2-finding-box">
+          <h4>Squamous Transdifferentiation, <code>APOBEC3A</code> &amp; Immune Erasure</h4>
+          <p>Post-amivantamab regrowth bypasses the Osimertinib <code>KRT17+</code> basaloid trajectory (<code>&minus;0.31</code> vs <code>+4.42</code> in Osi) and instead surges cornified envelope proteins (<code>KRT13 +7.80</code>, <code>KRT14 +6.80</code>, <code>SPRR3 +6.22</code>, <code>SPRR2A/D +5.1–5.7</code>), the neural/plasticity receptor <code>PTPRZ1</code> (<code>+4.26, q=0.006</code>), the <code>CD55</code> partner <code>ADGRE5</code> (<code>q=0.020</code>), and mutagenic deaminase <code>APOBEC3A</code> (<code>+3.44, q=0.023</code>)—while erasing <code>CD74</code>/<code>HLA-DRA</code>/<code>HLA-DPA1</code>/<code>HLA-DRB1</code> by 8–18&times;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 252-RUN CELLGEMMA PERTURBATION DISCOVERY -->
+  <section class="section" id="cellgemma-screen">
+    <div class="container">
+      <div class="section-tag">04 · Foundation-Model Therapeutic Discovery (252 GPU Runs)</div>
+      <h2>Negative-control-calibrated, 4-seed CellGemma screening nominates stage-locked HDACi &amp; Statin countermeasures</h2>
+      <p class="section-intro">
+        We aligned pure-epithelial Day-7 DTP and Day-28 Regrowth tumor profiles to <code>google/cellgemma-e4b</code> (native <code>bfloat16</code> on NVIDIA L4) and ran <strong>168 primary perturbations</strong> (62 PubChem-verified compounds across 16 mechanistic classes at uniform <code>5.0 &mu;M</code>, including <strong>6 non-oncology negative controls</strong>: <code>Acetaminophen</code>, <code>Ibuprofen</code>, <code>Caffeine</code>, <code>Aspirin</code>, <code>Metoprolol</code>, <code>Lisinopril</code>, plus 22 matched CRISPR knockouts), followed by <strong>84 multi-seed verification runs</strong> (4 independent stochastic seeds per drug/control = <strong>252 total full-transcriptome simulations</strong>).
+      </p>
+
+      <div class="figure-card">
+        <img src="./results/fig4_cellgemma_screen_and_4seed.png" alt="Figure 4: 4-seed negative-control-calibrated CellGemma screen results" data-zoom>
+        <div class="figure-caption">
+          <span><strong>Figure 4.</strong> 4-seed replicate distributions (diamonds = mean &plusmn; SEM; one-sided Mann-Whitney vs all 16 negative-control runs). (A) <strong>Phase I (Day-7 DTP):</strong> 4/4 HDAC inhibitors (<code>Panobinostat</code>, <code>Vorinostat</code>, <code>Romidepsin</code>, <code>Entinostat</code>) significantly reverse the empirical DTP signature (<code>p&lt;0.001***</code>), collapse <code>CD24</code> (<code>p=0.003**</code>), suppress <code>HER_Bypass</code> (<code>p&lt;0.001***</code>), and reduce <code>Fc_Shield_Core</code> (<code>p=0.015*</code>)&mdash;whereas statins show zero activity on Phase I Fc-shielding (<code>p=0.655</code>). (B) <strong>Phase II (Day-28 Regrowth):</strong> Statins stage-specifically collapse <code>CAV1</code> (<code>p=0.001***</code>, 14/16 = 87.5% hits across all 4 statins, phenocopying <code>CRISPR HMGCR</code> 75% and <code>Fatostatin</code> 75%, while opposite-direction LXR agonist <code>GW3965</code> is null at <code>p=0.55</code>) and <code>Mevalonate_Raft</code> (<code>p=0.003**</code>). (C) HDACi (<code>p&lt;0.001***</code>), <code>CRISPR HMGCR/SQLE</code> (<code>p=0.003**</code>), and <code>Terbinafine</code> (<code>p=0.013*</code>) dismantle the cornified squamous armor.</span>
+          <span class="zoom-hint">Tap to enlarge</span>
+        </div>
+      </div>
+
+      <h3>Interactive 168-Run CellGemma Perturbation Explorer</h3>
+      <p style="font-size:0.9rem; color:var(--ink-2); margin-top:-0.4rem;">Browse all 62 screened compounds (including the 6 negative controls shaded gray) and 22 CRISPR targets across both disease phases.</p>
+      <div class="s2-controls">
+        <select id="s2-cg-state" class="s2-select" aria-label="Select tumor state">
+          <option value="Regrowth_28d">Phase II: Post-28d Regrowth (84 runs)</option>
+          <option value="DTP_7d">Phase I: Day-7 Amivantamab DTP (84 runs)</option>
+        </select>
+        <select id="s2-cg-class" class="s2-select" aria-label="Filter drug class">
+          <option value="ALL">All Classes (62 drugs + 22 CRISPR)</option>
+          <option value="HDACi">HDAC Inhibitors</option>
+          <option value="Mevalonate_Statin">Statins (HMGCRi)</option>
+          <option value="Mevalonate_SQLE_FDPS_SREBP">SQLE / FDPS / SREBP Inhibitors</option>
+          <option value="LXR_Agonist_Control">LXR Agonists (Direction Control)</option>
+          <option value="HER2_PanERBB_TKI">HER2 / Pan-ERBB TKIs</option>
+          <option value="EGFR_Ex20_TKI">EGFR / Exon 20 TKIs</option>
+          <option value="Epigenetic_Other">Epigenetic (BET / EZH2 / DNMT)</option>
+          <option value="Negative_Control">Negative Controls (Non-Oncology)</option>
+          <option value="CRISPR">All 22 CRISPR Knockouts</option>
+        </select>
+        <select id="s2-cg-sort" class="s2-select" aria-label="Sort by metric">
+          <option value="g_CAV1:asc">Sort: CAV1 Suppression (Low &rarr; High)</option>
+          <option value="g_CD24:asc">Sort: CD24 Suppression (Low &rarr; High)</option>
+          <option value="mod_HER_Bypass:asc">Sort: HER Bypass Collapse</option>
+          <option value="mod_Cornified_Squamous:asc">Sort: Squamous Armor Collapse</option>
+          <option value="mod_Fc_Shield_Core:asc">Sort: Fc-Shield Core Collapse</option>
+          <option value="dtp_reversal:desc">Sort: Phase I DTP Reversal (High &rarr; Low)</option>
+          <option value="reg_reversal:desc">Sort: Phase II Regrowth Reversal</option>
+        </select>
+      </div>
+      <div class="s2-table-meta">
+        <span id="s2-cg-count">Loading 168-run CellGemma table&hellip;</span>
+        <span>Scroll horizontally &amp; vertically to inspect all perturbations &harr;</span>
+      </div>
+      <div class="s2-table-wrap">
+        <table class="s2-table" id="s2-cg-table">
+          <thead>
+            <tr>
+              <th>Perturbation</th>
+              <th>Class</th>
+              <th>CAV1 &Delta;</th>
+              <th>CD24 &Delta;</th>
+              <th>HER Bypass</th>
+              <th>Fc Shield</th>
+              <th>Squamous</th>
+              <th>Mevalonate</th>
+              <th>Reversal</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="9" style="color:var(--muted);">Loading 168-run CellGemma table...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: RESIDUAL SCIENCE DIAGNOSTIC AUDIT -->
+  <section class="section" id="model-audit">
+    <div class="container">
+      <div class="section-tag">05 · Residual Science Methodological Audit</div>
+      <h2>Three foundation-model traps exposed by negative controls and 4-seed replication</h2>
+      <p class="section-intro">
+        True to Residual Science's mission—separating genuine context-specific signal from background average—our negative-control and multi-seed audit uncovered three pitfalls that any researcher running <code>google/cellgemma-e4b</code> on primary tumors must explicitly control for.
+      </p>
+
+      <div class="figure-card">
+        <img src="./results/fig5_foundation_model_audit.png" alt="Figure 5: CellGemma diagnostic audit — 4-seed hit frequency, Mean-Delta Dominance Trap, and top-1000 rank truncation" data-zoom>
+        <div class="figure-caption">
+          <span><strong>Figure 5.</strong> (A) 4-seed Stage-1 hit-frequency matrix in <code>Regrowth_28d</code>: statins (75–100%), <code>Fatostatin</code> (75%), and <code>CRISPR HMGCR</code> (75%) reproducibly suppress <code>CAV1</code> and <code>Panobinostat</code>/<code>Vorinostat</code> suppress <code>HER</code> (100%), whereas single-shot <code>CD74</code> spikes also occur in 50% of <code>Acetaminophen</code> and <code>Ibuprofen</code> negative controls (exposing a non-specific prior artifact!). (B) <strong>Mean-Delta Dominance Trap:</strong> naive full-transcriptome Spearman &rho; sits at <code>0.93–0.94</code> for both matched and unrelated Drug–CRISPR pairs (51.9–54.6% target rank percentile, <code>p&gt;0.45</code>) because shared <code>mean_delta_global</code> overwhelms the perturbation residual. (C) <strong>Top-1,000 Truncation Blindness:</strong> low-rank enzymes outside CellGemma's top-1,000 <code>Source:</code> prompt window (<code>HMGCR</code>, <code>CYP51A1</code>, <code>PTPRZ1</code>, <code>ICAM1</code>, <code>MKI67</code>) receive 0/168 Stage-1 residual tokens, whereas high-rank downstream scaffolds inside the window (<code>CD24 #53</code>, <code>CAV1 #737</code>, <code>KRT13 #457</code>, <code>KRT15 #91</code>) carry genuine drug-class specificity.</span>
+          <span class="zoom-hint">Tap to enlarge</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: SYNTHESIS & TESTABLE PREDICTIONS -->
+  <section class="section" id="predictions">
+    <div class="container">
+      <div class="section-tag">06 · Translational Model &amp; Testable Predictions</div>
+      <h2>Stage-locked therapeutic hypotheses and falsifiable wet-lab experiments</h2>
+      <p class="section-intro">
+        Synthesizing all seven biological cohorts and 252 audited CellGemma runs yields a unified, stage-dependent model of amivantamab escape with four concrete, falsifiable experimental predictions.
+      </p>
+
+      <div class="figure-card">
+        <img src="./results/fig6_two_phase_therapeutic_model.png" alt="Figure 6: Unified two-phase escape model and stage-locked combination hypotheses" data-zoom>
+        <div class="figure-caption">
+          <span><strong>Figure 6.</strong> Unified Two-Phase Escape Model contrasting baseline <em>EGFR</em>-mutant priming, Phase I Day-7 DTP innate-immune shielding + cholesterol efflux, and Phase II post-28-day mevalonate/<code>CAV1</code> overdrive + squamous armor + MHC-II collapse, paired with stage-locked therapeutic hypotheses.</span>
+          <span class="zoom-hint">Tap to enlarge</span>
+        </div>
+      </div>
+
+      <div class="card-grid-3" style="margin-top:1.5rem;">
+        <div class="card">
+          <span class="badge badge-violet">Prediction 1 · Phase I DTP</span>
+          <h3>HDACi + Amivantamab Restores Macrophage Trogocytosis</h3>
+          <p>Pre-treating or co-treating <em>EGFR</em>-mutant NSCLC PDX or macrophage–tumor co-cultures with low-dose <code>panobinostat</code> or <code>vorinostat</code> during Days 1–7 should downregulate <code>CD24</code> and <code>HER</code> bypass transcripts, restoring Fc&gamma;RIIIa macrophage trogocytosis and shrinking the <code>ERBB2&minus;</code> persister pool.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-crimson">Prediction 2 · Phase II Escape</span>
+          <h3>Statins / SREBP-SQLE Blockade Sensitize Regrowing Clones</h3>
+          <p>In post-amivantamab regrowing tumors (high <code>CAV1</code>, <code>HMGCR</code>, <code>SQLE</code>, <code>LSS</code>), adding <code>atorvastatin</code>, <code>rosuvastatin</code>, or <code>terbinafine</code> should disrupt caveolar lipid rafts and synergize with amivantamab re-challenge—a hypothesis also testable retrospectively via concomitant statin exposure in MARIPOSA / CHRYSALIS clinical datasets.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-teal">Prediction 3 · Surface ADCs</span>
+          <h3>Multi-Target DTP Elimination Beyond HER2</h3>
+          <p>Because 80.8% of pure-epithelial Day-7 DTPs co-express &ge;3 Fc-evasion shields (including 58.2% of <code>ERBB2&minus;</code> cells), combining amivantamab with anti-<code>CD24</code>/Siglec-10 blockade or clinical <code>VTCN1</code> (B7-H4) / <code>CEACAM5</code> / <code>TACSTD2</code> (TROP2) ADCs should eradicate persisters missed by HER2 targeting alone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: REPRODUCIBILITY & ARCHIVES -->
+  <section class="section" id="artifacts">
+    <div class="container">
+      <div class="section-tag">07 · Open Files, Code &amp; Primary Citations</div>
+      <h2>Reproduce every figure and statistical test</h2>
+      <div class="download-actions" style="margin-bottom:1.5rem;">
+        <a class="btn btn-colab" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-two-phase-escape/notebooks/amivantamab_two_phase_escape.ipynb" target="_blank" rel="noopener">Open Notebook in Google Colab</a>
+        <a class="btn btn-primary" href="./notebooks/amivantamab_two_phase_escape.ipynb" download>Download .ipynb</a>
+        <a class="btn" href="./results/summary.json" target="_blank" rel="noopener">View results/summary.json</a>
+      </div>
+
+      <div class="card">
+        <h3>Primary Public Data &amp; Model Archives</h3>
+        <ul style="margin:0.5rem 0 0; padding-left:1.2rem; color:var(--ink-2); font-size:0.9rem; line-height:1.75;">
+          <li><strong><code>GSE294175</code> (NCBI GEO):</strong> <em>YHIM-1003</em> <em>EGFR</em> Ex19del NSCLC PDX treated with first-line amivantamab + lazertinib (9 scRNA-seq replicates; 65,658 QC cells &rarr; 45,997 purified epithelial tumor cells).</li>
+          <li><strong><code>GSE302284</code> (NCBI GEO):</strong> Human patient residual <em>EGFR</em>-mutant NSCLC biopsy (<code>T357</code>) plus in-vivo <code>DFCI282</code> and <code>PC9</code> Osimertinib xenografts.</li>
+          <li><strong><code>GSE341996</code> &amp; <code>GSE303284</code> (NCBI GEO):</strong> Independent Osimertinib DTP models across <code>PC9</code> (n=6 bulk RNA-seq) and <code>H1975</code>, <code>HCC4006</code>, <code>HCC827</code> (30,613 single cells).</li>
+          <li><strong><code>GSE341700</code> (NCBI GEO):</strong> Flow-sorted human NK cells co-cultured with tumor cells &plusmn; amivantamab (n=15).</li>
+          <li><strong><code>TCGA-LUAD</code> &amp; 12 Public Lung Cohorts (cBioPortal):</strong> PanCan Atlas LUAD (n=510 expression; n=501 OS) and 9,726 lung cancer genomes audited against <strong><code>PDB 6WVZ</code></strong> (RCSB PDB: crystal structure of amivantamab anti-MET Fab bound to human MET SEMA domain).</li>
+          <li><strong><code>google/cellgemma-e4b</code> (Hugging Face):</strong> Google DeepMind's CellGemma Stage-1 LLM + Stage-2 Tahoe <code>ExpressionDecoder</code>, executed in native <code>bfloat16</code> on NVIDIA L4 (252 full-transcriptome runs) with PubChem canonical SMILES.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span><strong>Residual Science</strong> &middot; Study 02 &middot; Open scientific notebook (Apache 2.0)</span>
+    <span><a href="/">All Studies</a> &middot; <a href="https://github.com/theamanbhargava/residualscience.com" target="_blank" rel="noopener">GitHub</a> &middot; <a href="./results/summary.json">summary.json</a></span>
+  </div>
+</footer>
+
+<!-- Image Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure viewer">
+  <button class="lightbox-close" id="lightbox-close" type="button">ESC &times;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script src="./app.js" defer></script>
+</body>
+</html>
