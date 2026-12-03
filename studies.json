@@ -1,5 +1,32 @@
 [
   {
+    "id": "03",
+    "slug": "topical-rhegf-egfr-exon20",
+    "url": "/studies/topical-rhegf-egfr-exon20/",
+    "title": "Topical rhEGF Gel and EGFR Exon 20 Insertion Tumors: A 10⁴–10⁶× Local-to-Systemic Exposure Map, Receptor Occupancy Model, and Clinical Safety Audit",
+    "date": "2026-12-04",
+    "domain": "Quantitative Pharmacology & Oncology",
+    "eli5": "Anti-EGFR cancer therapies like amivantamab often cause painful nail-fold inflammation and skin fissures, and topical rhEGF gels can heal skin locally—raising the worry of feeding an EGFR exon 20 insertion lung tumor. Four stacked barriers (6,216 Da size cutoff, wound proteases, local skin-cell receptors, and ~10-min liver/kidney clearance) create a 10⁴–10⁶× concentration cliff: focal skin use adds <0.3 pM to blood (far too weak to displace amivantamab at distant lung tumors), yet gel directly over a cutaneous/mucosal tumor delivers µM EGF that overrides amivantamab (65–99.6% occupancy) and bypasses WT-sparing TKIs. Zero of 10 published oncology rhEGF trials measured true platelet-free plasma EGF or survival, so non-growth-factor standards (COCOON, steroids, timolol, cyanoacrylate) remain first-line.",
+    "tags": [
+      "Topical rhEGF",
+      "EGFR Exon 20",
+      "PK/PD Mass Balance",
+      "Gaddum Occupancy",
+      "Amivantamab",
+      "Clinical Safety Audit",
+      "COCOON Prophylaxis"
+    ],
+    "summary": "First-principles mass-balance pharmacokinetic and Bateman transient-peak model, Gaddum competitive receptor-occupancy analysis (across KL = 10, 50, 150, 1,500 pM, monovalent & 10× MET-avidity amivantamab, CNS 5 nM brain-met compartment, and unblocked/WT-sparing TKI compartments), EGFR exon 20 insertion structural signaling review, and full audit of all 10 published oncology topical rhEGF studies alongside the 11-year US VA Regranex benchmark. Reconciles platelet-poor plasma (<5 pg/mL) vs platelet-degranulation serum noise (400–1,000+ pg/mL), maps the 10⁴–10⁶× local-vs-systemic exposure asymmetry, highlights local cutaneous-metastasis and large-ulcer CNS sensitivities, and documents safer non-growth-factor supportive care.",
+    "highlights": [
+      "10⁴–10⁶× local-to-systemic cliff: focal topical rhEGF (100 µg/d, F=0.01–1%) yields ΔCss 0.02–1.7 pg/mL (0.003–0.27 pM) vs 80–24,000 nM locally beneath breached skin",
+      "EGFR ex20ins is NOT EGF-blind: stabilizes 10–100 pM high-affinity oligomers (Iyer 2024), pairs with WT EGFR/HER2/HER3, and resists high-EGF apoptosis via YAP (Nakajima 2023)",
+      "0/10 oncology topical rhEGF trials enrolled EGFR ex20ins or measured PPP EGF/PFS/OS (all 2–8 wk follow-up); COCOON cuts amivantamab Gr ≥2 skin AEs 75% → 42% with zero growth factors"
+    ],
+    "figure": "/studies/topical-rhegf-egfr-exon20/results/fig1_exposure_asymmetry_ladder.png",
+    "colab_url": "https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/topical-rhegf-egfr-exon20/notebooks/topical_rhegf_egfr_ex20ins_pkpd.ipynb",
+    "summary_json": "/studies/topical-rhegf-egfr-exon20/results/summary.json"
+  },
+  {
     "id": "02",
     "slug": "amivantamab-two-phase-escape",
     "url": "/studies/amivantamab-two-phase-escape/",

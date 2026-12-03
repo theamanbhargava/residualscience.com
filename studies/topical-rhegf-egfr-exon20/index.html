@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Residual Science — Topical rhEGF Gel and EGFR Exon 20 Insertion Tumors (Study 03)</title>
+  <meta name="description" content="First-principles quantitative PK/PD model, Gaddum competitive receptor-occupancy analysis, EGFR exon 20 insertion structural signaling map, and 10-trial clinical safety audit of topical rhEGF gel in EGFR ex20ins NSCLC.">
+  <meta property="og:title" content="Topical rhEGF Gel and EGFR Exon 20 Insertion Tumors (Study 03)">
+  <meta property="og:description" content="A 10^4–10^6x local-to-systemic exposure map, Gaddum receptor occupancy model, exon 20ins signaling synthesis, and clinical trial safety audit of topical rhEGF gel.">
+  <meta property="og:image" content="https://residualscience.com/studies/topical-rhegf-egfr-exon20/results/fig1_exposure_asymmetry_ladder.png">
+  <meta property="og:url" content="https://residualscience.com/studies/topical-rhegf-egfr-exon20/">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    /* Study 03 editorial-science extensions (paper, ink, hairline rules) */
+    .s3-novel-banner {
+      margin: 1.5rem 0 1.4rem;
+    }
+    .s3-novel-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .s3-novel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .s3-novel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: var(--radius-sm);
+      padding: 1.05rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+    .s3-novel-card.crimson { border-top-color: var(--crimson); }
+    .s3-novel-card.blue { border-top-color: var(--blue); }
+    .s3-novel-card.amber { border-top-color: var(--amber); }
+    .s3-novel-card.violet { border-top-color: var(--violet); }
+    .s3-novel-num {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .s3-novel-card h3 {
+      margin: 0;
+      font-size: 1.01rem;
+      line-height: 1.32;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-weight: 600;
+    }
+    .s3-novel-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      line-height: 1.56;
+      color: var(--ink-2);
+    }
+    .s3-proof-pill {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-2);
+      border-top: 1px dashed var(--border);
+      overflow-wrap: anywhere;
+    }
+
+    /* Section bottom-line callouts (editorial hairline, subtle paper tint) */
+    .s3-takeaway {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.1rem;
+      margin: 0 0 1.35rem;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+    .s3-takeaway strong { color: var(--ink); }
+    .s3-takeaway.crimson { border-left-color: var(--crimson); }
+    .s3-takeaway.blue { border-left-color: var(--blue); }
+    .s3-takeaway.amber { border-left-color: var(--amber); }
+    .s3-takeaway.violet { border-left-color: var(--violet); }
+
+    /* Callout boxes & sub-grids */
+    .s3-callout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .s3-finding-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      min-width: 0;
+    }
+    .s3-finding-box.crimson { border-left-color: var(--crimson); }
+    .s3-finding-box.blue { border-left-color: var(--blue); }
+    .s3-finding-box.amber { border-left-color: var(--amber); }
+    .s3-finding-box.violet { border-left-color: var(--violet); }
+    .s3-finding-box h4 {
+      margin: 0 0 0.45rem;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+    .s3-finding-box p,
+    .s3-finding-box li {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
+    .s3-finding-box ul,
+    .s3-finding-box ol {
+      margin: 0.35rem 0 0;
+      padding-left: 1.15rem;
+    }
+    .s3-finding-box li { margin-bottom: 0.35rem; }
+    .s3-finding-box li:last-child { margin-bottom: 0; }
+
+    /* Interactive PK/PD & Gaddum Explorer */
+    .s3-sim-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 1.25rem;
+    }
+    .s3-sim-presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.78rem 1.1rem;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+    .s3-sim-presets-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 0.35rem;
+    }
+    .s3-preset-btn {
+      padding: 0.34rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .s3-preset-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .s3-preset-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .s3-sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: 0;
+    }
+    .s3-sim-controls {
+      padding: 1.25rem;
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      min-width: 0;
+    }
+    .s3-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      min-width: 0;
+    }
+    .s3-field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .s3-field-val {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--blue);
+    }
+    .s3-select,
+    .s3-input {
+      width: 100%;
+      max-width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      padding: 0.46rem 0.68rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      min-width: 0;
+    }
+    .s3-range {
+      width: 100%;
+      margin: 0.18rem 0 0;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+    .s3-range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .s3-field-note {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+    .s3-sim-outputs {
+      padding: 1.25rem;
+      background: var(--surface-warm);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-width: 0;
+    }
+    .s3-verdict-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+    }
+    .s3-verdict-box.verdict-caution { border-left-color: var(--amber); }
+    .s3-verdict-box.verdict-danger { border-left-color: var(--crimson); }
+    .s3-verdict-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem 0.8rem;
+      margin-bottom: 0.35rem;
+    }
+    .s3-verdict-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.14rem 0.48rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      background: transparent;
+    }
+    .s3-verdict-box.verdict-caution .s3-verdict-tag {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .s3-verdict-box.verdict-danger .s3-verdict-tag {
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+    .s3-verdict-mode {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .s3-verdict-text {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.54;
+      color: var(--ink-2);
+    }
+    .s3-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+    .s3-kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.82rem;
+      min-width: 0;
+    }
+    .s3-kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .s3-kpi-val {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+    .s3-kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-2);
+      margin-top: 0.22rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .s3-kpi-val.teal { color: var(--teal); }
+    .s3-kpi-val.crimson { color: var(--crimson); }
+    .s3-kpi-val.amber { color: var(--amber); }
+    .s3-kpi-val.blue { color: var(--blue); }
+
+    /* Pure-SVG log-scale exposure bar */
+    .s3-bar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 0.95rem 0.75rem;
+    }
+    .s3-bar-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem 0.8rem;
+      margin-bottom: 0.45rem;
+    }
+    .s3-bar-title {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .s3-bar-legend {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .s3-bar-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    .s3-sim-foot {
+      padding: 0.72rem 1.15rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Filterable & scrollable editorial tables */
+    .s3-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin: 1rem 0 0.7rem;
+    }
+    .s3-controls .s3-select,
+    .s3-controls .s3-input {
+      flex: 1 1 190px;
+      width: auto;
+    }
+    .s3-table-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem 1rem;
+      margin: 0 0 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+    .s3-table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin: 0.4rem 0 1.4rem;
+    }
+    .s3-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 680px;
+    }
+    .s3-table th {
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 0.62rem 0.72rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .s3-table td {
+      padding: 0.58rem 0.72rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink-2);
+      line-height: 1.48;
+    }
+    .s3-table tr:last-child td { border-bottom: none; }
+    .s3-table td strong { color: var(--ink); }
+    .s3-table td.num,
+    .s3-table th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .s3-table tr.s3-row-bench td {
+      background: var(--surface-warm);
+    }
+
+    /* Hairline editorial status tags (no gaudy fills) */
+    .s3-tag {
+      display: inline-block;
+      padding: 0.14rem 0.44rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--ink-2);
+      background: transparent;
+      white-space: normal;
+      max-width: 100%;
+    }
+    .s3-tag-low { color: var(--teal); border-color: var(--teal); }
+    .s3-tag-mod { color: var(--amber); border-color: var(--amber); }
+    .s3-tag-high { color: var(--crimson); border-color: var(--crimson); }
+    .s3-tag-blue { color: var(--blue); border-color: var(--blue); }
+    .s3-tag-violet { color: var(--violet); border-color: var(--violet); }
+
+    /* Equation & disclosure blocks */
+    .s3-eq-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 0 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink);
+      overflow-x: auto;
+      line-height: 1.65;
+    }
+    .s3-details {
+      margin: 1rem 0 1.3rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.78rem 1rem;
+    }
+    .s3-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+    .s3-details p,
+    .s3-details li {
+      font-size: 0.86rem;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
+
+    /* Risk tier cards */
+    .s3-tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.35rem 0;
+    }
+    .s3-tier {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--crimson);
+      border-radius: var(--radius-sm);
+      padding: 1.1rem 1.15rem;
+      min-width: 0;
+    }
+    .s3-tier.tier-2 { border-top-color: var(--amber); }
+    .s3-tier.tier-3 { border-top-color: var(--teal); }
+    .s3-tier h4 {
+      margin: 0.4rem 0 0.45rem;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+    .s3-tier p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      line-height: 1.56;
+    }
+
+    .s3-num-hi { color: var(--crimson); font-weight: 600; }
+    .s3-num-mid { color: var(--amber); font-weight: 600; }
+    .s3-num-lo { color: var(--teal); font-weight: 600; }
+
+    @media (max-width: 960px) {
+      .s3-sim-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .s3-sim-controls {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .s3-tier-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 760px) {
+      .s3-novel-grid,
+      .s3-callout-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .s3-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .s3-controls .s3-select,
+      .s3-controls .s3-input {
+        flex: 1 1 100%;
+        width: 100%;
+      }
+    }
+    @media (max-width: 480px) {
+      .s3-kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .s3-sim-controls,
+      .s3-sim-outputs {
+        padding: 1rem;
+      }
+      .s3-novel-card,
+      .s3-finding-box,
+      .s3-tier {
+        padding: 0.95rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" alt="Residual Science logo">
+      <span>Residual Science</span>
+    </a>
+    <nav class="nav-links" aria-label="Section navigation">
+      <a href="#explorer">Simulator</a>
+      <a href="#exposure-map">01 Exposure</a>
+      <a href="#receptor-occupancy">02 Occupancy</a>
+      <a href="#ex20ins-biology">03 Biology</a>
+      <a href="#clinical-audit">04 Safety Audit</a>
+      <a href="#methods-refs">05 Methods</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-colab btn-compact btn-mobile-hide-xs" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/topical-rhegf-egfr-exon20/notebooks/topical_rhegf_egfr_ex20ins_pkpd.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+      <a class="btn btn-primary btn-compact hide-mobile" href="./results/summary.json" target="_blank" rel="noopener">summary.json</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle section menu">
+        <svg class="icon-menu" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav class="mobile-drawer-links" aria-label="Mobile section navigation">
+      <a href="/"><span>&larr; Residual Science</span></a>
+      <a href="#explorer"><span>Interactive PK/PD &amp; Gaddum Simulator</span></a>
+      <a href="#exposure-map"><span>01 &middot; Formulations, Barriers &amp; Assay Trap</span></a>
+      <a href="#receptor-occupancy"><span>02 &middot; Competitive Receptor Occupancy</span></a>
+      <a href="#ex20ins-biology"><span>03 &middot; EGFR Exon 20ins Biology &amp; Therapies</span></a>
+      <a href="#clinical-audit"><span>04 &middot; Clinical Trial Audit &amp; Alternatives</span></a>
+      <a href="#methods-refs"><span>05 &middot; Methods, Limits &amp; References</span></a>
+    </nav>
+    <div class="mobile-drawer-actions">
+      <a class="btn btn-colab" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/topical-rhegf-egfr-exon20/notebooks/topical_rhegf_egfr_ex20ins_pkpd.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+      <a class="btn btn-primary" href="./results/summary.json" target="_blank" rel="noopener">summary.json</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">&larr; Residual Science</a> <span>/</span> <span>Study 03</span></div>
+      <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span><span>STUDY 03 &middot; 2026-12-04 &middot; QUANTITATIVE PHARMACOLOGY &amp; ONCOLOGY</span></div>
+      <h1>Topical rhEGF Gel and <em>EGFR</em> Exon 20 Insertion Tumors: A 10<sup>4</sup>&ndash;10<sup>6</sup>&times; Local-to-Systemic Exposure Map, Receptor Occupancy Model, and Clinical Safety Audit</h1>
+      <p class="hero-lead">
+        Anti-EGFR therapies for <em>EGFR</em> exon 20 insertion non-small-cell lung cancer (NSCLC)&mdash;especially amivantamab&mdash;frequently cause painful paronychia, skin fissures, and acneiform rash. Prescription topical recombinant human epidermal growth factor (rhEGF) gels can heal EGFR-inhibitor skin lesions, raising an urgent mechanistic question: <strong>could putting an EGFR growth factor on the skin stimulate <em>EGFR</em> exon 20ins tumor cells or blunt anti-EGFR treatment?</strong> We answer this from first principles across percutaneous pharmacokinetics, Gaddum receptor competition, structural signaling biology, and an audit of all 10 published oncology clinical trials.
+      </p>
+
+      <div class="hero-meta">
+        <span class="pill"><strong>Date</strong> 2026-12-04</span>
+        <span class="pill"><strong>Domain</strong> Quantitative Pharmacology &amp; Oncology</span>
+        <span class="pill"><strong>Model</strong> Mass-Balance PK + Bateman + Gaddum</span>
+        <span class="pill"><strong>Evidence Audit</strong> 10 Oncology Trials + 11-yr VA Benchmark</span>
+      </div>
+
+      <div class="download-actions" style="margin-bottom:1.35rem;">
+        <a class="btn btn-colab" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/topical-rhegf-egfr-exon20/notebooks/topical_rhegf_egfr_ex20ins_pkpd.ipynb" target="_blank" rel="noopener">Open Notebook in Colab</a>
+        <a class="btn" href="#explorer">Launch Interactive PK/PD Simulator &darr;</a>
+        <a class="btn" href="./results/summary.json" target="_blank" rel="noopener">View summary.json</a>
+      </div>
+
+      <!-- RESEARCH-ONLY DISCLAIMER -->
+      <div class="disclaimer-banner" role="note" aria-label="Research and educational disclaimer">
+        <strong>Research &amp; Educational Modeling Only &mdash; Not Medical or Clinical Advice:</strong> This publication is an open quantitative pharmacology and literature audit prepared strictly for scientific and educational understanding. It does <strong>not</strong> constitute medical advice, diagnosis, prescribing guidance, or a treatment recommendation for any individual. Prescription topical rhEGF products carry formal regulatory malignancy contraindications in multiple jurisdictions, and no clinical trial has established oncologic safety in <em>EGFR</em> exon 20 insertion NSCLC. Any dermatologic supportive-care decision during cancer therapy must be made by a qualified oncology and dermatology care team.
+      </div>
+
+      <!-- PLAIN-ENGLISH ELI5 SUMMARY -->
+      <aside class="eli5-box" aria-label="Plain-English Summary">
+        <div class="eli5-header">
+          <span class="eli5-tag">Plain-English Summary</span>
+          <h2 class="eli5-title">Two completely different worlds separated by a 10,000-to-1,000,000-fold concentration cliff</h2>
+        </div>
+        <ul class="eli5-list">
+          <li><strong>The core paradox:</strong> Anti-EGFR cancer treatments (like amivantamab) block EGFR in normal skin as well as tumors, causing cracked fingertips, nail-fold inflammation (paronychia), and rash. Topical rhEGF gel delivers the exact growth factor that EGFR responds to&mdash;so it can rescue skin cells locally, but raises the obvious worry of feeding an EGFR-driven lung tumor.</li>
+          <li><strong>Why distant lung tumors barely see a drop from small skin spots:</strong> Mature human rhEGF is a large, water-loving protein (<code>6,216 Da</code>&mdash;over 12&times; larger than the <code>500 Da</code> cutoff that crosses intact skin). Four stacked physical barriers&mdash;the outer skin layer, wound proteases, local skin-cell receptors that eat the protein, and ultra-fast liver/kidney clearance (half-life ~10 minutes)&mdash;drop blood concentrations <strong>10,000&times; to 1,000,000&times;</strong> below the concentration in the tube. On a small fissure or paronychia, systemic spillover adds <code>&lt;0.3 pM</code> to blood&mdash;buried beneath natural background noise and orders of magnitude too weak to nudge steady-state amivantamab off a distant lung tumor.</li>
+          <li><strong>Why putting gel on or near a skin/mucosal tumor is genuinely hazardous:</strong> Directly underneath the gel, tissue concentrations reach <strong>micromolar (<code>80&ndash;24,000 nM</code>)</strong> levels&mdash;high enough to knock amivantamab off EGFR locally (<code>65&ndash;99.6%</code> EGF occupancy) and activate wild-type EGFR/HER2/HER3 bypass pathways that WT-sparing exon 20ins pills leave open. Nor are <em>EGFR</em> exon 20ins tumors &ldquo;blind&rdquo; to EGF: they keep an intact outer EGF pocket, stabilize ultra-high-affinity EGF-binding clusters, and resist high-EGF cell death through YAP.</li>
+          <li><strong>The clinical bottom line from the audit:</strong> Zero published oncology trials of topical rhEGF enrolled <em>EGFR</em> exon 20ins patients, measured true platelet-free plasma EGF, or tracked progression-free/overall survival. Because guideline-backed, non-growth-factor options exist (COCOON prophylaxis cutting Grade &ge;2 skin events from <code>75% &rarr; 42%</code>, topical steroids, antiseptics, cyanoacrylate skin sealants, and topical timolol 0.5% gel for paronychia), topical rhEGF remains off-guideline&mdash;strictly contraindicated over any cutaneous/mucosal tumor site, avoided over large open ulcers, and never a first-line choice.</li>
+        </ul>
+      </aside>
+
+      <!-- 4 KEY FINDINGS AT A GLANCE (2x2 GRID) -->
+      <div class="s3-novel-banner" aria-label="Four key findings at a glance">
+        <div class="s3-novel-kicker">4 Key Findings at a Glance</div>
+        <div class="s3-novel-grid">
+          <div class="s3-novel-card">
+            <div class="s3-novel-num">Finding 01 &middot; Pharmacokinetic Cliff</div>
+            <h3>A 10<sup>4</sup>&ndash;10<sup>6</sup>&times; local-to-systemic concentration cliff splits risk into two regimes</h3>
+            <p>Commercial gels hold <code>161&ndash;24,131 nM</code> rhEGF (<code>1&ndash;150 &mu;g/g</code>), delivering <code>16&ndash;24,000 nM</code> locally beneath breached skin. Yet focal paronychia/fissure use (<code>100 &mu;g/day</code>, <code>F = 0.01&ndash;1%</code>) adds only <code>0.02&ndash;1.7 pg/mL</code> (<code>0.003&ndash;0.27 pM</code>) to plasma&mdash;below the <code>&lt;5 pg/mL</code> true platelet-poor plasma (PPP) baseline and <code>4,940&ndash;48,500&times;</code> below the preclinical <code>8,250 pg/mL</code> stimulatory threshold.</p>
+            <div class="s3-proof-pill">6,216 Da rhEGF &middot; t<sub>1/2,&alpha;</sub> 9.6 min &middot; 9.7&ndash;969 molecules/hepatocyte/day</div>
+          </div>
+
+          <div class="s3-novel-card crimson">
+            <div class="s3-novel-num">Finding 02 &middot; Structural Signaling</div>
+            <h3><em>EGFR</em> exon 20ins tumors are NOT blind to EGF&mdash;and resist high-EGF apoptosis</h3>
+            <p>Although exon 20ins kinases boost basal catalysis <code>27&ndash;38&times;</code>, they retain a wild-type ectodomain and stabilize backbone-to-backbone oligomers exposing ultra-high-affinity EGF sites (<code>K<sub>L</sub> = 10&ndash;100 pM</code>; Iyer 2024). Exogenous EGF also drives superacceptor WT-EGFR/HER2/HER3 heterodimers and EGFR+ tumor endothelium, while mutant-EGFR YAP signaling blocks A431-style high-EGF apoptosis (Nakajima 2023).</p>
+            <div class="s3-proof-pill">Iyer 2024 (PMID 38503739) &middot; Zhao 2024 (39471218) &middot; Nakajima 2023 (37774569)</div>
+          </div>
+
+          <div class="s3-novel-card blue">
+            <div class="s3-novel-num">Finding 03 &middot; Drug Interaction &amp; CNS Nuance</div>
+            <h3>Amivantamab &amp; covalent TKIs hold systemically, fail locally under gel, and thin out in CNS</h3>
+            <p>At distant lung tumors (<code>200 nM</code> amivantamab ISF), focal topical spillover leaves <code>&theta;<sub>EGF</sub> = 0.06&ndash;0.07%</code> even at <code>K<sub>L</sub> = 10 pM</code> (vs <code>0.06%</code> baseline). Directly under 0.005&ndash;0.015% gel, however, &mu;M EGF drives <code>65&ndash;99.6%</code> occupancy&mdash;even with 10&times; MET-arm avidity&mdash;and bypasses WT-sparing covalent TKIs via WT EGFR/HER3. Large open ulcers also pose a distinct <strong>CNS brain-metastasis</strong> sensitivity (low CNS amivantamab <code>~5 nM</code> + active BBB EGF influx).</p>
+            <div class="s3-proof-pill">Distant Ami [EGF]<sub>50</sub>: 1.44&ndash;21.6 nM &middot; Local skin under gel: 80&ndash;24,000 nM</div>
+          </div>
+
+          <div class="s3-novel-card amber">
+            <div class="s3-novel-num">Finding 04 &middot; Clinical Evidence Gap &amp; SoC</div>
+            <h3>Zero of 10 oncology rhEGF trials measured PPP EGF, PFS, OS, or <em>EGFR</em> ex20ins</h3>
+            <p>All 10 published oncology topical rhEGF studies followed patients for only <code>2&ndash;8 weeks</code> (none enrolled <em>EGFR</em> ex20ins or amivantamab; Kim 2020 even noted local pyogenic granuloma and periungual overgrowth). Meanwhile, non-growth-factor standards&mdash;COCOON prophylaxis (<code>75% &rarr; 42%</code> Gr &ge;2 AEs), topical steroids, antiseptics, cyanoacrylate sealants, and topical timolol 0.5% gel&mdash;carry zero EGFR-agonist risk.</p>
+            <div class="s3-proof-pill">0/10 trials with PPP EGF or PFS/OS &middot; COCOON OR 0.24 (p&lt;0.0001)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HEADLINE KPI STRIP -->
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="metric-value blue">6,216 Da</div>
+          <div class="metric-label"><strong>Oxidized human rhEGF MW</strong> (53 aa, 3 S&ndash;S bonds; &gt;12&times; the 500 Da stratum corneum passive diffusion cutoff)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value teal">0.003&ndash;0.27 pM</div>
+          <div class="metric-label"><strong>Focal systemic &Delta;C<sub>ss</sub></strong> (<code>0.02&ndash;1.7 pg/mL</code> for 100 &mu;g/d, <code>F=0.01&ndash;1%</code>; buried below <code>&lt;5 pg/mL</code> PPP baseline)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value crimson">65&ndash;99.6%</div>
+          <div class="metric-label"><strong>Local cutaneous-met &theta;<sub>EGF</sub></strong> directly under 0.005&ndash;0.015% gel even against <code>400 nM</code> amivantamab (+10&times; MET avidity)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value amber">0 / 10</div>
+          <div class="metric-label"><strong>Oncology rhEGF trials</strong> measuring platelet-poor plasma EGF, PFS/OS, or enrolling <em>EGFR</em> exon 20ins NSCLC</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PK/PD & GADDUM SIMULATOR -->
+  <section class="section" id="explorer">
+    <div class="container">
+      <div class="section-tag">Interactive Model &middot; Zero-Dependency Client-Side PK/PD &amp; Gaddum Engine</div>
+      <h2>Explore Systemic Exposure &amp; Competitive Receptor Occupancy Across Clinical Regimes</h2>
+      <div class="s3-takeaway blue">
+        <strong>How to use this workbench:</strong> Adjust formulation strength, daily gel mass, skin barrier integrity, target tumor compartment, systemic clearance, and receptor affinity (<code>K<sub>L</sub></code>) to compute exact steady-state plasma increments (<code>&Delta;C<sub>ss</sub></code>), single-dose Bateman peaks, local interstitial concentrations, and Gaddum fractional EGFR occupancy (<code>&theta;<sub>EGF</sub></code>) in real time.
+      </div>
+
+      <div class="s3-sim-shell">
+        <div class="s3-sim-presets" role="group" aria-label="Quick clinical scenario presets">
+          <span class="s3-sim-presets-label">Presets:</span>
+          <button type="button" class="s3-preset-btn active" data-preset="focal_ami">1. Focal Paronychia (on Ami)</button>
+          <button type="button" class="s3-preset-btn" data-preset="ulcer_cns">2. Large Ulcer + CNS Brain Met</button>
+          <button type="button" class="s3-preset-btn" data-preset="ulcer_off">3. Large Ulcer (Off-mAb / TKI)</button>
+          <button type="button" class="s3-preset-btn" data-preset="local_met">4. Cutaneous Met Under Gel</button>
+        </div>
+
+        <div class="s3-sim-grid">
+          <!-- Controls column -->
+          <div class="s3-sim-controls">
+            <div class="s3-field">
+              <label for="sim-formulation">
+                <span>Formulation strength</span>
+                <span class="s3-field-val" id="sim-form-molarity">8,044 nM</span>
+              </label>
+              <select id="sim-formulation" class="s3-select">
+                <option value="1">1 ppm (1 &mu;g/g &mdash; Easyef Saesal / Kim 2020 low)</option>
+                <option value="20">20 ppm (20 &mu;g/g &mdash; Kim 2020 high EGFRI ointment)</option>
+                <option value="50" selected>0.005% Easyef (50 &mu;g/g &mdash; dermal solution / gel)</option>
+                <option value="60">0.006% Regen-D 60 (60 &mu;g/g &mdash; burn/donor gel)</option>
+                <option value="150">0.015% Regen-D 150 (150 &mu;g/g &mdash; chronic ulcer gel)</option>
+              </select>
+            </div>
+
+            <div class="s3-field">
+              <label for="sim-mass">
+                <span>Applied daily mass (g/day, split BID)</span>
+                <span class="s3-field-val" id="sim-mass-label">2.0 g/day (1.0 g BID)</span>
+              </label>
+              <input id="sim-mass" class="s3-range" type="range" min="0.2" max="4.0" step="0.1" value="2.0">
+              <div class="s3-range-ticks">
+                <span>0.2 g/d (tiny fissure)</span>
+                <span>2.0 g/d (1 g BID)</span>
+                <span>4.0 g/d (large BSA)</span>
+              </div>
+            </div>
+
+            <div class="s3-field">
+              <label for="sim-barrier">
+                <span>Skin barrier / application context</span>
+                <span class="s3-field-val" id="sim-f-label">F = 0.3%</span>
+              </label>
+              <select id="sim-barrier" class="s3-select">
+                <option value="intact">Intact skin (F = 0.005%)</option>
+                <option value="focal" selected>Focal paronychia / fissure (F = 0.3%)</option>
+                <option value="eroded">Extensive eroded rash (F = 2%)</option>
+                <option value="ulcer">Large open chronic ulcer (F = 5%)</option>
+                <option value="local_tumor">Direct over cutaneous/mucosal tumor (local 10&times;-attenuated depot)</option>
+              </select>
+              <span class="s3-field-note" id="sim-barrier-note">Thinned stratum corneum with focal breaches; keratinocyte EGFR endocytosis + wound proteases trap &gt;99% locally.</span>
+            </div>
+
+            <div class="s3-field">
+              <label for="sim-compartment">
+                <span>Anatomical &amp; systemic therapy compartment</span>
+                <span class="s3-field-val" id="sim-ami-label">[Ami] = 200 nM</span>
+              </label>
+              <select id="sim-compartment" class="s3-select">
+                <option value="distant_ami" selected>Distant tumor on Amivantamab (200 nM)</option>
+                <option value="distant_met">Distant MET+ tumor on Amivantamab (10&times; avidity)</option>
+                <option value="cns_ami">CNS brain met on Amivantamab (5 nM)</option>
+                <option value="distant_off">Distant tumor off-mAb / WT-sparing TKI (0 nM mAb)</option>
+                <option value="local_ami">Local skin / cutaneous met under gel (400 nM Ami)</option>
+              </select>
+            </div>
+
+            <div class="s3-field">
+              <label for="sim-clearance">
+                <span>Systemic clearance mode (CL)</span>
+                <span class="s3-field-val" id="sim-cl-label">25 L/h (t<sub>1/2</sub> 8.3 min)</span>
+              </label>
+              <select id="sim-clearance" class="s3-select">
+                <option value="25" selected>Normal TMDD (CL = 25 L/h &mdash; hepatic + renal)</option>
+                <option value="7">Hepatic-EGFR-blocked GFR floor (CL = 7 L/h &mdash; renal only)</option>
+              </select>
+            </div>
+
+            <div class="s3-field">
+              <label for="sim-affinity">
+                <span>EGFR receptor affinity state (K<sub>L</sub>)</span>
+                <span class="s3-field-val" id="sim-kl-label">K<sub>L</sub> = 10 pM</span>
+              </label>
+              <select id="sim-affinity" class="s3-select">
+                <option value="10" selected>Ex20ins ultra-high-aff oligomer (K<sub>L</sub> = 10 pM; Iyer 2024)</option>
+                <option value="150">High-affinity EGFR (K<sub>L</sub> = 150 pM)</option>
+                <option value="1500">Majority low-affinity EGFR (K<sub>L</sub> = 1,500 pM)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Live Outputs column -->
+          <div class="s3-sim-outputs">
+            <div class="s3-verdict-box" id="sim-verdict-box" aria-live="polite">
+              <div class="s3-verdict-head">
+                <span class="s3-verdict-tag" id="sim-verdict-tag">Regime: Negligible Distant Spillover</span>
+                <span class="s3-verdict-mode" id="sim-verdict-mode">Evaluating systemic plasma at distant tumor</span>
+              </div>
+              <p class="s3-verdict-text" id="sim-verdict-text">Loading model outputs&hellip;</p>
+            </div>
+
+            <div class="s3-kpi-grid">
+              <div class="s3-kpi">
+                <div class="s3-kpi-label">Applied Daily Dose</div>
+                <div class="s3-kpi-val" id="out-dose-ug">100 &mu;g/d</div>
+                <div class="s3-kpi-sub" id="out-dose-sub">Absorbed: 0.30 &mu;g/d</div>
+              </div>
+              <div class="s3-kpi">
+                <div class="s3-kpi-label">Systemic &Delta;C<sub>ss</sub></div>
+                <div class="s3-kpi-val teal" id="out-dcss">0.50 pg/mL</div>
+                <div class="s3-kpi-sub" id="out-dcss-pm">0.080 pM (vs 0.80 pM base)</div>
+              </div>
+              <div class="s3-kpi">
+                <div class="s3-kpi-label">Bateman BID Peak</div>
+                <div class="s3-kpi-val" id="out-peak">5.08 pg/mL</div>
+                <div class="s3-kpi-sub" id="out-peak-pm">0.82 pM (t<sub>abs</sub> = 0.5 h)</div>
+              </div>
+              <div class="s3-kpi">
+                <div class="s3-kpi-label">Local Site [EGF]</div>
+                <div class="s3-kpi-val crimson" id="out-local-nm">804 nM</div>
+                <div class="s3-kpi-sub" id="out-local-ratio">1.0&times;10<sup>6</sup>&times; systemic &Delta;C<sub>ss</sub></div>
+              </div>
+              <div class="s3-kpi">
+                <div class="s3-kpi-label">Gaddum &theta;<sub>EGF</sub> (Target)</div>
+                <div class="s3-kpi-val" id="out-theta">0.06%</div>
+                <div class="s3-kpi-sub" id="out-theta-delta">Base 0.06% (&Delta;&theta; +0.01 pp)</div>
+              </div>
+              <div class="s3-kpi">
+                <div class="s3-kpi-label">Safety Margins</div>
+                <div class="s3-kpi-val" id="out-ginsburg">16,500&times; below</div>
+                <div class="s3-kpi-sub" id="out-breakeven">vs Ginsburg / [EGF]<sub>50</sub></div>
+              </div>
+            </div>
+
+            <div class="s3-bar-card">
+              <div class="s3-bar-head">
+                <span class="s3-bar-title">Log-Scale Concentration Map (10<sup>&minus;3</sup> to 10<sup>8</sup> pg/mL)</span>
+                <span class="s3-bar-legend" id="sim-bar-legend">Blue = Active Target [EGF] &middot; Red = Local Site Depot</span>
+              </div>
+              <svg id="sim-log-svg" class="s3-bar-svg" viewBox="0 0 600 148" role="img" aria-label="Log-scale comparison of active rhEGF concentration against PPP baseline, Ginsburg threshold, and amivantamab break-even"></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="s3-sim-foot" id="sim-formula-foot">
+          Constants: MW = 6,216 Da (1 pg/mL = 0.1609 pM) &middot; True PPP baseline = 5.0 pg/mL (0.804 pM) &middot; V<sub>d</sub> = 5 L &middot; t<sub>abs</sub> = 0.5 h (k<sub>a</sub> = 1.386 h<sup>&minus;1</sup>) &middot; Amivantamab EGFR-arm K<sub>A</sub> = 1.43 nM (10&times; avidity: K<sub>A,eff</sub> = 0.143 nM) &middot; Ginsburg in vivo stimulatory anchor = 8,250 pg/mL.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: FORMULATIONS, BARRIERS & ASSAY TRAP -->
+  <section class="section" id="exposure-map">
+    <div class="container">
+      <div class="section-tag">01 &middot; Pharmacokinetics, Formulations &amp; Barrier Physics</div>
+      <h2>Global Formulations, Stacked Skin Barriers, and the Platelet&ndash;Serum Assay Trap</h2>
+      <div class="s3-takeaway">
+        <strong>Bottom line:</strong> Commercial topical rhEGF gels pack <code>161&ndash;24,131 nM</code> of <code>6,216 Da</code> protein into the tube, but four sequential sinks&mdash;the stratum corneum, chronic-wound proteases, local keratinocyte EGFR endocytosis, and ultra-rapid hepatic/renal TMDD&mdash;create a <strong>10<sup>4</sup>&ndash;10<sup>6</sup>&times; local-to-systemic concentration cliff</strong>. Meanwhile, routine clinical <em>serum</em> EGF assays are fatally confounded by clotting-induced platelet release (<code>400&ndash;1,000+ pg/mL</code> vs <code>&lt;5 pg/mL</code> true free plasma EGF).
+      </div>
+      <p class="section-intro">
+        Mature human recombinant EGF (<strong>nepidermin</strong>) is a 53-amino-acid, hydrophilic single-chain polypeptide with three intramolecular disulfide bonds and an exact oxidized average molecular weight of <strong>6,216.0 Da</strong> (note: ~6,040 Da is <em>mouse</em> EGF, frequently misquoted for human EGF). Converting across pharmacology units gives <code>1 ng/mL = 0.1609 nM</code>, <code>1 pg/mL = 0.1609 pM</code>, and <code>1 &mu;g = 160.9 pmol</code>. No prescription topical rhEGF product is approved by the US FDA or EU EMA; all licensed formulations come from Asia and Latin America, and several explicitly contraindicate known malignancy on precautionary grounds.
+      </p>
+
+      <div class="figure-card">
+        <img src="./results/fig1_exposure_asymmetry_ladder.png" alt="Figure 1: Log-scale concentration ladder spanning 11 orders of magnitude showing the 10^4 to 10^6x local-to-systemic rhEGF exposure asymmetry" data-zoom>
+        <div class="figure-caption">
+          <span><strong>Figure 1. The 10<sup>4</sup>&ndash;10<sup>6</sup>&times; local-to-systemic concentration ladder (10<sup>&minus;3</sup> to 10<sup>8</sup> pg/mL).</strong> Focal topical use on paronychia or skin fissures yields systemic <code>&Delta;C<sub>ss</sub></code> (<code>0.02&ndash;1.7 pg/mL</code>) below the <code>&lt;5 pg/mL</code> true platelet-poor plasma (PPP) baseline, 4,940&ndash;48,500&times; below Ginsburg &amp; Vonderhaar&rsquo;s <code>8,250 pg/mL</code> in vivo stimulatory threshold, and 4&ndash;7 orders of magnitude below amivantamab&rsquo;s competitive break-even (<code>8,942&ndash;134,132 pg/mL</code>). Directly beneath the gel, however, viable dermal/tumor tissue sees <code>16&ndash;24,000 nM</code> (<code>10<sup>5</sup>&ndash;1.5&times;10<sup>8</sup> pg/mL</code>)&mdash;towering above every receptor and antibody threshold.</span>
+          <span class="zoom-hint">Click to enlarge</span>
+        </div>
+      </div>
+
+      <h3>Prescription Topical rhEGF Formulations Worldwide (&amp; Intralesional Comparator)</h3>
+      <div class="s3-table-meta">
+        <span>Hydrated from <code>results/summary.json</code> &middot; Molarity assumes vehicle density &rho; &approx; 1 g/mL</span>
+        <span>Scroll horizontally on mobile &harr;</span>
+      </div>
+      <div class="s3-table-wrap">
+        <table class="s3-table" id="s3-formulations-table">
+          <thead>
+            <tr>
+              <th>Product &amp; Region</th>
+              <th class="num">Conc. (&mu;g/g)</th>
+              <th class="num">Vehicle Molarity</th>
+              <th class="num">Typical Daily Dose</th>
+              <th>Licensed Indication</th>
+              <th>Malignancy Labeling</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="6" style="color:var(--muted);">Hydrating formulation catalog&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="s3-callout-grid">
+        <div class="s3-finding-box crimson">
+          <h4>The Platelet&ndash;Serum Assay Trap (Why Serum EGF Is Analytically Blind)</h4>
+          <p>Circulating blood EGF is locked inside <strong>platelet &alpha;-granules</strong> (<code>~2.5 ag/platelet</code>; ~3.1 &mu;g whole-blood pool; <a href="https://pubmed.ncbi.nlm.nih.gov/6603475/" target="_blank" rel="noopener">Oka &amp; Orth 1983</a>). When blood clots in a standard serum tube, platelets degranulate and flood serum with <code>400&ndash;1,000+ pg/mL</code> EGF (<a href="https://pubmed.ncbi.nlm.nih.gov/3494266/" target="_blank" rel="noopener">Savage 1986</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/2396713/" target="_blank" rel="noopener">Lev-Ran 1990</a>). By contrast, platelet-sparing <strong>platelet-poor plasma (PPP)</strong> assays show true bioactive 6.2 kDa free plasma EGF is <strong>&lt;5 pg/mL (&lt;0.8 pM)</strong> in most fasting adults (<a href="https://pubmed.ncbi.nlm.nih.gov/3070644/" target="_blank" rel="noopener">Mattila 1988</a>). Any trial measuring <em>serum</em> EGF (e.g., ocular PK <a href="https://pubmed.ncbi.nlm.nih.gov/36355484/" target="_blank" rel="noopener">Yoo 2022</a>) cannot detect sub-50 pg/mL systemic increments, whereas intralesional Heberprot-P peaks (<code>229&ndash;1,040 pg/mL</code>) represent a real <code>15&ndash;200&times;</code> spike above true free plasma EGF.</p>
+        </div>
+        <div class="s3-finding-box">
+          <h4>Four Stacked Clearance Barriers &amp; Hepatocyte Buffering</h4>
+          <ul>
+            <li><strong>Stratum corneum (&gt;500 Da rule):</strong> At <code>6,216 Da</code> (&gt;12&times; cutoff; <a href="https://pubmed.ncbi.nlm.nih.gov/10839713/" target="_blank" rel="noopener">Bos &amp; Meinardi 2000</a>), rhEGF shows zero passive trans-skin permeation across intact ex vivo human skin (<a href="https://pubmed.ncbi.nlm.nih.gov/30300691/" target="_blank" rel="noopener">Ternullo 2018</a>; <code>F &lt; 0.01%</code>).</li>
+            <li><strong>Wound proteases + keratinocyte sink:</strong> Chronic wound fluids carry 30&times; higher MMP-9/elastase activity, degrading <code>28.1%</code> of EGF vs <code>0.6%</code> in acute fluid (<a href="https://pubmed.ncbi.nlm.nih.gov/10633003/" target="_blank" rel="noopener">Trengove 1999</a>), while epidermal EGFR internalizes and degrades &gt;90% locally (<a href="https://pubmed.ncbi.nlm.nih.gov/2985587/" target="_blank" rel="noopener">Wiley 1985</a>). Even <em>direct needle infiltration</em> (Heberprot-P) achieves only <code>F &approx; 4&ndash;15%</code>.</li>
+            <li><strong>Ultra-rapid systemic TMDD:</strong> First-in-human IV <sup>111</sup>In-DTPA-hEGF clears with <code>t<sub>1/2,&alpha;</sub> = 9.6 min</code> (<a href="https://pubmed.ncbi.nlm.nih.gov/24753984/" target="_blank" rel="noopener">Vallis 2014</a>), and unlabeled native hEGF clears even faster than radioiodinated tracers (<code>&gt;120 mL/min/kg</code> in rats, 96% cleared in 0&ndash;4 min; <a href="https://pubmed.ncbi.nlm.nih.gov/8825196/" target="_blank" rel="noopener">Kuo 1996</a>), confirming our <code>CL = 25 L/h</code> model is conservative.</li>
+            <li><strong>Hepatocyte sink &amp; GFR floor:</strong> Across <code>~10<sup>11</sup></code> hepatocytes (~300,000 EGFR/cell), focal absorption of <code>0.01&ndash;1 &mu;g/day</code> delivers only <strong><code>9.7&ndash;969</code> molecules/hepatocyte/day</strong>&mdash;over <code>30,000&times;</code> below normal hepatic uptake capacity (<code>~2.9&times;10<sup>7</sup></code> molecules/cell/day). Even if systemic amivantamab saturated all hepatic EGFR, freely filtered 6.2 kDa EGF retains a <strong><code>7 L/h</code> renal GFR clearance floor</strong> (<a href="https://pubmed.ncbi.nlm.nih.gov/2643343/" target="_blank" rel="noopener">Nielsen 1989</a>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Six-Scenario Anatomical Exposure Map (Distant vs. Local Site)</h3>
+      <div class="s3-table-meta">
+        <span>Cross-checked mass-balance PK bounds + Heberprot-P measured human intralesional upper anchor</span>
+        <span>Scroll horizontally on mobile &harr;</span>
+      </div>
+      <div class="s3-table-wrap">
+        <table class="s3-table" id="s3-scenarios-table">
+          <thead>
+            <tr>
+              <th>Clinical Scenario</th>
+              <th class="num">Dose (&mu;g/d)</th>
+              <th class="num">Est. F (%)</th>
+              <th class="num">Systemic &Delta;C<sub>ss</sub> / Peak</th>
+              <th class="num">Local Site [EGF]</th>
+              <th>Distant Tumor Risk</th>
+              <th>Local Tumor Risk (if Met at Site)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="7" style="color:var(--muted);">Hydrating exposure scenario table&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: COMPETITIVE RECEPTOR OCCUPANCY -->
+  <section class="section" id="receptor-occupancy">
+    <div class="container">
+      <div class="section-tag">02 &middot; Gaddum Competitive Receptor-Occupancy Model &amp; Red-Team Sensitivity</div>
+      <h2>Why Focal Skin Use Spares Distant Tumors&mdash;but Local Gel Exposure Overrides Amivantamab</h2>
+      <div class="s3-takeaway crimson">
+        <strong>Bottom line:</strong> Even under our strictest red-team assumptions&mdash;ultra-high-affinity exon 20ins oligomers (<code>K<sub>L</sub> = 10 pM</code>) over a strict <code>5 pg/mL</code> (<code>0.80 pM</code>) PPP baseline&mdash;focal skin use adds <code>&le;0.06</code> percentage points to distant-tumor EGF occupancy on amivantamab. Directly under a 0.005&ndash;0.015% gel, however, micromolar EGF drives <code>65&ndash;99.6%</code> occupancy even against <code>400 nM</code> amivantamab with 10&times; MET-arm avidity, and large open ulcers expose a distinct <strong>CNS brain-metastasis</strong> vulnerability.
+      </div>
+      <p class="section-intro">
+        Amivantamab&rsquo;s anti-EGFR Fab (zalutumumab arm) binds EGFR Domain III residues <code>K443/K465/I467/S468</code>, directly overlapping the EGF pocket (<a href="https://pubmed.ncbi.nlm.nih.gov/33839159/" target="_blank" rel="noopener">Neijssen 2021</a>) with monovalent SPR <code>K<sub>A</sub> = 1.43 nM</code> (rounded <code>1.4 nM</code> in Check A; functional EGF-blocking <code>IC<sub>50</sub> ~10 nM</code>; <a href="https://pubmed.ncbi.nlm.nih.gov/27216193/" target="_blank" rel="noopener">Moores 2016</a>) and a 36&times; tighter anti-MET arm (<code>K<sub>D,MET</sub> = 0.04 nM</code>). At clinical steady state (PALOMA-3 IV <code>C<sub>min</sub> = 144 &mu;g/mL = 973 nM</code>; SC <code>206 &mu;g/mL = 1,392 nM</code>; <a href="https://pubmed.ncbi.nlm.nih.gov/38857463/" target="_blank" rel="noopener">Leighl 2024</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11469630/" target="_blank" rel="noopener">PMC11469630</a>), monoclonal antibody tissue partitioning (<a href="https://pubmed.ncbi.nlm.nih.gov/23354408/" target="_blank" rel="noopener">Shah &amp; Betts 2013</a>) yields <code>~100&ndash;400 nM</code> in solid-tumor interstitial fluid (central <code>200 nM</code>; poor-penetration floor <code>50 nM</code>), <code>~200&ndash;550 nM</code> in skin ISF (central <code>400 nM</code>), and only <code>~5 nM</code> in CNS brain metastases (<code>0.35%</code> brain antibody-biodistribution coefficient even with partial blood&ndash;tumor barrier leak).
+      </p>
+
+      <div class="s3-eq-box" role="math" aria-label="Gaddum competitive receptor occupancy equation">
+        &theta;<sub>EGF</sub> = ([EGF] / K<sub>L</sub>) / (1 + [EGF] / K<sub>L</sub> + [Ami] / K<sub>A,eff</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; Break-even [EGF]<sub>50</sub> = K<sub>L</sub> &middot; (1 + [Ami] / K<sub>A,eff</sub>)
+      </div>
+
+      <div class="figure-card">
+        <img src="./results/fig2_gaddum_receptor_occupancy.png" alt="Figure 2: Gaddum competitive receptor occupancy curves across compartments and heatmap of fractional EGF occupancy across clinical scenarios" data-zoom>
+        <div class="figure-caption">
+          <span><strong>Figure 2. Competitive Gaddum receptor occupancy across compartments and exposure regimes.</strong> (A) Fractional EGF occupancy (<code>&theta;<sub>EGF</sub></code>) vs free <code>[EGF]</code> for ultra-high-affinity exon 20ins oligomers (<code>K<sub>L</sub> = 10 pM</code>) and high-affinity EGFR (<code>K<sub>L</sub> = 150 pM</code>) across distant tumor on amivantamab (<code>200 nM</code>), MET+ avidity (<code>10&times;</code>), CNS brain metastases (<code>5 nM</code>), and unblocked tumor (<code>0 nM</code>). (B) Scenario &times; compartment occupancy matrix confirming that focal skin use is invariant from baseline at distant sites while local gel application achieves near-saturation across every drug state.</span>
+          <span class="zoom-hint">Click to enlarge</span>
+        </div>
+      </div>
+
+      <h3>Red-Team Sensitivity Table (Check A): Ultra-High-Affinity Exon 20ins Oligomers (<code>K<sub>L</sub> = 10 / 50 pM</code>)</h3>
+      <p style="font-size:0.9rem; color:var(--ink-2); margin-top:-0.35rem;">
+        Single-molecule FLImP microscopy (<a href="https://pubmed.ncbi.nlm.nih.gov/38503739/" target="_blank" rel="noopener">Iyer et al. 2024</a>) shows exon 20ins stabilizes a minority (2&ndash;5%) ultra-high-affinity EGFR pool (<code>K<sub>L</sub> = 10&ndash;100 pM</code>). Adding topical <code>&Delta;[EGF]</code> onto a strict <code>5 pg/mL</code> (<code>0.80 pM</code>) free PPP baseline tests whether even that ultra-high-affinity pool is perturbed (<code>K<sub>A</sub> = 1.4 nM</code> monovalent; <code>0.14 nM</code> with 10&times; MET-arm avidity; note that excluding Fc-mediated trogocytosis/receptor downmodulation makes every amivantamab number below a conservative upper bound):
+      </p>
+      <div class="s3-table-wrap">
+        <table class="s3-table">
+          <thead>
+            <tr>
+              <th>Scenario (&Delta;[EGF] added to 0.80 pM PPP base)</th>
+              <th class="num">Total [EGF]</th>
+              <th class="num">Distant Ami 200 nM<br>(K<sub>L</sub> 10 / 50 pM)</th>
+              <th class="num">+10&times; MET Avidity<br>(K<sub>L</sub> 10 / 50 pM)</th>
+              <th class="num">50 nM Floor<br>(K<sub>L</sub> 10 / 50 pM)</th>
+              <th class="num">CNS Brain Met 5 nM<br>(K<sub>L</sub> 10 / 50 pM)</th>
+              <th class="num">Off-mAb / TKI (0 nM)<br>(K<sub>L</sub> 10 / 50 pM)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Baseline PPP only</strong> (<code>5 pg/mL</code>)</td>
+              <td class="num">0.80 pM</td>
+              <td class="num">0.06% / 0.01%</td>
+              <td class="num">0.01% / 0.00%</td>
+              <td class="num">0.22% / 0.04%</td>
+              <td class="num">1.73% / 0.35%</td>
+              <td class="num">7.44% / 1.58%</td>
+            </tr>
+            <tr>
+              <td><strong>Focal rash / fissure</strong> (<code>100 &mu;g/d, F=0.1%, CL=25</code>, C<sub>ss</sub>)</td>
+              <td class="num">0.83 pM</td>
+              <td class="num s3-num-lo">0.06% / 0.01%</td>
+              <td class="num s3-num-lo">0.01% / 0.00%</td>
+              <td class="num s3-num-lo">0.23% / 0.05%</td>
+              <td class="num s3-num-lo">1.79% / 0.36%</td>
+              <td class="num s3-num-lo">7.68% / 1.64%</td>
+            </tr>
+            <tr>
+              <td><strong>Focal rash / fissure</strong> (<code>100 &mu;g/d, F=1%, CL=25</code>, C<sub>ss</sub>)</td>
+              <td class="num">1.07 pM</td>
+              <td class="num s3-num-lo">0.07% / 0.01%</td>
+              <td class="num s3-num-lo">0.01% / 0.00%</td>
+              <td class="num s3-num-lo">0.29% / 0.06%</td>
+              <td class="num s3-num-lo">2.29% / 0.47%</td>
+              <td class="num s3-num-lo">9.69% / 2.10%</td>
+            </tr>
+            <tr>
+              <td><strong>Focal rash / fissure, GFR floor</strong> (<code>100 &mu;g/d, F=1%, CL=7</code>, C<sub>ss</sub>)</td>
+              <td class="num">1.76 pM</td>
+              <td class="num s3-num-lo">0.12% / 0.02%</td>
+              <td class="num s3-num-lo">0.01% / 0.00%</td>
+              <td class="num s3-num-lo">0.48% / 0.10%</td>
+              <td class="num s3-num-lo">3.71% / 0.76%</td>
+              <td class="num s3-num-mid">14.98% / 3.40%</td>
+            </tr>
+            <tr>
+              <td><strong>Large open ulcer</strong> (<code>600 &mu;g/d, F=5%, CL=25</code>, C<sub>ss</sub>)</td>
+              <td class="num">8.85 pM</td>
+              <td class="num s3-num-lo">0.61% / 0.12%</td>
+              <td class="num s3-num-lo">0.06% / 0.01%</td>
+              <td class="num s3-num-lo">2.35% / 0.48%</td>
+              <td class="num s3-num-mid">16.2% / 3.7%</td>
+              <td class="num s3-num-hi">46.9% / 15.0%</td>
+            </tr>
+            <tr>
+              <td><strong>Large open ulcer, GFR peak</strong> (<code>600 &mu;g/d, F=5%, CL=7</code>, 0.5 h)</td>
+              <td class="num">177.5 pM</td>
+              <td class="num s3-num-mid">11.0% / 2.4%</td>
+              <td class="num s3-num-lo">1.23% / 0.25%</td>
+              <td class="num s3-num-hi">32.6% / 8.8%</td>
+              <td class="num s3-num-hi">79.5% / 43.7%</td>
+              <td class="num s3-num-hi">94.7% / 78.0%</td>
+            </tr>
+            <tr>
+              <td><strong>Extreme stress peak</strong> (<code>600 &mu;g/d, F=10%, CL=7</code>, 0.5 h)</td>
+              <td class="num">354.2 pM</td>
+              <td class="num s3-num-mid">19.8% / 4.7%</td>
+              <td class="num s3-num-lo">2.42% / 0.49%</td>
+              <td class="num s3-num-hi">49.1% / 16.2%</td>
+              <td class="num s3-num-hi">88.6% / 60.8%</td>
+              <td class="num s3-num-hi">97.3% / 87.6%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="s3-callout-grid">
+        <div class="s3-finding-box amber">
+          <h4>The CNS Brain-Metastasis Nuance (Do Not Assume BBB Exclusion!)</h4>
+          <p>Brain metastases are common in <em>EGFR</em> ex20ins NSCLC. Crucially, intact 6.2 kDa EGF is <strong>not</strong> excluded by the blood&ndash;brain barrier: <a href="https://pubmed.ncbi.nlm.nih.gov/10499427/" target="_blank" rel="noopener">Pan &amp; Kastin (1999)</a> demonstrated a rapid, saturable, EGFR-independent unidirectional BBB transport system (<code>K<sub>i</sub> &approx; 2 &mu;L/g&middot;min</code>), and brain metastases further disrupt the blood&ndash;tumor barrier. Because large IgG1 antibodies penetrate brain parenchyma poorly (<code>0.35%</code> ABC; <code>~5 nM</code> even with leak), CNS metastases represent the <strong>highest-sensitivity distant compartment</strong> if high-strength chronic large-ulcer use ever pushed plasma peaks into the tens-to-hundreds of pg/mL&mdash;whereas focal skin use (<code>0.02&ndash;1.7 pg/mL</code>) shifts CNS occupancy by only <code>+0.06&ndash;0.56</code> percentage points.</p>
+        </div>
+        <div class="s3-finding-box crimson">
+          <h4>Endogenous TME Ligand Floor &amp; Local MET+ Cutaneous Hazard</h4>
+          <p><strong>Distant NSCLC ligand floor:</strong> NSCLC tumors and tumor-associated macrophages already bathe distant tumors in paracrine <strong>TGF-&alpha;</strong> (<code>3&ndash;8+ pM</code> serum, <code>100&ndash;400 pg/mL</code> local), <strong>AREG</strong> (<code>50&ndash;&gt;1,000 pg/mL</code>), <strong>EREG</strong> (<code>&ge;30 pg/mL</code>; <a href="https://pubmed.ncbi.nlm.nih.gov/33750895/" target="_blank" rel="noopener">Ma 2021</a>), and HB-EGF&mdash;swamping focal topical <code>&Delta;[EGF]</code> (<code>0.003&ndash;0.27 pM</code>) by <code>10&ndash;1,000&times;</code>.<br><br><strong>Local cutaneous metastases (~2.8% of advanced NSCLC; <a href="https://pubmed.ncbi.nlm.nih.gov/22581263/" target="_blank" rel="noopener">Song 2012</a>):</strong> Directly under 0.005% gel (<code>800 nM</code> 10&times;-attenuated; <code>8,044 nM</code> breached), even <strong>10&times; MET-arm avidity</strong> (<code>K<sub>A,eff</sub> = 0.14 nM</code> at <code>400 nM</code> skin ISF) cannot hold Domain III: <code>&theta;<sub>EGF</sub></code> still hits <strong><code>96.6%</code> (<code>K<sub>L</sub>=10 pM</code>) / <code>65.1%</code> (<code>150 pM</code>)</strong>, rising to <code>99.6% / 94.9% / 65.2%</code> across all affinity states on breached skin.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: EXON 20INS STRUCTURAL BIOLOGY & THERAPIES -->
+  <section class="section" id="ex20ins-biology">
+    <div class="container">
+      <div class="section-tag">03 &middot; Structural Biology, Downstream Escape &amp; Concurrent Therapy Interactions</div>
+      <h2>Why <em>EGFR</em> Exon 20 Insertions Respond to Exogenous EGF&mdash;and How Concurrent Drugs Interact</h2>
+      <div class="s3-takeaway violet">
+        <strong>Bottom line:</strong> <em>EGFR</em> exon 20 insertions are constitutively active (<code>27&ndash;38&times;</code> wild-type <code>k<sub>cat</sub></code>), <strong>not ligand-blind</strong>. They stabilize high-affinity EGF-binding oligomers, co-activate wild-type EGFR/HER2/HER3 heterodimers, resist high-EGF apoptosis via YAP, and sit beside EGFR+ tumor endothelium. Concurrent covalent TKIs cannot be displaced from mutant Cys797 by EGF, yet <strong>WT-sparing selectivity creates a local &mu;M-EGF bypass paradox</strong> if gel is applied over a cutaneous tumor.
+      </div>
+      <p class="section-intro">
+        In purified kinase kinetics (<a href="https://pubmed.ncbi.nlm.nih.gov/39471218/" target="_blank" rel="noopener">Zhao et al., <em>PNAS</em> 2024</a>), prototype near-loop exon 20 insertions dramatically accelerate basal catalysis&mdash;<code>V769_D770insASV</code> reaches <code>k<sub>cat</sub> = 0.994 &plusmn; 0.079 s<sup>&minus;1</sup></code> (<strong>38&times;</strong> WT <code>0.026 &plusmn; 0.002 s<sup>&minus;1</sup></code>) and <code>D770_N771insSVD</code> reaches <code>0.710 &plusmn; 0.041 s<sup>&minus;1</sup></code> (<strong>27&times;</strong> WT)&mdash;while retaining a completely intact extracellular Domains I&ndash;IV ectodomain. <em>Table 1 precision note:</em> Zhao 2024 Table 1 prints WT catalytic efficiency <code>k<sub>cat</sub>/K<sub>m,ATP</sub> = 0.004 &mu;M<sup>&minus;1</sup>s<sup>&minus;1</sup></code> vs <code>insASV 0.026 &mu;M<sup>&minus;1</sup>s<sup>&minus;1</sup></code> (<code>6.5&times;</code>), though the raw ratio of Table 1&rsquo;s printed WT <code>k<sub>cat</sub></code> (<code>0.026 s<sup>&minus;1</sup></code>) over <code>K<sub>m,ATP</sub></code> (<code>16 &mu;M</code>) equals <code>0.0016 &mu;M<sup>&minus;1</sup>s<sup>&minus;1</sup></code> (<code>15.7&times;</code>).
+      </p>
+
+      <div class="figure-card">
+        <img src="./results/fig3_ex20ins_signaling_and_therapies.png" alt="Figure 3: EGFR exon 20ins catalytic boost vs WT, covalent TKI WT/Mut selectivity ratios, and sequential PK barrier attenuation waterfall" data-zoom>
+        <div class="figure-caption">
+          <span><strong>Figure 3. Exon 20ins structural signaling, the WT-sparing TKI bypass paradox, and sequential barrier attenuation.</strong> (A) Basal catalytic acceleration across exon 20ins variants (Zhao 2024) paired with WT/mutant TKI selectivity windows: wide WT-sparing selectivity (zipalertinib, furmonertinib, osimertinib) spares normal skin rash but leaves co-expressed WT EGFR and FOXO-upregulated HER3 open to local &mu;M EGF bypass if gel contacts a cutaneous tumor. (B) Sequential attenuation waterfall from tube molarity (100%) through stratum corneum, wound proteases + keratinocyte EGFR sink, and hepatic/renal TMDD.</span>
+          <span class="zoom-hint">Click to enlarge</span>
+        </div>
+      </div>
+
+      <h3>Three Structural Subclasses of <em>EGFR</em> Exon 20 Insertions</h3>
+      <div class="s3-table-wrap">
+        <table class="s3-table" id="s3-subtypes-table">
+          <thead>
+            <tr>
+              <th>Structural Subclass</th>
+              <th>Prevalence</th>
+              <th>Prototype Variants</th>
+              <th>Structural Mechanism &amp; Dimerization</th>
+              <th>EGF Responsiveness &amp; TKI Profile</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="5" style="color:var(--muted);">Hydrating exon 20ins structural subclasses&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="s3-callout-grid">
+        <div class="s3-finding-box crimson">
+          <h4>Why High-Dose Local EGF Apoptosis Is NOT a Safety Net</h4>
+          <p>In classic WT-EGFR-amplified cell lines (A431, &gt;10<sup>6</sup> receptors/cell), high-nM EGF triggers JAK/STAT1 &rarr; DUSP1 growth arrest and apoptosis (<a href="https://pubmed.ncbi.nlm.nih.gov/36596724/" target="_blank" rel="noopener">Kim 2023</a>). However, <a href="https://pubmed.ncbi.nlm.nih.gov/37774569/" target="_blank" rel="noopener">Nakajima et al. (2023)</a> proved that while exogenous EGF kills serum-deprived WT-overexpressing A549 cells, <strong>activating <em>EGFR</em>-mutant NSCLC cells activate Hippo-pathway YAP and resist EGF-induced apoptosis</strong> (YAP knockdown restores apoptosis). Furthermore, exon 20ins tumors rarely exhibit A431-level copy amplification and show constitutive Y1045 phosphorylation balanced by obligate <strong>HSP90 chaperoning</strong> (<a href="https://pubmed.ncbi.nlm.nih.gov/30154228/" target="_blank" rel="noopener">Jorge 2018</a>) and MIG6 engagement (<a href="https://pubmed.ncbi.nlm.nih.gov/26280531/" target="_blank" rel="noopener">Park 2015</a>).</p>
+        </div>
+        <div class="s3-finding-box blue">
+          <h4>Four Strictly Ligand-Responsive Parallel Tumor Axes</h4>
+          <ul>
+            <li><strong>Co-expressed WT <em>EGFR</em> &amp; Superacceptor Pairing:</strong> Mutant EGFR preferentially acts as an asymmetric receiver (&ldquo;superacceptor&rdquo;) that hyperphosphorylates WT EGFR tails (<a href="https://pubmed.ncbi.nlm.nih.gov/24019492/" target="_blank" rel="noopener">Red Brewer 2013</a>); WT allele amplification + EGF activates Src&ndash;AKT resistance to WT-sparing TKIs (<a href="https://pubmed.ncbi.nlm.nih.gov/28202511/" target="_blank" rel="noopener">Nukaga 2017</a>).</li>
+            <li><strong>EGFR&ndash;ERBB2 &amp; FOXO-Induced ERBB3 (HER3):</strong> EGFR-TKI blockade of AKT activates FOXO and upregulates HER3 (<a href="https://pubmed.ncbi.nlm.nih.gov/34921025/" target="_blank" rel="noopener">Yonesaka 2022</a>), priming cells for ligand-driven PI3K/AKT survival via EGFR/ERBB2&ndash;HER3 heterodimers (<a href="https://pubmed.ncbi.nlm.nih.gov/22763448/" target="_blank" rel="noopener">Wilson 2012</a>).</li>
+            <li><strong>EGFR+ Tumor Endothelial Cells (TECs):</strong> Unlike normal endothelium, tumor-associated endothelial cells acquire EGFR expression in vivo and proliferate to EGF (<a href="https://pubmed.ncbi.nlm.nih.gov/16489018/" target="_blank" rel="noopener">Amin 2006</a>), alongside EGFR-driven HIF-1&alpha;/VEGF secretion (<a href="https://pubmed.ncbi.nlm.nih.gov/16540671/" target="_blank" rel="noopener">Pore 2006</a>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Interactive Concurrent-Therapy Interaction Matrix (<em>EGFR</em> Exon 20ins Regimens)</h3>
+      <p style="font-size:0.9rem; color:var(--ink-2); margin-top:-0.35rem;">Filter by therapeutic class or search by drug name to compare mutant vs wild-type potency, WT-sparing selectivity, and how systemic vs local topical rhEGF interacts with each mechanism.</p>
+      <div class="s3-controls">
+        <select id="s3-therapy-filter" class="s3-select" aria-label="Filter therapy class">
+          <option value="ALL">All Therapy Classes (9 regimens)</option>
+          <option value="Bispecific">Bispecific Antibody (Amivantamab)</option>
+          <option value="WT-Sparing">WT-Sparing Covalent TKIs</option>
+          <option value="Pan-ERBB">Pan-ERBB / Narrow-Window Covalent TKIs</option>
+          <option value="Comparator">Reversible &amp; 4th-Gen Allosteric Comparators</option>
+        </select>
+        <input id="s3-therapy-search" class="s3-input" type="search" placeholder="Search drug (e.g., amivantamab, sunvozertinib, zipalertinib, allosteric)..." aria-label="Search therapy">
+      </div>
+      <div class="s3-table-meta">
+        <span id="s3-therapy-count">Showing 9 of 9 therapies</span>
+        <span>Scroll horizontally on mobile &harr;</span>
+      </div>
+      <div class="s3-table-wrap">
+        <table class="s3-table" id="s3-therapies-table">
+          <thead>
+            <tr>
+              <th>Therapy &amp; Class</th>
+              <th class="num">Ex20ins IC<sub>50</sub></th>
+              <th class="num">WT EGFR IC<sub>50</sub></th>
+              <th class="num">WT/Mut Ratio</th>
+              <th>Distant Focal EGF Impact</th>
+              <th>Local &mu;M EGF Impact (Cutaneous Site)</th>
+              <th>Mechanistic Basis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="7" style="color:var(--muted);">Hydrating concurrent therapies table&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- EXPLICIT NOTE ON WHY CELLGEMMA WAS NOT USED HERE -->
+      <div class="s3-finding-box violet" role="note" aria-label="Why CellGemma was deliberately not used in Study 03">
+        <h4>Methodological Honesty: Why We Deliberately Did NOT Run <code>CellGemma</code> Here</h4>
+        <p>Unlike Studies <a href="/studies/amivantamab-egfr-exon20/">01</a> and <a href="/studies/amivantamab-two-phase-escape/">02</a>, we intentionally kept <code>google/cellgemma-e4b</code> out of this study for three concrete scientific reasons: (1) <strong>wrong perturbation modality</strong>&mdash;CellGemma&rsquo;s Tahoe chemical decoder is trained on small-molecule perturbations and CRISPR knockouts, not recombinant extracellular protein ligands (6.2 kDa rhEGF) competing with a bispecific antibody at Domain III; (2) <strong>structural blindness</strong>&mdash;transcriptomic foundation models cannot resolve 3D exon 20ins kinase conformations, <code>Bb2Bb<sub>kin</sub></code> oligomerization, covalent Cys797 adduction, or mass-action receptor occupancy; and (3) <strong>proven OOD Context-Prior Collapse</strong>&mdash;our 420-run Study 02 v2.0 audit proved that on out-of-distribution states, CellGemma collapses toward corpus priors where plain <code>DMSO</code> solvent and neutral <code>CRISPR OR2M4</code> match active drugs. First-principles mass-balance PK, Gaddum competition, and primary biochemical data are the right tools for this question.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: CLINICAL TRIAL EVIDENCE GAP & NON-GF STANDARDS -->
+  <section class="section" id="clinical-audit">
+    <div class="container">
+      <div class="section-tag">04 &middot; Clinical Oncology Evidence Audit, Preclinical Safety &amp; Guideline Alternatives</div>
+      <h2>The 10-Trial Clinical Evidence Gap, Regranex Precedent, and Non-Growth-Factor Standards</h2>
+      <div class="s3-takeaway amber">
+        <strong>Bottom line:</strong> Across all <strong>10 published clinical studies</strong> of topical rhEGF in oncology patients (totaling &gt;1,700 patients across EGFRi rash, radiation dermatitis, and oral mucositis), <strong>zero</strong> enrolled <em>EGFR</em> exon 20ins NSCLC or amivantamab, <strong>zero</strong> measured platelet-poor plasma EGF, and <strong>zero</strong> reported PFS, OS, or long-term locoregional recurrence (all follow-up windows were <code>2&ndash;8 weeks</code>). Safer, guideline-backed non-growth-factor alternatives exist for every EGFRi skin toxicity.
+      </div>
+
+      <div class="figure-card">
+        <img src="./results/fig4_clinical_trial_audit_and_risk_map.png" alt="Figure 4: Oncology topical rhEGF trial evidence gap (N vs follow-up duration vs 11-year VA Regranex benchmark) and COCOON prophylaxis + 3-tier risk stratification" data-zoom>
+        <div class="figure-caption">
+          <span><strong>Figure 4. The clinical evidence gap vs. the 11-year VA Regranex benchmark and non-growth-factor care.</strong> (A) Sample size (<code>N</code>) vs follow-up duration (weeks): all 10 oncology topical rhEGF studies cluster inside <code>2&ndash;8 weeks</code> with zero PPP-EGF or PFS/OS endpoints, in stark contrast to the 11-year (<code>572-week</code>) US VA propensity-matched becaplermin (Regranex) cohorts (<code>N=6,429</code> without baseline cancer; <code>N=477</code> with pre-existing cancer). (B) COCOON dermatologic prophylaxis cuts Week-12 Grade &ge;2 skin events from <code>75% &rarr; 42%</code> (OR 0.24, p&lt;0.0001) using zero growth factors, anchoring our 3-tier mechanistic risk map.</span>
+          <span class="zoom-hint">Click to enlarge</span>
+        </div>
+      </div>
+
+      <h3>Filterable Audit of All 10 Published Oncology Topical rhEGF Studies (+ Regranex VA Benchmark)</h3>
+      <div class="s3-controls">
+        <select id="s3-trial-filter" class="s3-select" aria-label="Filter clinical indication">
+          <option value="ALL">All Indications (10 Oncology Studies + VA Benchmark)</option>
+          <option value="EGFRi">EGFR-Inhibitor Skin Toxicity (4 records)</option>
+          <option value="RT">Radiation Dermatitis (4 records)</option>
+          <option value="OM">Oral Mucositis (2 records)</option>
+          <option value="Benchmark">Regulatory Precedent (Regranex VA 11-yr)</option>
+        </select>
+        <input id="s3-trial-search" class="s3-input" type="search" placeholder="Search author, PMID, NCT, or indication..." aria-label="Search clinical trials">
+      </div>
+      <div class="s3-table-meta">
+        <span id="s3-trial-count">Showing 11 of 11 studies</span>
+        <span>Zero oncology rhEGF trials measured PPP EGF, PFS, OS, or EGFR ex20ins &middot; Scroll &harr;</span>
+      </div>
+      <div class="s3-table-wrap">
+        <table class="s3-table" id="s3-trials-table">
+          <thead>
+            <tr>
+              <th>Study &amp; ID</th>
+              <th class="num">N</th>
+              <th>Indication &amp; Regimen</th>
+              <th class="num">Follow-up</th>
+              <th>Ex20ins / PPP / PFS-OS</th>
+              <th>Primary Outcome &amp; Safety Audit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="6" style="color:var(--muted);">Hydrating clinical trials audit table&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="s3-callout-grid">
+        <div class="s3-finding-box">
+          <h4>The Regranex (rhPDGF-BB) 11-Year Regulatory Precedent</h4>
+          <p>In 2008, the US FDA added a Boxed Warning for cancer mortality to topical becaplermin (<code>0.01%</code> rhPDGF-BB gel; 24.5 kDa, rat wound <code>F &lt; 3%</code>) after an initial claims cohort suggested elevated risk with &ge;3 tubes. Extended follow-up (<a href="https://pubmed.ncbi.nlm.nih.gov/21173589/" target="_blank" rel="noopener">Ziyadeh 2011</a>) plus two 11-year US VA propensity-matched cohorts (<a href="https://pubmed.ncbi.nlm.nih.gov/41220237/" target="_blank" rel="noopener">Slade 2025</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12605788/" target="_blank" rel="noopener">PMC12605788</a>)&mdash;<strong>6,429 vs 6,429</strong> without baseline cancer (mortality <code>HR 0.9 [0.8&ndash;1.2]</code>; &ge;3 tubes <code>HR 1.04</code>) and <strong>477 vs 1,756 WITH known pre-existing cancer</strong> (mortality <code>HR 0.9 [0.7&ndash;1.2]</code>)&mdash;led the FDA to remove the Boxed Warning in <strong>Nov&ndash;Dec 2018</strong> (announced Dec 5, 2018). Crucially, FDA labeling <strong>still retains a strict contraindication at &ldquo;known neoplasm(s) at the site(s) of application.&rdquo;</strong> While PDGF-BB is an analogous peptide precedent rather than direct proof for rhEGF in <em>EGFR</em> ex20ins NSCLC, its clinical split mirrors our 10<sup>4</sup>&ndash;10<sup>6</sup>&times; local-vs-systemic physics.</p>
+        </div>
+        <div class="s3-finding-box crimson">
+          <h4>Preclinical In Vivo Proof: Conditional Promoter, Not a Mutagen</h4>
+          <p>No animal study has tested topical rhEGF on mice bearing <em>EGFR</em> ex20ins xenografts or alongside amivantamab. Existing studies split strictly by bioavailable exposure: (1) topical microencapsulated rhEGF on murine B16-F10 melanoma for 14 days did not increase tumor burden (<a href="https://doi.org/10.36922/gpd.1848" target="_blank" rel="noopener">Wu 2023</a>, non-EGFR-driven model); (2) conversely, <em>parenteral</em> EGF at low-to-moderate bioavailable doses <strong>proved conditional tumor promotion</strong>&mdash;<a href="https://pubmed.ncbi.nlm.nih.gov/3876879/" target="_blank" rel="noopener">Ginsburg &amp; Vonderhaar (1985)</a> showed <code>~8.25 ng/mL</code> serum EGF stimulated A431 xenografts, <a href="https://pubmed.ncbi.nlm.nih.gov/2824387/" target="_blank" rel="noopener">Ozawa (1987)</a> saw 3&ndash;6&times; heavier squamous xenografts on osmotic-pump EGF, <a href="https://pubmed.ncbi.nlm.nih.gov/22825751/" target="_blank" rel="noopener">Geissler (2012)</a> saw raised Ki-67 and ulceration in SCCHN xenografts, and <a href="https://pubmed.ncbi.nlm.nih.gov/37379672/" target="_blank" rel="noopener">Mendes (2023)</a> showed <em>EGFR</em>-mutant PC-9 cells proliferate and migrate to exogenous EGF; (3) supraphysiologic IP doses (<code>5 mg/kg/d</code>; <a href="https://pubmed.ncbi.nlm.nih.gov/25600061/" target="_blank" rel="noopener">Lim 2015</a>) paradoxically suppress A431 via apoptosis, a mechanism blunted in mutant NSCLC by YAP.</p>
+        </div>
+      </div>
+
+      <h3>Three-Tier Mechanistic Risk Stratification (Research Framework, Not Clinical Advice)</h3>
+      <div class="s3-tier-grid">
+        <div class="s3-tier">
+          <span class="s3-tag s3-tag-high">Tier 1 &middot; Contraindicated / Avoid</span>
+          <h4>Direct Application Over Cutaneous, Dermal, or Mucosal Tumor</h4>
+          <p>Directly over or adjacent to cutaneous/subcutaneous metastases, dermal lymphangitic spread, chest-wall/neck/scalp invasion, residual-tumor surgical wounds, or hypergranulating pyogenic granuloma (which Kim 2020 showed EGF ointment can exacerbate). Local <code>&mu;M</code> rhEGF outcompetes steady-state amivantamab and activates WT-sparing TKI bypass axes.</p>
+        </div>
+        <div class="s3-tier tier-2">
+          <span class="s3-tag s3-tag-mod">Tier 2 &middot; High Precaution / Avoid</span>
+          <h4>Large-BSA Open Ulcers &amp; High-Strength Chronic Use</h4>
+          <p>Widespread Grade 3 excoriated rash, extensive moist desquamation, or large chronic ulcers treated chronically with <code>0.005&ndash;0.015%</code> gel&mdash;especially <strong>off anti-EGFR mAb blockade</strong> (chemotherapy, treatment holiday, WT-sparing TKI) or with <strong>CNS brain metastases</strong> (low CNS amivantamab + active BBB EGF influx).</p>
+        </div>
+        <div class="s3-tier tier-3">
+          <span class="s3-tag s3-tag-low">Tier 3 &middot; Negligible Systemic Signal, Still Off-Guideline</span>
+          <h4>Focal Distant Skin Breaches Only After Non-GF Care</h4>
+          <p>Short-course application to tiny refractory distant fissures/paronychia on steady-state amivantamab or covalent ex20ins TKI produces sub-pM systemic spillover (<code>&lt;0.3 pM</code>). Still <strong>not endorsed by ESMO, MASCC, NCCN, or ASCO</strong> because zero clinical trials have verified PFS/OS safety&mdash;guideline non-growth-factor care belongs first.</p>
+        </div>
+      </div>
+
+      <h3>Evidence-Based Non-Growth-Factor Standards (Zero EGFR-Agonist Risk)</h3>
+      <div class="card-grid-2" style="margin-top:0.85rem;">
+        <div class="card">
+          <span class="s3-tag s3-tag-low" style="margin-bottom:0.55rem;">Prophylaxis Benchmark &middot; COCOON RCT</span>
+          <h3>Proactive Regimen Cuts Amivantamab Grade &ge;2 AEs Nearly in Half</h3>
+          <p>In the randomized <strong>COCOON</strong> trial (<code>N=201</code>; <a href="https://pubmed.ncbi.nlm.nih.gov/40923969/" target="_blank" rel="noopener">Cho et al., <em>J Thorac Oncol</em> 2025</a>), starting Day-1 oral doxycycline/minocycline (100 mg BID, wks 1&ndash;12), scalp clindamycin 1% daily (wks 13&ndash;52), daily nail chlorhexidine 4% wash, daily ceramide moisturizer, and SPF &ge;30 cut Week-12 Grade &ge;2 dermatologic AEs from <strong>75% to 42%</strong> (<code>OR 0.24</code>, 95% CI 0.13&ndash;0.45, <code>p &lt; 0.0001</code>; face/body <code>26% vs 60%</code>; scalp <code>10% vs 26%</code>)&mdash;paralleling STEPP (<a href="https://pubmed.ncbi.nlm.nih.gov/20142600/" target="_blank" rel="noopener">Lacouture 2010</a>) and J-STEPP (<a href="https://pubmed.ncbi.nlm.nih.gov/25686117/" target="_blank" rel="noopener">Kobayashi 2015</a>).</p>
+        </div>
+        <div class="card">
+          <span class="s3-tag s3-tag-blue" style="margin-bottom:0.55rem;">Targeted Lesion Care &middot; ESMO / MASCC</span>
+          <h3>Paronychia, Pyogenic Granuloma &amp; Painful Fissures Without EGF</h3>
+          <p>Paronychia remains the hardest toxicity on amivantamab (PAPILLON ~56%, <a href="https://pubmed.ncbi.nlm.nih.gov/37870976/" target="_blank" rel="noopener">Zhou 2023</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/42583437/" target="_blank" rel="noopener">Furuya 2026</a>). Standard non-growth-factor care uses daily antiseptic soaks (chlorhexidine 4%, dilute vinegar, or povidone-iodine), high-potency topical steroid ointment &plusmn; mupirocin, and <strong>topical timolol 0.5% ophthalmic gel-forming solution BID under occlusion</strong> for periungual pyogenic granuloma (<a href="https://pubmed.ncbi.nlm.nih.gov/29117285/" target="_blank" rel="noopener">Cubir&oacute; 2018</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/31798664/" target="_blank" rel="noopener">Sollena 2019</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/30847700/" target="_blank" rel="noopener">Sibaud 2019</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/36112905/" target="_blank" rel="noopener">Liu 2023</a>)&mdash;avoiding EGF&rsquo;s overgrowth risk&mdash;plus <strong>cyanoacrylate liquid bandage</strong> and ceramide/petrolatum barriers for fissures (<a href="https://pubmed.ncbi.nlm.nih.gov/33248228/" target="_blank" rel="noopener">ESMO 2021</a>).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: METHODS, ASSUMPTIONS & VERIFIED REFERENCES -->
+  <section class="section" id="methods-refs">
+    <div class="container">
+      <div class="section-tag">05 &middot; Reproducible Methods, Assumptions, Limitations &amp; Primary Literature</div>
+      <h2>Equations, Explicit Limitations, and Complete Verified Primary References</h2>
+      <div class="s3-takeaway">
+        <strong>Bottom line:</strong> Every numerical claim on this page is generated deterministically in our open Colab notebook from published physical, biochemical, and clinical PK constants&mdash;and every key evidence gap (zero human PPP-EGF PK on EGFRi skin, zero direct ex20ins EGF proliferation dose-response curves, zero topical ex20ins xenografts) is flagged openly below.
+      </div>
+
+      <div class="s3-callout-grid">
+        <div class="s3-finding-box">
+          <h4>Core Mathematical Model (Executed in Notebook &amp; Simulator)</h4>
+          <ul>
+            <li><strong>Unit conversion:</strong> <code>C<sub>pM</sub> = C<sub>pg/mL</sub> &times; (1000 / 6216.0) = 0.160875 &times; C<sub>pg/mL</sub></code>.</li>
+            <li><strong>Steady-state mass-balance plasma increment:</strong> <code>&Delta;C<sub>ss</sub> = (F &middot; D<sub>day</sub> / 24 h) / CL</code>, bounded across normal TMDD (<code>CL = 25 L/h</code>, conservative relative to native rat clearance) and hepatic-EGFR-blocked renal GFR floor (<code>CL = 7 L/h</code>).</li>
+            <li><strong>Single BID-dose Bateman transient peak:</strong> With <code>D<sub>BID</sub> = 0.5 &middot; D<sub>day</sub></code>, <code>V<sub>d</sub> = 5 L</code>, <code>k<sub>e</sub> = CL / V<sub>d</sub></code>, and fast absorption <code>t<sub>abs</sub> = 0.5 h</code> (<code>k<sub>a</sub> = ln(2)/0.5 = 1.3863 h<sup>&minus;1</sup></code>): <code>C<sub>max</sub> = (F &middot; D<sub>BID</sub> / V<sub>d</sub>) &middot; [k<sub>a</sub> / (k<sub>e</sub> &minus; k<sub>a</sub>)] &middot; (e<sup>&minus;k<sub>a</sub>t<sub>max</sub></sup> &minus; e<sup>&minus;k<sub>e</sub>t<sub>max</sub></sup>)</code> with <code>t<sub>max</sub> = ln(k<sub>e</sub>/k<sub>a</sub>)/(k<sub>e</sub> &minus; k<sub>a</sub>)</code> (limit <code>e<sup>&minus;1</sup> F D<sub>BID</sub> / V<sub>d</sub></code> as <code>k<sub>e</sub> &rarr; k<sub>a</sub></code>).</li>
+            <li><strong>Gaddum competitive occupancy:</strong> <code>&theta;<sub>EGF</sub> = ([EGF]/K<sub>L</sub>) / (1 + [EGF]/K<sub>L</sub> + [Ami]/K<sub>A,eff</sub>)</code> across <code>K<sub>L</sub> &isin; {10, 50, 150, 1500} pM</code>, monovalent <code>K<sub>A</sub> = 1.43 nM</code> (or <code>1.4 nM</code> Check A), and 10&times; MET-arm avidity <code>K<sub>A,eff</sub> = K<sub>A</sub> / 10</code>.</li>
+          </ul>
+        </div>
+        <div class="s3-finding-box amber">
+          <h4>Key Assumptions &amp; Unresolved Scientific Gaps</h4>
+          <ul>
+            <li><strong>No measured human PPP-EGF PK on EGFRi skin:</strong> Topical <code>F</code> on fissured/paronychial skin (<code>0.01&ndash;1%</code>) is bounded mechanistically between intact-skin ex vivo zero-permeation and measured human intralesional Heberprot-P (<code>F &approx; 4&ndash;15%</code>) plus rat full-thickness Regranex (<code>F &lt; 3%</code>).</li>
+            <li><strong>No direct <em>EGFR</em> ex20ins EGF dose-response curve:</strong> Quantitative <code>&minus;EGF</code> vs <code>+EGF</code> proliferation curves across endogenous human ex20ins NSCLC lines and pulse-chase c-Cbl trafficking assays for <code>insASV/insSVD/insNPH</code> remain unpublished.</li>
+            <li><strong>Conservative Gaddum upper bound on amivantamab:</strong> Gaddum ignores Fc&gamma;RIIIa/CD16a-mediated monocyte/macrophage trogocytosis and lysosomal EGFR downmodulation, which lower total surface <code>R<sub>tot</sub></code> and further protect distant tumors.</li>
+            <li><strong>Far-loop &amp; inter-patient variability:</strong> Individual patients with widespread mucosal breakdown, severe renal impairment (lowering GFR floor below <code>7 L/h</code>), or unrecognized cutaneous metastases can deviate from population central estimates.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="download-actions" style="margin:1.5rem 0 1.65rem;">
+        <a class="btn btn-colab" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/topical-rhegf-egfr-exon20/notebooks/topical_rhegf_egfr_ex20ins_pkpd.ipynb" target="_blank" rel="noopener">Open Notebook in Google Colab</a>
+        <a class="btn btn-primary" href="./notebooks/topical_rhegf_egfr_ex20ins_pkpd.ipynb" download>Download .ipynb</a>
+        <a class="btn" href="./results/summary.json" target="_blank" rel="noopener">View results/summary.json</a>
+      </div>
+
+      <div class="card">
+        <h3>Complete Verified Primary Literature References</h3>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0.75rem;">Every PubMed ID (PMID), PMC ID, and DOI below was independently audited against primary NCBI/journal records.</p>
+
+        <h4 style="margin:0.8rem 0 0.35rem; font-size:0.9rem; color:var(--ink);">A. Pharmacokinetics, Skin Barriers, Platelet Artifact &amp; Organ Clearance</h4>
+        <ol class="ref-list" style="margin-top:0.3rem;">
+          <li>Bos JD, Meinardi MM. The 500 Dalton rule for the skin penetration of chemical compounds and drugs. <em>Exp Dermatol</em> 2000;9(3):165&ndash;169. <a href="https://pubmed.ncbi.nlm.nih.gov/10839713/" target="_blank" rel="noopener">PMID 10839713</a></li>
+          <li>Ternullo S et al. Deformable liposomes for skin delivery of human EGF: ex vivo human skin permeation study. <em>Eur J Pharm Sci</em> 2018;125:163&ndash;171. <a href="https://pubmed.ncbi.nlm.nih.gov/30300691/" target="_blank" rel="noopener">PMID 30300691</a></li>
+          <li>Tan AR et al. Evaluation of biologic end points and pharmacokinetics in patients with metastatic breast cancer after treatment with erlotinib (paired skin biopsies). <em>J Clin Oncol</em> 2004;22(15):3080&ndash;3090. <a href="https://pubmed.ncbi.nlm.nih.gov/15284258/" target="_blank" rel="noopener">PMID 15284258</a></li>
+          <li>Oka Y, Orth DN. Human plasma epidermal growth factor/&beta;-urogastrone is associated with blood platelets. <em>J Clin Invest</em> 1983;72(1):249&ndash;259. <a href="https://pubmed.ncbi.nlm.nih.gov/6603475/" target="_blank" rel="noopener">PMID 6603475</a></li>
+          <li>Savage AP et al. Release of epidermal growth factor from platelets during clotting and absence of active 6 kDa EGF in platelet-poor plasma. <em>Gut</em> 1986;27(5):554&ndash;561. <a href="https://pubmed.ncbi.nlm.nih.gov/3494266/" target="_blank" rel="noopener">PMID 3494266</a></li>
+          <li>Mattila AL et al. Human epidermal growth factor in plasma and urine measured by ultrasensitive RIA (&lt;0.8 pM PPP). <em>J Clin Endocrinol Metab</em> 1988;66(6):1187&ndash;1192. <a href="https://pubmed.ncbi.nlm.nih.gov/3070644/" target="_blank" rel="noopener">PMID 3070644</a></li>
+          <li>Lev-Ran A et al. Serum EGF correlates with platelet count during marrow ablation (r = 0.850). <em>J Clin Endocrinol Metab</em> 1990;71(3):659&ndash;662. <a href="https://pubmed.ncbi.nlm.nih.gov/2396713/" target="_blank" rel="noopener">PMID 2396713</a></li>
+          <li>Vallis KA et al. First-in-human Phase I study of <sup>111</sup>In-DTPA-hEGF (t<sub>1/2,&alpha;</sub> = 0.16 h; hepatic/renal dosimetry). <em>J Nucl Med</em> 2014;55(6):934&ndash;941. <a href="https://pubmed.ncbi.nlm.nih.gov/24753984/" target="_blank" rel="noopener">PMID 24753984</a></li>
+          <li>Kuo BS et al. Pharmacokinetics of unlabeled native rhEGF(1&ndash;53) in rats via ELISA (&gt;120 mL/min/kg vs radioiodination artifact). <em>Pharm Res</em> 1996 / 1997. <a href="https://pubmed.ncbi.nlm.nih.gov/8825196/" target="_blank" rel="noopener">PMID 8825196</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/9050795/" target="_blank" rel="noopener">PMID 9050795</a></li>
+          <li>Kim DC, Sugiyama Y et al. Receptor-mediated hepatic and renal clearance of <sup>125</sup>I-EGF in rats. <em>J Pharm Sci</em> 1989;78(3):225&ndash;231. <a href="https://pubmed.ncbi.nlm.nih.gov/2783649/" target="_blank" rel="noopener">PMID 2783649</a> &middot; Dunn WA, Hubbard AL, <em>J Cell Biol</em> 1984 (<a href="https://pubmed.ncbi.nlm.nih.gov/6327725/" target="_blank" rel="noopener">PMID 6327725</a>) &middot; Nielsen S et al., <em>Am J Physiol</em> 1989 (<a href="https://pubmed.ncbi.nlm.nih.gov/2643343/" target="_blank" rel="noopener">PMID 2643343</a>)</li>
+          <li>Trengove NJ et al. Analysis of acute and chronic wound environments: protease degradation of EGF (28.1% vs 0.6%). <em>Wound Repair Regen</em> 1999;7(6):442&ndash;452. <a href="https://pubmed.ncbi.nlm.nih.gov/10633003/" target="_blank" rel="noopener">PMID 10633003</a> &middot; Wiley HS et al., <em>J Biol Chem</em> 1985 (<a href="https://pubmed.ncbi.nlm.nih.gov/2985587/" target="_blank" rel="noopener">PMID 2985587</a>)</li>
+          <li>Yoo H et al. Phase 1 SAD/MAD pharmacokinetics of topical rhEGF eyedrops (tears vs serum). <em>Transl Vis Sci Technol</em> 2022;11(11):8. <a href="https://pubmed.ncbi.nlm.nih.gov/36355484/" target="_blank" rel="noopener">PMID 36355484</a> &middot; Murakami T et al., <em>Int J Pharm</em> 1991 (<a href="https://pubmed.ncbi.nlm.nih.gov/1820866/" target="_blank" rel="noopener">PMID 1820866</a>)</li>
+          <li>Shah DK, Betts AM. Antibody biodistribution coefficients (skin 15.7%, brain 0.35%). <em>MAbs</em> 2013;5(2):297&ndash;305. <a href="https://pubmed.ncbi.nlm.nih.gov/23354408/" target="_blank" rel="noopener">PMID 23354408</a> &middot; Pan W, Kastin AJ. Entry of EGF into brain is rapid and saturable (K<sub>i</sub> &approx; 2 &mu;L/g&middot;min). <em>Peptides</em> 1999;20(9):1091&ndash;1098. <a href="https://pubmed.ncbi.nlm.nih.gov/10499427/" target="_blank" rel="noopener">PMID 10499427</a></li>
+          <li>Song Z et al. Cutaneous metastases in lung cancer (~2.8% at presentation). <em>J Cancer Res Clin Oncol</em> 2012;138(11):1925&ndash;1931. <a href="https://pubmed.ncbi.nlm.nih.gov/22581263/" target="_blank" rel="noopener">PMID 22581263</a> &middot; Garc&iacute;a-Ojalvo A et al. Systemic inflammatory response to intralesional Heberprot-P. <em>Int Wound J</em> 2019 (<a href="https://pubmed.ncbi.nlm.nih.gov/31429187/" target="_blank" rel="noopener">PMID 31429187</a>)</li>
+        </ol>
+
+        <h4 style="margin:1.1rem 0 0.35rem; font-size:0.9rem; color:var(--ink);">B. <em>EGFR</em> Exon 20 Insertion Structural Biology, Signaling &amp; Targeted Therapies</h4>
+        <ol class="ref-list" start="15" style="margin-top:0.3rem;">
+          <li>Iyer RS et al. Single-molecule FLImP and MD reveal <code>D770_N771insNPG</code> stabilizes <code>Bb2Bb<sub>kin</sub></code> oligomers exposing 10&ndash;100 pM high-affinity EGF sites. <em>Nat Commun</em> 2024;15:2130. <a href="https://pubmed.ncbi.nlm.nih.gov/38503739/" target="_blank" rel="noopener">PMID 38503739</a> &middot; <a href="https://doi.org/10.1038/s41467-024-46284-x" target="_blank" rel="noopener">DOI 10.1038/s41467-024-46284-x</a></li>
+          <li>Zhao J et al. Kinetic and inhibitor characterization of EGFR exon 20 insertions (<code>insASV</code>, <code>insSVD</code>, <code>insNPG</code> vs WT). <em>PNAS</em> 2024;121(45):e2417144121. <a href="https://pubmed.ncbi.nlm.nih.gov/39471218/" target="_blank" rel="noopener">PMID 39471218</a></li>
+          <li>Yasuda H et al. Structural, biochemical, and clinical characterization of EGFR exon 20 insertion mutations (PDB 4LRM). <em>Sci Transl Med</em> 2013;5(216):216ra177. <a href="https://pubmed.ncbi.nlm.nih.gov/24353160/" target="_blank" rel="noopener">PMID 24353160</a> &middot; Cho J et al., <em>Cancer Res</em> 2013 (<a href="https://pubmed.ncbi.nlm.nih.gov/24063894/" target="_blank" rel="noopener">PMID 24063894</a>) &middot; Greulich H et al., <em>PLoS Med</em> 2005 (<a href="https://pubmed.ncbi.nlm.nih.gov/16187797/" target="_blank" rel="noopener">PMID 16187797</a>)</li>
+          <li>Robichaux JP et al. Structure-based classification predicts drug response in <em>EGFR</em>-mutant NSCLC (classical-like, near-loop, far-loop). <em>Nature</em> 2021;597:732&ndash;737. <a href="https://pubmed.ncbi.nlm.nih.gov/34526717/" target="_blank" rel="noopener">PMID 34526717</a> &middot; Galdadas I et al., <em>eLife</em> 2021 (<a href="https://pubmed.ncbi.nlm.nih.gov/34319231/" target="_blank" rel="noopener">PMID 34319231</a>) &middot; Ruan Z, Kannan N, <em>PNAS</em> 2018 (<a href="https://pubmed.ncbi.nlm.nih.gov/30104348/" target="_blank" rel="noopener">PMID 30104348</a>)</li>
+          <li>Nakajima M et al. Hippo-pathway YAP mediates resistance to EGF-induced apoptosis in <em>EGFR</em>-mutant NSCLC. <em>Biochem Biophys Res Commun</em> 2023;682:102&ndash;109. <a href="https://pubmed.ncbi.nlm.nih.gov/37774569/" target="_blank" rel="noopener">PMID 37774569</a></li>
+          <li>Red Brewer M et al. Mechanism for activation of mutated EGFR in lung cancer (superacceptor WT heterodimers). <em>PNAS</em> 2013;110(38):E3595&ndash;E3604. <a href="https://pubmed.ncbi.nlm.nih.gov/24019492/" target="_blank" rel="noopener">PMID 24019492</a> &middot; Nukaga S et al. WT <em>EGFR</em> amplification confers resistance to mutation-selective TKIs. <em>Cancer Res</em> 2017 (<a href="https://pubmed.ncbi.nlm.nih.gov/28202511/" target="_blank" rel="noopener">PMID 28202511</a>)</li>
+          <li>Yonesaka K et al. EGFR-TKI activates FOXO to upregulate HER3 (<a href="https://pubmed.ncbi.nlm.nih.gov/34921025/" target="_blank" rel="noopener">PMID 34921025</a>) &middot; Ma S et al. TAM-derived EREG drives EGFR/ERBB2 resistance (<a href="https://pubmed.ncbi.nlm.nih.gov/33750895/" target="_blank" rel="noopener">PMID 33750895</a>) &middot; Amin DN et al. Tumor endothelial cells acquire EGFR (<a href="https://pubmed.ncbi.nlm.nih.gov/16489018/" target="_blank" rel="noopener">PMID 16489018</a>) &middot; Jorge SE et al. HSP90 dependence of ex20ins (<a href="https://pubmed.ncbi.nlm.nih.gov/30154228/" target="_blank" rel="noopener">PMID 30154228</a>) &middot; Park E et al. MIG6 inhibition (<a href="https://pubmed.ncbi.nlm.nih.gov/26280531/" target="_blank" rel="noopener">PMID 26280531</a>)</li>
+          <li>Neijssen J et al. Discovery and Domain III epitope of amivantamab (<code>K443/K465/I467/S468</code>). <em>J Biol Chem</em> 2021;296:100641. <a href="https://pubmed.ncbi.nlm.nih.gov/33839159/" target="_blank" rel="noopener">PMID 33839159</a> &middot; Moores SL et al., <em>Cancer Res</em> 2016 (<a href="https://pubmed.ncbi.nlm.nih.gov/27216193/" target="_blank" rel="noopener">PMID 27216193</a>) &middot; Yun J et al., <em>Cancer Discov</em> 2020 (<a href="https://pubmed.ncbi.nlm.nih.gov/32414908/" target="_blank" rel="noopener">PMID 32414908</a>) &middot; Vijayaraghavan S et al., <em>Mol Cancer Ther</em> 2020 (<a href="https://pubmed.ncbi.nlm.nih.gov/32747419/" target="_blank" rel="noopener">PMID 32747419</a>)</li>
+          <li>Leighl NB et al. Subcutaneous vs intravenous amivantamab (PALOMA-3; steady-state IV <code>144</code> / SC <code>206 &mu;g/mL</code> C<sub>min</sub> with FDA Clinical Pharmacology Review). <em>J Clin Oncol</em> 2024;42(30):3593&ndash;3605. <a href="https://pubmed.ncbi.nlm.nih.gov/38857463/" target="_blank" rel="noopener">PMID 38857463</a> &middot; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11469630/" target="_blank" rel="noopener">PMC11469630</a></li>
+          <li>Zhou C et al. Amivantamab plus chemotherapy in <em>EGFR</em> exon 20ins NSCLC (PAPILLON). <em>N Engl J Med</em> 2023;389:2039&ndash;2051. <a href="https://pubmed.ncbi.nlm.nih.gov/37870976/" target="_blank" rel="noopener">PMID 37870976</a> &middot; Park K et al. CHRYSALIS. <em>J Clin Oncol</em> 2021 (<a href="https://pubmed.ncbi.nlm.nih.gov/34339292/" target="_blank" rel="noopener">PMID 34339292</a>)</li>
+          <li>Exon 20ins TKIs: Wang M et al. Sunvozertinib (<a href="https://pubmed.ncbi.nlm.nih.gov/35404393/" target="_blank" rel="noopener">PMID 35404393</a>) &middot; Hasako S / Udagawa H et al. Zipalertinib (<a href="https://pubmed.ncbi.nlm.nih.gov/29748209/" target="_blank" rel="noopener">PMID 29748209</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/31467113/" target="_blank" rel="noopener">31467113</a>) &middot; Gonzalvez F et al. Mobocertinib (<a href="https://pubmed.ncbi.nlm.nih.gov/33632773/" target="_blank" rel="noopener">PMID 33632773</a>) &middot; Hirano T et al. Osimertinib/afatinib (<a href="https://pubmed.ncbi.nlm.nih.gov/29285266/" target="_blank" rel="noopener">PMID 29285266</a>) &middot; Robichaux JP et al. Poziotinib (<a href="https://pubmed.ncbi.nlm.nih.gov/29686424/" target="_blank" rel="noopener">PMID 29686424</a>) &middot; Jia Y et al. / To C et al. Allosteric inhibitors (<a href="https://pubmed.ncbi.nlm.nih.gov/27251290/" target="_blank" rel="noopener">PMID 27251290</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/35422503/" target="_blank" rel="noopener">35422503</a>)</li>
+        </ol>
+
+        <h4 style="margin:1.1rem 0 0.35rem; font-size:0.9rem; color:var(--ink);">C. Oncology Topical rhEGF Trials, Preclinical Tumor Safety, Regranex &amp; Supportive-Care Guidelines</h4>
+        <ol class="ref-list" start="26" style="margin-top:0.3rem;">
+          <li>Kim YS et al. Double-blind placebo-controlled pilot Phase III RCT of 1 ppm vs 20 ppm rhEGF ointment for EGFRi skin toxicities (N=90). <em>Oncologist</em> 2020;25(1):e186&ndash;e193. <a href="https://pubmed.ncbi.nlm.nih.gov/31492766/" target="_blank" rel="noopener">PMID 31492766</a> &middot; Kim JM et al. Local epidermal rescue &amp; Biacore SPR. <em>Cancers</em> 2020 (<a href="https://pubmed.ncbi.nlm.nih.gov/33113881/" target="_blank" rel="noopener">PMID 33113881</a>)</li>
+          <li>Hwang IG et al. Phase II single-arm 1 ppm rhEGF ointment in erlotinib rash (N=52). <em>Support Care Cancer</em> 2016;24(1):301&ndash;309. <a href="https://pubmed.ncbi.nlm.nih.gov/26041481/" target="_blank" rel="noopener">PMID 26041481</a> &middot; Shin JU et al., <em>Dermatology</em> 2012 (<a href="https://pubmed.ncbi.nlm.nih.gov/23006507/" target="_blank" rel="noopener">PMID 23006507</a>)</li>
+          <li>Radiation dermatitis &amp; oral mucositis rhEGF trials: Kang HC et al. (N=1,172; <a href="https://pubmed.ncbi.nlm.nih.gov/25324987/" target="_blank" rel="noopener">PMID 25324987</a>), Kong M &amp; Hong SE (N=40; <a href="https://pubmed.ncbi.nlm.nih.gov/24083759/" target="_blank" rel="noopener">PMID 24083759</a>), Liu S et al. (N=193; <a href="https://pubmed.ncbi.nlm.nih.gov/36335306/" target="_blank" rel="noopener">PMID 36335306</a>), Lee J et al. (N=7; <a href="https://pubmed.ncbi.nlm.nih.gov/24947011/" target="_blank" rel="noopener">PMID 24947011</a>), Wu HG et al. (N=113; <a href="https://pubmed.ncbi.nlm.nih.gov/19514089/" target="_blank" rel="noopener">PMID 19514089</a>), Kim JW et al. (N=138; <a href="https://pubmed.ncbi.nlm.nih.gov/28045958/" target="_blank" rel="noopener">PMID 28045958</a>).</li>
+          <li>Preclinical tumor safety: Ginsburg E, Vonderhaar BK, <em>Cancer Lett</em> 1985 (<a href="https://pubmed.ncbi.nlm.nih.gov/3876879/" target="_blank" rel="noopener">PMID 3876879</a>) &middot; Ozawa S et al., <em>Int J Cancer</em> 1987 (<a href="https://pubmed.ncbi.nlm.nih.gov/2824387/" target="_blank" rel="noopener">PMID 2824387</a>) &middot; Geissler C et al., <em>Oncol Rep</em> 2012 (<a href="https://pubmed.ncbi.nlm.nih.gov/22825751/" target="_blank" rel="noopener">PMID 22825751</a>) &middot; Mendes et al., <em>Lung Cancer</em> 2023 (<a href="https://pubmed.ncbi.nlm.nih.gov/37379672/" target="_blank" rel="noopener">PMID 37379672</a>) &middot; Lim et al., <em>Cancer Res Treat</em> 2015 (<a href="https://pubmed.ncbi.nlm.nih.gov/25600061/" target="_blank" rel="noopener">PMID 25600061</a>) &middot; Wu CS et al., <em>Gene Protein Dis</em> 2023 (<a href="https://doi.org/10.36922/gpd.1848" target="_blank" rel="noopener">DOI 10.36922/gpd.1848</a>).</li>
+          <li>Regranex (becaplermin) 11-year VA cohorts &amp; FDA Nov&ndash;Dec 2018 label update: Slade HB et al., <em>Wound Repair Regen</em> 2025 (<a href="https://pubmed.ncbi.nlm.nih.gov/41220237/" target="_blank" rel="noopener">PMID 41220237</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12605788/" target="_blank" rel="noopener">PMC12605788</a>) &middot; Ziyadeh N et al., <em>Pharmacoepidemiol Drug Saf</em> 2011 (<a href="https://pubmed.ncbi.nlm.nih.gov/21173589/" target="_blank" rel="noopener">PMID 21173589</a>).</li>
+          <li>Non-growth-factor standards: Cho BC et al. COCOON RCT, <em>J Thorac Oncol</em> 2025 (<a href="https://pubmed.ncbi.nlm.nih.gov/40923969/" target="_blank" rel="noopener">PMID 40923969</a>) &middot; Furuya N et al., <em>J Thorac Dis</em> 2026 (<a href="https://pubmed.ncbi.nlm.nih.gov/42583437/" target="_blank" rel="noopener">PMID 42583437</a>) &middot; Lacouture ME et al. ESMO 2021 (<a href="https://pubmed.ncbi.nlm.nih.gov/33248228/" target="_blank" rel="noopener">PMID 33248228</a>) &amp; STEPP (<a href="https://pubmed.ncbi.nlm.nih.gov/20142600/" target="_blank" rel="noopener">PMID 20142600</a>) &middot; Kobayashi Y et al. J-STEPP (<a href="https://pubmed.ncbi.nlm.nih.gov/25686117/" target="_blank" rel="noopener">PMID 25686117</a>) &middot; Topical timolol 0.5% gel: Cubir&oacute; 2018 (<a href="https://pubmed.ncbi.nlm.nih.gov/29117285/" target="_blank" rel="noopener">PMID 29117285</a>), Sollena 2019 (<a href="https://pubmed.ncbi.nlm.nih.gov/31798664/" target="_blank" rel="noopener">PMID 31798664</a>), Sibaud 2019 (<a href="https://pubmed.ncbi.nlm.nih.gov/30847700/" target="_blank" rel="noopener">PMID 30847700</a>), Liu 2023 (<a href="https://pubmed.ncbi.nlm.nih.gov/36112905/" target="_blank" rel="noopener">PMID 36112905</a>).</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span><strong>Residual Science</strong> &middot; Study 03 &middot; Open scientific notebook (Apache 2.0) &middot; Research only, not medical advice</span>
+    <span><a href="/">All Studies</a> &middot; <a href="https://github.com/theamanbhargava/residualscience.com" target="_blank" rel="noopener">GitHub</a> &middot; <a href="./results/summary.json">summary.json</a></span>
+  </div>
+</footer>
+
+<!-- Image Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure viewer">
+  <button class="lightbox-close" id="lightbox-close" type="button">ESC &times;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script src="./app.js" defer></script>
+</body>
+</html>

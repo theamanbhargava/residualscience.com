@@ -1,0 +1,923 @@
+{
+  "study": {
+    "id": "03",
+    "slug": "topical-rhegf-egfr-exon20",
+    "date": "2026-12-04",
+    "version": "1.0"
+  },
+  "constants": {
+    "mw_da": 6216.0,
+    "pg_per_ml_to_pM": 0.160875,
+    "ppp_baseline_pg_ml": 5.0,
+    "ppp_baseline_pM": 0.804,
+    "serum_artifact_range_pg_ml": [
+      400,
+      1000
+    ],
+    "cl_normal_L_h": 25.0,
+    "cl_gfr_floor_L_h": 7.0,
+    "vd_L": 5.0,
+    "t_abs_h": 0.5,
+    "ami_tumor_nM": 200.0,
+    "ami_skin_nM": 400.0,
+    "ami_cns_nM": 5.0,
+    "ami_kd_egfr_nM": 1.43,
+    "ami_kd_met_nM": 0.04,
+    "ami_avidity_factor": 10.0,
+    "kl_oligomer_pM": 10.0,
+    "kl_high_pM": 150.0,
+    "kl_low_pM": 1500.0,
+    "ginsburg_threshold_pg_ml": 8250.0
+  },
+  "formulations": [
+    {
+      "name": "Easyef Dermal Solution (0.005%)",
+      "region": "South Korea (MFDS), Indonesia (BPOM), ASEAN",
+      "conc_ug_g": 50.0,
+      "molarity_nM": 8043.8,
+      "daily_dose_ug": "25–100 (0.5–2 mL/d)",
+      "indication": "Diabetic foot ulcers (Wagner Gr 2); studied off-label in oral mucositis",
+      "malignancy_warning": "CONTRAINDICATED in any known malignancies (BPOM SmPC; MFDS active/site contraindication & distant-history caution)."
+    },
+    {
+      "name": "Easyef Saesal Ointment (1 ppm)",
+      "region": "South Korea (MFDS)",
+      "conc_ug_g": 1.0,
+      "molarity_nM": 160.9,
+      "daily_dose_ug": "0.5–2 (0.5–2 g/d)",
+      "indication": "Minor skin wounds / re-epithelialization",
+      "malignancy_warning": "Avoid on malignant wounds; MFDS class warning for malignancy."
+    },
+    {
+      "name": "Investigational EGFRi-Rash EGF Ointment (1 / 20 ppm)",
+      "region": "South Korea (clinical trials: Hwang 2016; Kim 2020)",
+      "conc_ug_g": 20.0,
+      "molarity_nM": 3217.5,
+      "daily_dose_ug": "1–80 (1–4 g/d BID; 1 or 20 ppm)",
+      "indication": "Investigational for EGFRi skin toxicities (not FDA/EMA approved)",
+      "malignancy_warning": "Not approved; trials lacked PPP EGF, PFS, OS, and ex20ins cohorts."
+    },
+    {
+      "name": "Regen-D 60 Gel (0.006%)",
+      "region": "India (CDSCO)",
+      "conc_ug_g": 60.0,
+      "molarity_nM": 9652.5,
+      "daily_dose_ug": "60–240 (1–4 g/d)",
+      "indication": "1st/2nd-degree burns, skin-graft donor sites",
+      "malignancy_warning": "Contraindicated in immunocompromised/immunosuppressive therapy; avoided on malignant wounds."
+    },
+    {
+      "name": "Regen-D 150 Gel (0.015%)",
+      "region": "India (CDSCO)",
+      "conc_ug_g": 150.0,
+      "molarity_nM": 24131.3,
+      "daily_dose_ug": "75–600 (0.5–4 g/d)",
+      "indication": "Diabetic foot ulcers, bedsores, chronic venous/leg ulcers",
+      "malignancy_warning": "Contraindicated in immunocompromised/immunosuppressive therapy; avoided on malignant wounds."
+    },
+    {
+      "name": "YiFu Hydrogel (5,000 IU/g, ~0.001%)",
+      "region": "China (NMPA)",
+      "conc_ug_g": 10.0,
+      "molarity_nM": 1608.8,
+      "daily_dose_ug": "10–40 (1–4 g/d)",
+      "indication": "Burns, donor sites, surgical and chronic wounds",
+      "malignancy_warning": "No standalone malignancy bullet on label; clinically avoided on malignant ulcers."
+    },
+    {
+      "name": "GeneTime Liquid Spray (2,000 IU/mL)",
+      "region": "China (NMPA)",
+      "conc_ug_g": 3.0,
+      "molarity_nM": 482.6,
+      "daily_dose_ug": "1–8 (0.5–2 mL/d; ~2–4 µg/mL)",
+      "indication": "Burns, trauma, chronic and mucosal wounds",
+      "malignancy_warning": "No standalone malignancy bullet on label; clinically avoided on malignant ulcers."
+    },
+    {
+      "name": "Hebermin Cream (0.001% + 1% SSD)",
+      "region": "Cuba (CECMED)",
+      "conc_ug_g": 10.0,
+      "molarity_nM": 1608.8,
+      "daily_dose_ug": "10–50 (1–5 g/d)",
+      "indication": "Burns, ulcers, radiation & cytostatic extravasation injuries",
+      "malignancy_warning": "No formal malignancy contraindication; avoided on malignant ulcers."
+    },
+    {
+      "name": "Heberprot-P Intralesional Injection [Comparator]",
+      "region": "Cuba (CECMED), South Africa (SAHPRA), >20 countries",
+      "conc_ug_g": 15.0,
+      "molarity_nM": 2413.1,
+      "daily_dose_ug": "25–75 µg 3×/wk injected in ~5 mL (805–2,413 nM)",
+      "indication": "Severe neuropathic & ischemic diabetic foot ulcers",
+      "malignancy_warning": "CONTRAINDICATED in patients with personal history or suspicion of malignancies."
+    },
+    {
+      "name": "US (FDA) / EU (EMA) Prescription Topical rhEGF",
+      "region": "United States (FDA) & European Union (EMA)",
+      "conc_ug_g": 0.0,
+      "molarity_nM": 0.0,
+      "daily_dose_ug": "None approved (cosmetics ~1–10 ppm unregulated)",
+      "indication": "No FDA- or EMA-approved prescription topical rhEGF",
+      "malignancy_warning": "Analogous Regranex (rhPDGF-BB) FDA Boxed Warning removed Nov–Dec 2018; site-of-application neoplasm contraindication retained."
+    }
+  ],
+  "exposure_scenarios": [
+    {
+      "id": "intact_skin",
+      "label": "Intact skin (preventive cream, 1–50 µg/g)",
+      "applied_ug_day": 100.0,
+      "applied_ug_day_range": "2–200",
+      "f_range_pct": [
+        0.001,
+        0.01
+      ],
+      "f_representative_pct": 0.005,
+      "delta_css_pg_ml": 0.008,
+      "delta_css_gfr_pg_ml": 0.03,
+      "delta_css_pM": 0.0013,
+      "peak_pg_ml": 0.08,
+      "peak_gfr_pg_ml": 0.18,
+      "local_nM_range": [
+        0.0,
+        1.0
+      ],
+      "theta_ami_tumor_kl10_pct": 0.06,
+      "theta_ami_cns_kl10_pct": 1.76,
+      "theta_unblocked_kl10_pct": 7.46,
+      "theta_ami_tumor_kl10_peak_gfr_pct": 0.06,
+      "theta_local_ami_pct": 0.2,
+      "theta_local_ami_kl10_pct": 3.4,
+      "distant_risk": "Negligible (buried below <5 pg/mL PPP floor)",
+      "local_tumor_risk": "Low if epidermis intact; High if micro-fissured",
+      "evidence_tag": "ExVivo/Animal",
+      "barrier_sink": "Intact stratum corneum (>500 Da exclusion; 6,216 Da hydrophilic peptide)"
+    },
+    {
+      "id": "focal_paronychia_rash",
+      "label": "Focal paronychia / fissures / limited rash (0.1–2% BSA)",
+      "applied_ug_day": 100.0,
+      "applied_ug_day_range": "1–100",
+      "f_range_pct": [
+        0.01,
+        1.0
+      ],
+      "f_representative_pct": 1.0,
+      "delta_css_pg_ml": 1.667,
+      "delta_css_gfr_pg_ml": 5.952,
+      "delta_css_pM": 0.2681,
+      "peak_pg_ml": 16.95,
+      "peak_gfr_pg_ml": 36.61,
+      "local_nM_range": [
+        16.0,
+        8044.0
+      ],
+      "theta_ami_tumor_kl10_pct": 0.08,
+      "theta_ami_cns_kl10_pct": 2.33,
+      "theta_unblocked_kl10_pct": 9.69,
+      "theta_ami_tumor_kl10_peak_gfr_pct": 0.47,
+      "theta_local_ami_pct": 95.0,
+      "theta_local_ami_kl10_pct": 99.7,
+      "distant_risk": "Negligible (4–7 logs below Ami break-even; +0.02% Δθ on Ami)",
+      "local_tumor_risk": "MAXIMAL / CONTRAINDICATED (65–99.7% local EGFR occupancy; overrides Ami)",
+      "evidence_tag": "Mech/PK (no human PPP PK measured)",
+      "barrier_sink": "Thinned SC (Tan 2004), focal breaches, strong keratinocyte EGFR endocytic sink"
+    },
+    {
+      "id": "extensive_eroded_rash",
+      "label": "Extensive eroded rash / RT dermatitis (>5–10% BSA)",
+      "applied_ug_day": 200.0,
+      "applied_ug_day_range": "80–200",
+      "f_range_pct": [
+        0.1,
+        5.0
+      ],
+      "f_representative_pct": 5.0,
+      "delta_css_pg_ml": 16.667,
+      "delta_css_gfr_pg_ml": 59.524,
+      "delta_css_pM": 2.6813,
+      "peak_pg_ml": 169.5,
+      "peak_gfr_pg_ml": 366.07,
+      "local_nM_range": [
+        300.0,
+        8044.0
+      ],
+      "theta_ami_tumor_kl10_pct": 0.25,
+      "theta_ami_cns_kl10_pct": 7.19,
+      "theta_unblocked_kl10_pct": 25.85,
+      "theta_ami_tumor_kl10_peak_gfr_pct": 4.07,
+      "theta_local_ami_pct": 95.0,
+      "theta_local_ami_kl10_pct": 99.7,
+      "distant_risk": "Very low on Ami; low transient pM shift if unblocked or CNS met",
+      "local_tumor_risk": "MAXIMAL / CONTRAINDICATED over dermal or chest-wall tumor infiltration",
+      "evidence_tag": "Mech/PK bounded by animal ulcer & Heberprot-P",
+      "barrier_sink": "Widespread barrier loss + inflammatory proteases & epidermal EGFR sink"
+    },
+    {
+      "id": "large_open_ulcer",
+      "label": "Large open chronic ulcer / burn (Regen-D 150, 0.015%)",
+      "applied_ug_day": 600.0,
+      "applied_ug_day_range": "75–600",
+      "f_range_pct": [
+        0.5,
+        10.0
+      ],
+      "f_representative_pct": 5.0,
+      "delta_css_pg_ml": 50.0,
+      "delta_css_gfr_pg_ml": 178.571,
+      "delta_css_pM": 8.0438,
+      "peak_pg_ml": 508.49,
+      "peak_gfr_pg_ml": 1098.21,
+      "local_nM_range": [
+        2413.0,
+        24131.0
+      ],
+      "theta_ami_tumor_kl10_pct": 0.62,
+      "theta_ami_cns_kl10_pct": 16.44,
+      "theta_unblocked_kl10_pct": 46.94,
+      "theta_ami_tumor_kl10_peak_gfr_pct": 11.19,
+      "theta_local_ami_pct": 98.3,
+      "theta_local_ami_kl10_pct": 99.9,
+      "distant_risk": "Caution / Avoid: 16–80% CNS & 47–95% unblocked KL=10 pM transient spikes",
+      "local_tumor_risk": "MAXIMAL / CONTRAINDICATED (98.3–99.9% occupancy; malignant ulcer contraindicated)",
+      "evidence_tag": "Animal (Regranex <3% rat) + Mech/PK stress cap",
+      "barrier_sink": "No SC; intense MMP-9/elastase proteolysis (28% loss) + granulation EGFR sink"
+    },
+    {
+      "id": "oral_ocular_mucosa",
+      "label": "Oral / ocular mucosal spray or drops (50–100 µg/mL)",
+      "applied_ug_day": 100.0,
+      "applied_ug_day_range": "25–100",
+      "f_range_pct": [
+        0.01,
+        0.5
+      ],
+      "f_representative_pct": 0.1,
+      "delta_css_pg_ml": 0.167,
+      "delta_css_gfr_pg_ml": 0.595,
+      "delta_css_pM": 0.0268,
+      "peak_pg_ml": 1.69,
+      "peak_gfr_pg_ml": 3.66,
+      "local_nM_range": [
+        8.0,
+        160.0
+      ],
+      "theta_ami_tumor_kl10_pct": 0.06,
+      "theta_ami_cns_kl10_pct": 1.81,
+      "theta_unblocked_kl10_pct": 7.67,
+      "theta_ami_tumor_kl10_peak_gfr_pct": 0.1,
+      "theta_local_ami_pct": 65.5,
+      "theta_local_ami_kl10_pct": 96.6,
+      "distant_risk": "Negligible (serum unchanged in Yoo 2022; <50 pg/mL PPP shift unexcluded)",
+      "local_tumor_risk": "HIGH RISK / CONTRAINDICATED if applied directly to oral/mucosal tumor lesion",
+      "evidence_tag": "Human-M serum (Yoo 2022) + Animal rectal (Murakami 1991)",
+      "barrier_sink": "Non-keratinized mucosa; rapid tear/saliva washout & GI proteolysis (endo saliva 1.7–2.7 ng/mL)"
+    },
+    {
+      "id": "intralesional_heberprot_p",
+      "label": "Comparator: Intralesional injection (Heberprot-P 25–75 µg)",
+      "applied_ug_day": 75.0,
+      "applied_ug_day_range": "25–75 (3×/wk)",
+      "f_range_pct": [
+        4.0,
+        15.0
+      ],
+      "f_representative_pct": 10.0,
+      "delta_css_pg_ml": 10.1,
+      "delta_css_gfr_pg_ml": 10.1,
+      "delta_css_pM": 1.6248,
+      "peak_pg_ml": 1040.3,
+      "peak_gfr_pg_ml": 1040.3,
+      "local_nM_range": [
+        805.0,
+        2413.0
+      ],
+      "theta_ami_tumor_kl10_pct": 10.67,
+      "theta_ami_cns_kl10_pct": 78.9,
+      "theta_unblocked_kl10_pct": 94.39,
+      "theta_ami_tumor_kl10_peak_gfr_pct": 10.67,
+      "theta_local_ami_pct": 97.4,
+      "theta_local_ami_kl10_pct": 99.8,
+      "distant_risk": "Measurable transient systemic surge (Cmax 229–1,040 pg/mL; alters CRP/IL-6)",
+      "local_tumor_risk": "MAXIMAL / CONTRAINDICATED (explicit malignancy contraindication)",
+      "evidence_tag": "Human-M SmPC PK (SAHPRA/CECMED) + Garcia-Ojalvo 2019",
+      "barrier_sink": "Needle bypasses SC & surface exudate; deep tissue EGFR/protease sink clears ~85–95%"
+    }
+  ],
+  "ex20ins_subtypes": [
+    {
+      "id": "alpha_c_helix",
+      "subclass": "αC-Helix insertions ('Classical-like')",
+      "prototypes": [
+        "A763_Y764insFQEA",
+        "D761_E762insEAFQ"
+      ],
+      "prevalence": "~3–8% of EGFR ex20ins",
+      "mechanism": "Inserts ~1 helical turn inside αC-helix, shifting register N-terminally; apo monomer reversibly samples αC-out ↔ αC-in with semi-closed A-loop and stabilizes asymmetric receiver-activator dimer interface (L858R-like; Yasuda 2013; Galdadas 2021).",
+      "dimerization_dependence": "High / L858R-like (stabilizes asymmetric receiver-activator dimer interface)",
+      "egf_responsiveness": "Predicted highest incremental EGF-dimerization responsiveness among ex20ins subclasses (intact ectodomain + semi-closed apo A-loop).",
+      "tki_profile": "Broadly sensitive to 1st/2nd/3rd-gen TKIs (gefitinib Ki = 2.5 nM; erlotinib <50–152 nM; osimertinib 24 nM; afatinib <0.1 nM) and amivantamab.",
+      "kcat_vs_wt": "8.96× WT (Yasuda 2013)",
+      "key_citations": [
+        "PMID:24353160",
+        "PMID:34319231",
+        "PMID:29285266"
+      ]
+    },
+    {
+      "id": "near_loop",
+      "subclass": "Near-loop αC–β4 insertions (A767–P772)",
+      "prototypes": [
+        "V769_D770insASV",
+        "D770_N771insSVD",
+        "D770_N771insNPG",
+        "D770_N771insG",
+        "D770>GY",
+        "N771_P772insN"
+      ],
+      "prevalence": "~65–70% of EGFR ex20ins",
+      "mechanism": "Rigid steric wedge at C-terminal αC-helix pivot prevents outward rotation (Yasuda 2013, PDB 4LRM). Constitutive kcat boost: insASV 38× WT (0.994 s⁻¹), insSVD 27× WT (0.710 s⁻¹) vs WT 0.026 s⁻¹ (Zhao 2024; Table 1 printed kcat/Km,ATP 0.004 vs 0.026 = 6.5×, raw 0.026/16 = 0.0016 -> 15.7×).",
+      "dimerization_dependence": "Mixed: insNPG is asymmetric-dimerization-independent (Cho 2013), whereas insG / D770>GY / insN remain preferentially acceptor-dependent (Ruan & Kannan 2018).",
+      "egf_responsiveness": "Retains intact ectodomain; insNPG stabilizes Bb2Bb_kin oligomers exposing high-affinity EGF sites (KD = 10–100 pM; Iyer 2024). Resistant to EGF-induced apoptosis via YAP (Nakajima 2023).",
+      "tki_profile": "Resistant to 1st-gen TKIs (>2,000 nM); sensitive to amivantamab and covalent ex20ins TKIs (sunvozertinib, zipalertinib, furmonertinib).",
+      "kcat_vs_wt": "27–38× WT (Zhao 2024); 4.93× WT for insNPG (Yasuda 2013)",
+      "key_citations": [
+        "PMID:39471218",
+        "PMID:38503739",
+        "PMID:24063894",
+        "PMID:30104348"
+      ]
+    },
+    {
+      "id": "far_loop",
+      "subclass": "Far-loop insertions (H773–C775)",
+      "prototypes": [
+        "H773_V774insNPH",
+        "H773_V774insH",
+        "H773_V774insPH",
+        "H773_V774insAH"
+      ],
+      "prevalence": "~25–30% of EGFR ex20ins",
+      "mechanism": "Distal αC–β4 loop insertions further narrow the ATP/drug-binding cleft and increase steric hindrance (Robichaux 2021); obligate HSP90 chaperone stabilization (Jorge 2018).",
+      "dimerization_dependence": "Expected constitutive wedge activation (direct L704N/I941R mutagenesis not yet published).",
+      "egf_responsiveness": "Retains intact ectodomain EGF binding + co-expressed WT EGFR/ERBB2/ERBB3 heterodimer bypass capacity; direct EGF KD curves not yet published.",
+      "tki_profile": "Steepest resistance to 2nd-gen & ex20ins TKIs (narrowest WT/mut selectivity ratios); amivantamab retains activity via Fc-mediated trogocytosis/ADCC.",
+      "kcat_vs_wt": "Constitutive IL-3/EGF-independent transformation (PDX LU0387 insNPH)",
+      "key_citations": [
+        "PMID:34526717",
+        "PMID:30154228",
+        "PMID:35404393",
+        "PMID:39824516"
+      ]
+    }
+  ],
+  "therapies": [
+    {
+      "name": "Amivantamab (1L + chemo / 2L mono)",
+      "class": "EGFR × MET low-fucose IgG1 bispecific mAb",
+      "mut_ic50_nM": "EGFR Kd 1.43 / MET Kd 0.04 (block IC50 ~10)",
+      "wt_ic50_nM": "EGFR Kd 1.43 (binds WT & mutant Domain III)",
+      "wt_mut_selectivity": "1.0× (extracellular Domain III; MET-tethered avidity)",
+      "selectivity_plot": 1.0,
+      "distant_egf_impact": "Negligible: focal Δ[EGF] is 4–7 logs below [EGF]₅₀; trogocytosis/ADCC intact",
+      "local_egf_impact": "OVERRIDDEN LOCALLY: µM topical EGF achieves 65–99.9% occupancy, antagonizing EGFR arm (MET arm remains tethered)",
+      "mechanism_note": "PALOMA-3 steady-state Cmin 144 µg/mL (973 nM) IV / 206 µg/mL (1,392 nM) SC (Leighl et al., JCO 2024, PMID 38857463 / PMC11469630); CNS ISF ~5 nM vulnerable during large-ulcer peaks."
+    },
+    {
+      "name": "Sunvozertinib (DZD9008)",
+      "class": "Covalent C797 ex20ins TKI (FDA accel. Jul 2025)",
+      "mut_ic50_nM": "6–40 (Ba/F3 pEGFR across 14 ex20ins)",
+      "wt_ic50_nM": "52–58 (Ba/F3 & A431 +EGF pEGFR)",
+      "wt_mut_selectivity": "1.4–9.6× (2.5–3.1× for insASV/SVD/NPH)",
+      "selectivity_plot": 2.8,
+      "distant_egf_impact": "Inert: covalent C797 adduct cannot be displaced by sub-pM systemic Δ[EGF]",
+      "local_egf_impact": "Moderate local bypass risk via partially spared WT EGFR / ERBB2 / HER3 at cutaneous lesion",
+      "mechanism_note": "Irreversible mutant inhibition (Wang 2022, PMID 35404393); moderate WT window preserves partial WT-bypass capacity under µM local EGF."
+    },
+    {
+      "name": "Zipalertinib (CLN-081 / TAS6417)",
+      "class": "WT-sparing covalent C797 ex20ins TKI (Ph IIb/III)",
+      "mut_ic50_nM": "4.1–16 biochem / 5–150 Ba/F3",
+      "wt_ic50_nM": "34 biochem / 368–676 Ba/F3",
+      "wt_mut_selectivity": "4.5–134× (6.4× insASV, 17.4× insSVD, 134× insFQEA)",
+      "selectivity_plot": 17.4,
+      "distant_egf_impact": "Inert: sub-pM systemic Δ[EGF] cannot trigger WT/HER3 bypass or reverse C797 adduct",
+      "local_egf_impact": "WT-sparing local bypass hazard: µM EGF strongly activates spared WT EGFR (Src–AKT) & HER3",
+      "mechanism_note": "Wide WT-sparing selectivity (Hasako 2018; Udagawa 2019; Zhao 2024) protects normal skin but leaves tumor WT EGFR activatable by local µM EGF (Nukaga 2017)."
+    },
+    {
+      "name": "Furmonertinib / Firmonertinib (AST2818)",
+      "class": "WT-sparing covalent C797 ex20ins TKI (Ph III FURVENT)",
+      "mut_ic50_nM": "11–48 (Ba/F3 median across subclasses)",
+      "wt_ic50_nM": "High WT-sparing (low clinical rash even at 240 mg/d)",
+      "wt_mut_selectivity": "High WT-sparing (>10–30× estimated)",
+      "selectivity_plot": 20.0,
+      "distant_egf_impact": "Inert at distant tumors under realistic focal topical use",
+      "local_egf_impact": "WT-sparing local bypass hazard: spared WT EGFR + FOXO-upregulated HER3 responsive to µM local EGF",
+      "mechanism_note": "High WT sparing (review PMID 38440180) creates the same local-vs-distant bifurcation as zipalertinib."
+    },
+    {
+      "name": "Osimertinib",
+      "class": "3rd-gen WT-sparing covalent C797 TKI",
+      "mut_ic50_nM": "24 (insFQEA), 28 (insNPG), 134 (insASV) Ba/F3",
+      "wt_ic50_nM": "516 (Ba/F3 WT); 9.6 biochem",
+      "wt_mut_selectivity": "3.9–21.5× (WT-sparing; Hirano 2017)",
+      "selectivity_plot": 12.0,
+      "distant_egf_impact": "Inert at distant tumors under focal topical use",
+      "local_egf_impact": "Proven WT-EGFR amplification + EGF Src–AKT & FOXO-HER3 resistance axis under high local EGF",
+      "mechanism_note": "Nukaga 2017 (PMID 28202511) & Yonesaka 2022 (PMID 34921025) proved WT EGFR + EGF and FOXO-upregulated HER3 confer resistance under WT-sparing covalent blockade."
+    },
+    {
+      "name": "Mobocertinib (TAK-788)",
+      "class": "Covalent C797 ex20ins TKI (withdrawn 2023–24)",
+      "mut_ic50_nM": "1.3–1.7 biochem / 2.7–22.5 cellular",
+      "wt_ic50_nM": "4.4 biochem / 34.5 A431 WT pEGFR",
+      "wt_mut_selectivity": "1.5–3.0× (narrow WT window)",
+      "selectivity_plot": 2.5,
+      "distant_egf_impact": "Inert: irreversible C797 blockade unaffected by sub-pM systemic spillover",
+      "local_egf_impact": "Partial WT coverage reduces (but does not eliminate) local WT/HER3 bypass at µM EGF",
+      "mechanism_note": "Gonzalvez 2021 (PMID 33632773) & Zhao 2024 (PMID 39471218); withdrawn post EXCLAIM-2."
+    },
+    {
+      "name": "Afatinib",
+      "class": "2nd-gen pan-ERBB covalent C797 TKI",
+      "mut_ic50_nM": "<0.1 (insFQEA), 36 (insNPG), 77 (insASV) Ba/F3",
+      "wt_ic50_nM": "30 (Ba/F3 WT); 2.6 biochem",
+      "wt_mut_selectivity": "≤1.0× (0.39× insASV; blocks WT EGFR & ERBB2)",
+      "selectivity_plot": 0.39,
+      "distant_egf_impact": "Inert: irreversible WT + ERBB2 blockade",
+      "local_egf_impact": "Suppresses both WT EGFR and ERBB2 where drug reaches target (clinically limited in loop ex20ins)",
+      "mechanism_note": "Hirano 2017 (PMID 29285266) & Zhao 2024; pan-ERBB blockade eliminates WT/HER2 bypass at cost of high skin toxicity."
+    },
+    {
+      "name": "Poziotinib",
+      "class": "Pan-ERBB covalent C797 TKI (not FDA-approved)",
+      "mut_ic50_nM": "0.3–0.9 biochem (insNPG/ASV/SVD)",
+      "wt_ic50_nM": "0.3 biochem",
+      "wt_mut_selectivity": "≤1.0× (0.5× insASV; equipotent/more potent on WT)",
+      "selectivity_plot": 0.5,
+      "distant_egf_impact": "Inert: irreversible pan-ERBB blockade",
+      "local_egf_impact": "Blocks WT EGFR & ERBB2 irreversibly, though clinical exposure is toxicity-limited",
+      "mechanism_note": "Robichaux 2018 (PMID 29686424) & Zhao 2024 (PMID 39471218)."
+    },
+    {
+      "name": "Allosteric 4th-Gen (EAI045 / JBJ-09-063) & Reversible 1st-Gen",
+      "class": "Allosteric (αC-out) / Reversible ATP-competitive comparators",
+      "mut_ic50_nM": "JBJ-09-063: 20–192 biochem; Erlotinib <50–152 (insFQEA)",
+      "wt_ic50_nM": "JBJ-09-063 WT 1.5; Erlotinib WT 638",
+      "wt_mut_selectivity": "Dimerization-sensitive / reversible",
+      "selectivity_plot": 0.08,
+      "distant_egf_impact": "Low at focal doses; vulnerable if systemic spikes reach nM",
+      "local_egf_impact": "DIRECTLY ANTAGONIZED: EGF-induced dimerization forces αC-in and abolishes allosteric pocket binding; rescues reversible TKIs",
+      "mechanism_note": "Jia 2016 (PMID 27251290) & To 2022 (PMID 35422503) for allosteric antagonism; Kim 2020 (PMID 33113881) for gefitinib pPI3K/pAKT rescue."
+    }
+  ],
+  "clinical_trials": [
+    {
+      "study": "Kim YS et al. 2020 (Oncologist)",
+      "short_label": "Kim YS 2020 (EGFRi RCT)",
+      "pmid_or_id": "PMID:31492766 / NCT02284139",
+      "category": "EGFRi rash",
+      "n": 90,
+      "evaluable_n": 80,
+      "indication": "EGFRi ERSEs (43 CRC cetuximab, 28 NSCLC erlotinib/afatinib, 9 PC)",
+      "egf_regimen": "Placebo vs 1 ppm vs 20 ppm rhEGF ointment BID ≤8 wk",
+      "followup_weeks": 8,
+      "egfr_ex20ins_included": false,
+      "ppp_egf_measured": false,
+      "pfs_os_measured": false,
+      "key_outcome": "Skin RR 44.4% vs 61.5% vs 77.8% (trend p=0.012); 3 local AEs incl. pyogenic granuloma & periungual overgrowth.",
+      "audit_note": "0 amivantamab/osimertinib/ex20ins; underpowered (n=26–27/arm) & ≤8 wk; authors called for systemic-absorption safety research."
+    },
+    {
+      "study": "Hwang IG et al. 2016 (Support Care Cancer)",
+      "short_label": "Hwang 2016 (Erlotinib PhII)",
+      "pmid_or_id": "PMID:26041481 / NCT01593995",
+      "category": "EGFRi rash",
+      "n": 52,
+      "evaluable_n": 46,
+      "indication": "Gr ≥2 erlotinib skin lesions (NSCLC + pancreatic cancer)",
+      "egf_regimen": "1 ppm rhEGF ointment (Easyef) BID",
+      "followup_weeks": 4,
+      "egfr_ex20ins_included": false,
+      "ppp_egf_measured": false,
+      "pfs_os_measured": false,
+      "key_outcome": "ITT skin RR 69.2% (36/52); rash grade 2.02→1.13 (p<0.001); 37% discontinued for cancer progression.",
+      "audit_note": "Single-arm (no control); primary endpoint 4 wk (up to 8 wk); 37% progression rate uninterpretable without comparator."
+    },
+    {
+      "study": "Shin JU 2012 + Kim JM 2020 (Dermatology / Cancers)",
+      "short_label": "Shin 2012 / Kim JM 2020",
+      "pmid_or_id": "PMID:23006507 / PMID:33113881",
+      "category": "EGFRi rash",
+      "n": 3,
+      "evaluable_n": 3,
+      "indication": "EGFRi acneiform rash case series + pre/post biopsy study",
+      "egf_regimen": "Topical rhEGF ointment",
+      "followup_weeks": 4,
+      "egfr_ex20ins_included": false,
+      "ppp_egf_measured": false,
+      "pfs_os_measured": false,
+      "key_outcome": "3/3 improved; biopsies proved local restoration of Ki-67, EGFR, filaggrin, hBD-2/3 despite systemic EGFRi.",
+      "audit_note": "Confirms local keratinocyte EGFR rescue under systemic EGFRi; N=3, no PK or oncology survival data."
+    },
+    {
+      "study": "NCT03047863 & NCT03051880 (Unpublished Registered)",
+      "short_label": "NCT03047863/51880 (Unpub.)",
+      "pmid_or_id": "NCT03047863 / NCT03051880",
+      "category": "Unpublished",
+      "n": 60,
+      "evaluable_n": 0,
+      "indication": "Split-face (N=20) & split-hand (N=40) EGFRi rash/paronychia",
+      "egf_regimen": "Repair Control EGF cream vs vehicle 4–8 wk",
+      "followup_weeks": 8,
+      "egfr_ex20ins_included": false,
+      "ppp_egf_measured": false,
+      "pfs_os_measured": false,
+      "key_outcome": "Status UNKNOWN; no results ever published.",
+      "audit_note": "Planned 4–8 wk skin endpoints only; no serum/PPP EGF or oncology survival endpoints registered."
+    },
+    {
+      "study": "Kang HC et al. 2014 (Radiat Oncol J)",
+      "short_label": "Kang 2014 (RT Cohort)",
+      "pmid_or_id": "PMID:25324987 / PMC4194298",
+      "category": "RT dermatitis",
+      "n": 1172,
+      "evaluable_n": 1138,
+      "indication": "Radiation dermatitis (≥50 Gy; breast, HNSCC, pelvic)",
+      "egf_regimen": "0.005% (50 µg/g) rhEGF cream (Easydew CR) BID during RT",
+      "followup_weeks": 8,
+      "egfr_ex20ins_included": false,
+      "ppp_egf_measured": false,
+      "pfs_os_measured": false,
+      "key_outcome": "Post-RT Gr 3–4 dermatitis 6.4%; cream-related AEs 4.72% (mostly mild erythema).",
+      "audit_note": "Single-arm; total observation strictly 8 wk from RT start (flagged as limitation); no local recurrence/PFS/OS."
+    },
+    {
+      "study": "Kong M & Hong SE 2013 (Asian Pac J Cancer Prev)",
+      "short_label": "Kong & Hong 2013 (Breast RT)",
+      "pmid_or_id": "PMID:24083759",
+      "category": "RT dermatitis",
+      "n": 40,
+      "evaluable_n": 40,
+      "indication": "Postoperative breast cancer radiation dermatitis",
+      "egf_regimen": "rhEGF cream vs general supportive care during RT",
+      "followup_weeks": 6,
+      "egfr_ex20ins_included": false,
+      "ppp_egf_measured": false,
+      "pfs_os_measured": false,
+      "key_outcome": "Max Gr 3 dermatitis 15% vs 40% (univariate p=0.068, multivariate p=0.035).",
+      "audit_note": "Follow-up 6 wk post-RT only; excluded from MASCC 2023 consensus recommendations."
+    },
+    {
+      "study": "Liu S et al. 2022 (BMC Cancer)",
+      "short_label": "Liu 2022 (Pelvic IMRT)",
+      "pmid_or_id": "PMID:36335306 / ChiCTR1900020842",
+      "category": "RT dermatitis",
+      "n": 193,
+      "evaluable_n": 193,
+      "indication": "Pelvic IMRT dermatitis (rectal/anal cancer, 45–64 Gy)",
+      "egf_regimen": "2,000 IU rhEGF spray BID vs saline (midline split-pelvis)",
+      "followup_weeks": 5,
+      "egfr_ex20ins_included": false,
+      "ppp_egf_measured": false,
+      "pfs_os_measured": false,
+      "key_outcome": "No difference in dermatitis grade (94.7% unchanged); smaller involved area (p=0.0007).",
+      "audit_note": "Ended at RT discharge (0 post-RT f/u); authors noted theoretical rhEGF-induced radioresistance concern over tumor."
+    },
+    {
+      "study": "Lee J et al. 2016 (Int Wound J)",
+      "short_label": "Lee 2016 (HNSCC Desq.)",
+      "pmid_or_id": "PMID:24947011 / PMC7950066",
+      "category": "RT dermatitis",
+      "n": 7,
+      "evaluable_n": 7,
+      "indication": "HNSCC neck/supraclavicular wet desquamation",
+      "egf_regimen": "Daily rhEGF spray + foam dressing after debridement",
+      "followup_weeks": 2,
+      "egfr_ex20ins_included": false,
+      "ppp_egf_measured": false,
+      "pfs_os_measured": false,
+      "key_outcome": "7/7 wounds healed within 14 days (median 8 days).",
+      "audit_note": "Uncontrolled N=7 case series; ≤14 d observation; no locoregional recurrence or survival data."
+    },
+    {
+      "study": "Wu HG et al. 2009 (Cancer)",
+      "short_label": "Wu 2009 (HNSCC Mucositis)",
+      "pmid_or_id": "PMID:19514089",
+      "category": "Oral mucositis",
+      "n": 113,
+      "evaluable_n": 113,
+      "indication": "HNSCC oral mucositis during RT ± chemo",
+      "egf_regimen": "Placebo vs 10, 50, or 100 µg/mL Easyef oral spray BID",
+      "followup_weeks": 5,
+      "egfr_ex20ins_included": false,
+      "ppp_egf_measured": false,
+      "pfs_os_measured": false,
+      "key_outcome": "50 µg/mL reduced severe oral mucositis (64% vs 37% response, p=0.0246).",
+      "audit_note": "Primary endpoint wk 4–5 during RT; no confirmatory Ph III, no locoregional recurrence/PFS/OS despite application near HNSCC beds."
+    },
+    {
+      "study": "Kim JW et al. 2017 (PLoS One)",
+      "short_label": "Kim JW 2017 (HSCT Mucositis)",
+      "pmid_or_id": "PMID:28045958 / NCT00845819",
+      "category": "Oral mucositis",
+      "n": 138,
+      "evaluable_n": 136,
+      "indication": "Hematologic HSCT oral mucositis (92.6% myeloma/lymphoma)",
+      "egf_regimen": "50 µg/mL rhEGF oral spray BID (6 sprays, swallowed) vs placebo",
+      "followup_weeks": 3,
+      "egfr_ex20ins_included": false,
+      "ppp_egf_measured": false,
+      "pfs_os_measured": false,
+      "key_outcome": "Negative primary endpoint: Gr ≥2 OM 56.7% vs 53.6% (p=0.717); MASCC 2020 assigned 'No Guideline Possible'.",
+      "audit_note": "Acute hospitalization only (~3 wk); EGFR-negative hematologic cancers cannot inform EGFR-mutant solid-tumor safety."
+    },
+    {
+      "study": "Benchmark: US VA Regranex (rhPDGF-BB) 11-yr Cohorts (Slade 2025)",
+      "short_label": "VA Regranex 11-yr (rhPDGF-BB)",
+      "pmid_or_id": "PMID:41220237 / PMC12605788",
+      "category": "Benchmark (PDGF-BB)",
+      "n": 12858,
+      "evaluable_n": 12858,
+      "indication": "DFU propensity-matched cohorts: 6,429 vs 6,429 no baseline cancer (+ 477 vs 1,756 with pre-existing cancer)",
+      "egf_regimen": "Topical 0.01% becaplermin (rhPDGF-BB) gel (incl. ≥3 tubes subgroup)",
+      "followup_weeks": 572,
+      "egfr_ex20ins_included": false,
+      "ppp_egf_measured": false,
+      "pfs_os_measured": true,
+      "key_outcome": "11-yr cancer mortality HR 0.9 [0.8–1.2] (no baseline cancer) & HR 0.9 [0.7–1.2] (pre-existing cancer; ≥3 tubes HR 0.9 [0.6–1.2]).",
+      "audit_note": "Prompted FDA removal of Boxed Warning in Nov–Dec 2018 (Dec 5, 2018), while RETAINING contraindication for neoplasm at site of application. Analogous peptide precedent, not direct rhEGF ex20ins proof."
+    }
+  ],
+  "key_findings": [
+    {
+      "id": "exposure_cliff",
+      "headline": "A 10⁴–10⁶× local-to-systemic concentration cliff separates two completely different physical regimes",
+      "detail": "Focal topical rhEGF (100 µg/d, F=0.01–1%) yields systemic ΔCss 0.02–1.7 pg/mL (0.003–0.27 pM) — buried below the <5 pg/mL free PPP baseline and 4,940–48,500× below the Ginsburg 8,250 pg/mL tumor-stimulation threshold — whereas skin directly beneath 0.005–0.015% gel sees 80–24,131 nM.",
+      "metric": "10⁴–10⁶×"
+    },
+    {
+      "id": "ex20ins_not_blind",
+      "headline": "EGFR exon 20ins tumors are constitutively active (27–38× WT kcat) yet NOT blind to exogenous EGF",
+      "detail": "Ex20ins retains an intact WT ectodomain, stabilizes high-affinity oligomer sites (KL = 10–100 pM; Iyer 2024), hyperphosphorylates co-expressed WT EGFR/ERBB2/HER3, and resists protective EGF-induced apoptosis via YAP activation (Nakajima 2023).",
+      "metric": "KL = 10–100 pM"
+    },
+    {
+      "id": "therapy_bifurcation",
+      "headline": "Amivantamab & covalent ex20ins TKIs hold systemically, but local µM EGF overrides amivantamab & bypasses WT-sparing TKIs",
+      "detail": "At distant tumors on amivantamab (200 nM), focal topical rhEGF adds ≤0.02% occupancy (even at KL=10 pM); directly beneath gel (400 nM Ami), µM EGF drives 65–99.9% occupancy and activates WT-EGFR/HER3 bypass. CNS brain mets (~5 nM Ami + active BBB EGF entry) represent the highest-sensitivity distant compartment during large open-ulcer spillover.",
+      "metric": "0.08% vs 99.7%"
+    },
+    {
+      "id": "evidence_gap_cocoon",
+      "headline": "0 of 10 oncology topical rhEGF trials tested ex20ins, PPP EGF, or PFS/OS — non-growth-factor SoC comes first",
+      "detail": "All 10 oncology trials stopped at 2–8 weeks with zero survival or PPP PK endpoints. Non-growth-factor COCOON prophylaxis cut Week-12 Gr ≥2 amivantamab skin AEs from 75% to 42% (p<0.0001; Cho 2025), alongside potent steroids, chlorhexidine, cyanoacrylate, and topical timolol 0.5% gel.",
+      "metric": "0 / 10 trials"
+    }
+  ],
+  "sensitivity_check_a": [
+    {
+      "key": "baseline",
+      "label": "Baseline PPP only (5 pg/mL)",
+      "delta_pg_ml": 0.0,
+      "total_pM": 0.804,
+      "ami_200_kl10": 0.06,
+      "ami_200_kl50": 0.01,
+      "ami_200_kl150": 0.0,
+      "ami_met_kl10": 0.01,
+      "ami_met_kl150": 0.0,
+      "ami_50_kl10": 0.22,
+      "ami_50_kl150": 0.01,
+      "cns_5_kl10": 1.76,
+      "cns_5_kl50": 0.36,
+      "cns_5_kl150": 0.12,
+      "unblocked_kl10": 7.44,
+      "unblocked_kl50": 1.58,
+      "unblocked_kl150": 0.53
+    },
+    {
+      "key": "focal_mid",
+      "label": "Focal rash/fissure (100 µg/d, F=0.1%, CL=25 Css)",
+      "delta_pg_ml": 0.17,
+      "total_pM": 0.831,
+      "ami_200_kl10": 0.06,
+      "ami_200_kl50": 0.01,
+      "ami_200_kl150": 0.0,
+      "ami_met_kl10": 0.01,
+      "ami_met_kl150": 0.0,
+      "ami_50_kl10": 0.23,
+      "ami_50_kl150": 0.02,
+      "cns_5_kl10": 1.81,
+      "cns_5_kl50": 0.37,
+      "cns_5_kl150": 0.12,
+      "unblocked_kl10": 7.67,
+      "unblocked_kl50": 1.64,
+      "unblocked_kl150": 0.55
+    },
+    {
+      "key": "focal_upper",
+      "label": "Focal rash/fissure (100 µg/d, F=1%, CL=25 Css)",
+      "delta_pg_ml": 1.67,
+      "total_pM": 1.073,
+      "ami_200_kl10": 0.08,
+      "ami_200_kl50": 0.02,
+      "ami_200_kl150": 0.01,
+      "ami_met_kl10": 0.01,
+      "ami_met_kl150": 0.0,
+      "ami_50_kl10": 0.3,
+      "ami_50_kl150": 0.02,
+      "cns_5_kl10": 2.33,
+      "cns_5_kl50": 0.47,
+      "cns_5_kl150": 0.16,
+      "unblocked_kl10": 9.69,
+      "unblocked_kl50": 2.1,
+      "unblocked_kl150": 0.71
+    },
+    {
+      "key": "focal_gfr",
+      "label": "Focal rash/fissure (100 µg/d, F=1%, CL=7 Css)",
+      "delta_pg_ml": 5.95,
+      "total_pM": 1.762,
+      "ami_200_kl10": 0.12,
+      "ami_200_kl50": 0.03,
+      "ami_200_kl150": 0.01,
+      "ami_met_kl10": 0.01,
+      "ami_met_kl150": 0.0,
+      "ami_50_kl10": 0.49,
+      "ami_50_kl150": 0.03,
+      "cns_5_kl10": 3.77,
+      "cns_5_kl50": 0.78,
+      "cns_5_kl150": 0.26,
+      "unblocked_kl10": 14.98,
+      "unblocked_kl50": 3.4,
+      "unblocked_kl150": 1.16
+    },
+    {
+      "key": "extensive_upper",
+      "label": "Extensive rash (200 µg/d, F=5%, CL=25 Css)",
+      "delta_pg_ml": 16.67,
+      "total_pM": 3.486,
+      "ami_200_kl10": 0.25,
+      "ami_200_kl50": 0.05,
+      "ami_200_kl150": 0.02,
+      "ami_met_kl10": 0.02,
+      "ami_met_kl150": 0.0,
+      "ami_50_kl10": 0.96,
+      "ami_50_kl150": 0.06,
+      "cns_5_kl10": 7.19,
+      "cns_5_kl50": 1.53,
+      "cns_5_kl150": 0.51,
+      "unblocked_kl10": 25.85,
+      "unblocked_kl50": 6.52,
+      "unblocked_kl150": 2.27
+    },
+    {
+      "key": "ulcer_css",
+      "label": "Large ulcer (600 µg/d, F=5%, CL=25 Css)",
+      "delta_pg_ml": 50.0,
+      "total_pM": 8.848,
+      "ami_200_kl10": 0.62,
+      "ami_200_kl50": 0.13,
+      "ami_200_kl150": 0.04,
+      "ami_met_kl10": 0.06,
+      "ami_met_kl150": 0.0,
+      "ami_50_kl10": 2.4,
+      "ami_50_kl150": 0.16,
+      "cns_5_kl10": 16.44,
+      "cns_5_kl50": 3.79,
+      "cns_5_kl150": 1.29,
+      "unblocked_kl10": 46.94,
+      "unblocked_kl50": 15.04,
+      "unblocked_kl150": 5.57
+    },
+    {
+      "key": "ulcer_peak",
+      "label": "Large ulcer peak (600 µg/d, F=5%, CL=7, 0.5h)",
+      "delta_pg_ml": 1098.21,
+      "total_pM": 177.48,
+      "ami_200_kl10": 11.19,
+      "ami_200_kl50": 2.46,
+      "ami_200_kl150": 0.83,
+      "ami_met_kl10": 1.25,
+      "ami_met_kl150": 0.08,
+      "ami_50_kl10": 33.04,
+      "ami_50_kl150": 3.19,
+      "cns_5_kl10": 79.79,
+      "cns_5_kl50": 44.12,
+      "cns_5_kl150": 20.83,
+      "unblocked_kl10": 94.67,
+      "unblocked_kl50": 78.02,
+      "unblocked_kl150": 54.2
+    },
+    {
+      "key": "extreme_peak",
+      "label": "Extreme stress peak (600 µg/d, F=10%, CL=7, 0.5h)",
+      "delta_pg_ml": 2196.43,
+      "total_pM": 354.155,
+      "ami_200_kl10": 20.09,
+      "ami_200_kl50": 4.79,
+      "ami_200_kl150": 1.65,
+      "ami_met_kl10": 2.47,
+      "ami_met_kl150": 0.17,
+      "ami_50_kl10": 49.62,
+      "ami_50_kl150": 6.16,
+      "cns_5_kl10": 88.73,
+      "cns_5_kl50": 61.17,
+      "cns_5_kl150": 34.43,
+      "unblocked_kl10": 97.25,
+      "unblocked_kl50": 87.63,
+      "unblocked_kl150": 70.25
+    },
+    {
+      "key": "heberprot_cmax",
+      "label": "Heberprot-P 75 µg intralesional Cmax (measured)",
+      "delta_pg_ml": 1040.3,
+      "total_pM": 168.163,
+      "ami_200_kl10": 10.67,
+      "ami_200_kl50": 2.33,
+      "ami_200_kl150": 0.79,
+      "ami_met_kl10": 1.19,
+      "ami_met_kl150": 0.08,
+      "ami_50_kl10": 31.86,
+      "ami_50_kl150": 3.02,
+      "cns_5_kl10": 78.9,
+      "cns_5_kl50": 42.79,
+      "cns_5_kl150": 19.96,
+      "unblocked_kl10": 94.39,
+      "unblocked_kl50": 77.08,
+      "unblocked_kl150": 52.85
+    }
+  ],
+  "kinetics_zhao2024": {
+    "citation": "Zhao et al., PNAS 2024 (PMID 39471218)",
+    "table1_audit_note": "Printed Table 1 reports WT kcat/Km,ATP = 0.004 µM⁻¹ s⁻¹ vs insASV 0.026 µM⁻¹ s⁻¹ (6.5×), whereas raw 0.026 / 16 = 0.001625 µM⁻¹ s⁻¹ (15.7×).",
+    "variants": [
+      {
+        "label": "WT EGFR",
+        "kcat_s_inv": 0.026,
+        "kcat_sd": 0.002,
+        "km_atp_uM": 16.0,
+        "fold_wt": 1.0
+      },
+      {
+        "label": "D770_N771insSVD",
+        "kcat_s_inv": 0.71,
+        "kcat_sd": 0.041,
+        "km_atp_uM": 27.0,
+        "fold_wt": 27.3
+      },
+      {
+        "label": "V769_D770insASV",
+        "kcat_s_inv": 0.994,
+        "kcat_sd": 0.079,
+        "km_atp_uM": 39.0,
+        "fold_wt": 38.2
+      },
+      {
+        "label": "L858R (classical)",
+        "kcat_s_inv": 1.063,
+        "kcat_sd": 0.0,
+        "km_atp_uM": 79.0,
+        "fold_wt": 40.9
+      }
+    ]
+  },
+  "cocoon_benchmark": {
+    "citation": "Cho BC et al., J Thorac Oncol 2025 (PMID 40923969, NCT06120140)",
+    "n_randomized": 201,
+    "n_cocoon": 99,
+    "n_soc": 102,
+    "any_gr2_soc_pct": 75.0,
+    "any_gr2_cocoon_pct": 42.0,
+    "odds_ratio": 0.24,
+    "ci_95": [
+      0.13,
+      0.45
+    ],
+    "p_value": "<0.0001",
+    "face_body_soc_pct": 60.0,
+    "face_body_cocoon_pct": 26.0,
+    "scalp_soc_pct": 26.0,
+    "scalp_cocoon_pct": 10.0,
+    "paronychia_note": "Paronychia remains the primary residual dermatologic burden (Furuya et al., J Thorac Dis 2026, PMID 42583437)."
+  },
+  "hepatocyte_tmdd_buffer": {
+    "absorbed_ug_day_range": [
+      0.01,
+      1.0
+    ],
+    "hepatocyte_count": 100000000000.0,
+    "molecules_per_hepatocyte_day": [
+      9.7,
+      969.0
+    ],
+    "uptake_capacity_molecules_per_hepatocyte_day": 28800000.0,
+    "headroom_factor_at_1ug_day": 29727.0
+  },
+  "audit_corrections_applied": [
+    "Hepatocyte buffer arithmetic corrected to 9.7–969 molecules/hepatocyte/day across 1e11 hepatocytes (>30,000× below ~2.88e7 uptake capacity).",
+    "PALOMA-3 primary citation verified as Leighl et al., JCO 2024 (PMID 38857463 / PMC11469630) + FDA Clinical Pharmacology Review.",
+    "Zhao et al. 2024 (PNAS, PMID 39471218) Table 1 precision note logged (printed WT kcat/Km,ATP = 0.004 [6.5×] vs raw 0.026/16 = 0.001625 [15.7×]).",
+    "Regranex (becaplermin) FDA Boxed Warning removal dated Nov–Dec 2018 (formal announcement Dec 5, 2018)."
+  ]
+}
