@@ -6,6 +6,7 @@
     "title": "The Two-Phase Escape Architecture of Amivantamab in EGFR-Mutant NSCLC",
     "date": "2026-12-03",
     "domain": "Computational Oncology",
+    "eli5": "Amivantamab tags lung cancer cells so immune cells can bite off their growth antennas—so cancer cells survive in two stages: first they flash \"don't eat me\" invisibility signs (CD24/CD47) and dump the cholesterol landing pads the drug grabs; later, when regrowing, they crank cholesterol factories into overdrive to rebuild fresh antennas and hide their immune ID tags. Our AI drug screen suggests pairing amivantamab with epigenetic drugs (HDAC inhibitors) early and common cholesterol-lowering statins later could block both escape moves.",
     "tags": [
       "Novel Discovery",
       "Amivantamab",
@@ -32,6 +33,7 @@
     "title": "How Amivantamab Acts on EGFR Exon 20 Insertion Lung Adenocarcinoma",
     "date": "2026-12-03",
     "domain": "Computational Oncology",
+    "eli5": "Some lung cancers have a jammed \"gas pedal\" inside the cell (EGFR exon 20 insertion) shaped in a way that blocks older cancer pills from fitting inside the keyhole. Amivantamab skips the locked keyhole completely—it grabs the outside of the cancer cell with two arms, shuts down its backup escape antenna (MET), and summons immune cells to destroy it.",
     "tags": [
       "CellGemma",
       "EGFR Exon 20",

@@ -108,11 +108,16 @@
           <span>${escapeHtml(st.date || "")}</span>
         </div>`;
 
+    const eli5Block = st.eli5
+      ? `<div class="study-eli5"><span class="study-eli5-label">ELI5</span>${formatBreakable(st.eli5)}</div>`
+      : "";
+
     return `
       <article class="study-card${isFeatured ? " study-card-featured" : ""}">
         <div>
           ${headerBlock}
           <h3><a href="${escapeHtml(st.url)}">${escapeHtml(st.title)}</a></h3>
+          ${eli5Block}
           <p class="study-summary">${formatBreakable(st.summary || "")}</p>
           ${highlights ? `<ul class="study-highlights">${highlights}</ul>` : ""}
           ${tags ? `<div class="study-tags">${tags}</div>` : ""}

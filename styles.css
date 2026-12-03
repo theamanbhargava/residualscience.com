@@ -1697,3 +1697,104 @@ tr:last-child td {
     display: none;
   }
 }
+
+/* ==========================================================================
+   ELI5 Plain-English Summary Cards (Study Hero + Landing Page Cards)
+   ========================================================================== */
+.eli5-box {
+  margin: 1.5rem 0 1.65rem;
+  padding: 1.25rem 1.4rem;
+  background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 60%, #eff6ff 100%);
+  border: 1px solid #99f6e4;
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.eli5-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+}
+
+.eli5-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.58rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.eli5-title {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+.eli5-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--ink-2);
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+
+.eli5-list li {
+  margin-bottom: 0.48rem;
+}
+
+.eli5-list li:last-child {
+  margin-bottom: 0;
+}
+
+.study-eli5 {
+  margin: 0 0 0.95rem;
+  padding: 0.78rem 0.95rem;
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  border-left: 3px solid var(--teal);
+  border-radius: var(--radius-sm);
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--ink-2);
+  min-width: 0;
+}
+
+.study-eli5-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #0f766e;
+  margin-right: 0.45rem;
+}
+
+@media (max-width: 640px) {
+  .eli5-box {
+    padding: 1rem 1.05rem;
+    margin: 1.2rem 0 1.35rem;
+  }
+
+  .eli5-list {
+    font-size: 0.9rem;
+    padding-left: 1.05rem;
+  }
+
+  .study-eli5 {
+    padding: 0.7rem 0.82rem;
+    font-size: 0.86rem;
+  }
+}

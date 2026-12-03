@@ -74,6 +74,18 @@
         A multi-modal mechanistic investigation of <strong>amivantamab</strong> (an EGFR &times; MET bispecific IgG1 monoclonal antibody) in lung adenocarcinoma driven by a near-loop <strong><em>EGFR</em> exon 20 insertion (<code>D770delinsGY</code>)</strong> with co-occurring <strong><em>TP53</em> loss-of-function (<code>I254fs</code>)</strong> and high tumor mutational burden (<code>24.01 mut/Mb</code>). We combine X-ray crystal structures, full <code>bfloat16</code> simulations with Google DeepMind's <strong>CellGemma</strong> (<code>google/cellgemma-e4b</code>), real human TCGA-LUAD exon 20 tumors, and real wet-lab amivantamab scRNA-seq and NK-cell RNA-seq.
       </p>
 
+      <aside class="eli5-box" aria-label="Explain Like I'm 5 summary">
+        <div class="eli5-header">
+          <span class="eli5-tag">ELI5</span>
+          <h2 class="eli5-title">The whole study in plain English</h2>
+        </div>
+        <ul class="eli5-list">
+          <li><strong>Why older pills struggle:</strong> Think of the <code>EGFR</code> protein as a cell&rsquo;s gas pedal stuck to the floor because a tiny extra piece of DNA (<code>D770delinsGY</code>) got wedged inside the engine room. Most targeted cancer pills try to slip inside that keyhole to turn the engine off, but this wedge twists the lock so standard pills can&rsquo;t fit cleanly without hurting healthy cells.</li>
+          <li><strong>How amivantamab works around it:</strong> Instead of picking the jammed lock inside the cell, amivantamab attacks from the <strong>outside</strong>. It has two arms&mdash;one grabs <code>EGFR</code> and the other grabs <code>MET</code> (the cancer&rsquo;s favorite backup engine)&mdash;yanks both into the cell&rsquo;s recycling bin, and uses its specialized tail to summon <strong>macrophages</strong> (to strip those antennas away) and <strong>NK killer cells</strong> to destroy the tumor.</li>
+          <li><strong>What we measured:</strong> We combined 3D atomic maps of the proteins, Google DeepMind&rsquo;s <strong>CellGemma</strong> AI cell simulator, and real lab measurements from lung tumors and human immune cells to separate what happens inside the cancer cell from what the immune system does&mdash;and to show honestly where today&rsquo;s AI models work well and where they have blind spots.</li>
+        </ul>
+      </aside>
+
       <div class="hero-meta">
         <span class="pill">Driver: <strong>EGFR D770delinsGY</strong></span>
         <span class="pill">Co-mutation: <strong>TP53 I254fs</strong></span>

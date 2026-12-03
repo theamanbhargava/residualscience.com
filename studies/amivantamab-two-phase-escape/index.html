@@ -129,6 +129,18 @@
         How do <em>EGFR</em>-mutant lung tumors survive <strong>amivantamab</strong>—an Fc-enhanced EGFR &times; MET bispecific antibody that triggers receptor degradation, macrophage trogocytosis, and NK-cell ADCC? Auditing <strong>65,658 single cells</strong> (45,997 purified epithelial tumor cells across all 9 replicates of <code>GSE294175</code>), <strong>6 independent validation cohorts</strong> (<code>GSE302284</code> human residual tumor &amp; xenografts, <code>GSE341996</code>, <code>GSE303284</code>, <code>GSE341700</code> NK cells, <code>TCGA-LUAD</code> n=510, and <strong>9,726 lung genomes</strong> against <code>PDB 6WVZ</code>), and <strong>252 negative-control-calibrated <code>google/cellgemma-e4b</code> L4 GPU simulations</strong> uncovers an unreported, stage-locked two-phase escape program—and stage-specific epigenetic &amp; mevalonate countermeasures.
       </p>
 
+      <aside class="eli5-box" aria-label="Explain Like I'm 5 summary">
+        <div class="eli5-header">
+          <span class="eli5-tag">ELI5</span>
+          <h2 class="eli5-title">The whole study in plain English</h2>
+        </div>
+        <ul class="eli5-list">
+          <li><strong>How the drug attacks:</strong> Lung cancer cells are covered in &ldquo;grow faster!&rdquo; antennas (<code>EGFR</code> and <code>MET</code>). Amivantamab is a two-handed antibody that grabs both antennas from outside the cell and waves a flag calling immune cells (macrophages and NK cells) to chew those antennas right off the cancer cell&rsquo;s outer skin.</li>
+          <li><strong>How the cancer escapes in two acts:</strong> Surviving tumor cells almost never mutate the outside handles the drug grabs (&lt;0.02% of tumors). Instead, they play a two-stage shell game. <strong>In Act 1 (Day 7)</strong>, they flash a wall of <em>&ldquo;don&rsquo;t eat me&rdquo;</em> signs (<code>CD24</code>, <code>CD47</code>, <code>B7-H4</code>, <code>CEACAM5</code>) to ward off immune cells and dump cholesterol from their outer skin so there are fewer landing pads to bite. <strong>In Act 2 (Regrowth)</strong>, they flip completely: they crank cholesterol-making factories into overdrive (22&times; more membrane scaffolding) to rebuild fresh antennas, wrap themselves in tough skin-like armor, and erase the ID badges (<code>MHC-II</code>) that help immune cells spot them.</li>
+          <li><strong>What our AI drug screen predicts:</strong> Testing 62 real medicines (side-by-side against 6 everyday dummy drugs like Tylenol and caffeine to catch AI hallucinations) points to <strong>two different helpers for the two acts</strong>&mdash;<strong>epigenetic drugs (HDAC inhibitors)</strong> early on to strip away the <em>&ldquo;don&rsquo;t eat me&rdquo;</em> shield, and <strong>common cholesterol-lowering statins</strong> later on to starve the cancer&rsquo;s cholesterol rebuilding spree.</li>
+        </ul>
+      </aside>
+
       <div class="hero-meta">
         <span class="pill">Purified Epithelial Cells: <strong>45,997</strong></span>
         <span class="pill">Cross-Cohort Models: <strong>7 + Patient Biopsy + TCGA (n=510)</strong></span>

@@ -31,7 +31,7 @@ residualscience.com/
 
 1. **Create `studies/<slug>/`** with a short, descriptive kebab-case slug (e.g., `studies/protein-folding-benchmark/`, `studies/battery-electrolyte-screening/`).
 2. **Put all study artifacts inside `studies/<slug>/`:**
-   - `index.html`: link `/styles.css` and `/favicon.svg` from root, keep all study assets relative (`./results/...`, `./notebooks/...`, `./app.js`), include a breadcrumb back to `/`, an **"Open in Colab"** link pointing to `https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/<slug>/notebooks/<name>.ipynb` when a notebook exists, and clear primary source citations.
+   - `index.html`: link `/styles.css` and `/favicon.svg` from root, keep all study assets relative (`./results/...`, `./notebooks/...`, `./app.js`), include a breadcrumb back to `/`, a plain-English **ELI5** summary box (`.eli5-box`) right up top in the hero, an **"Open in Colab"** link pointing to `https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/<slug>/notebooks/<name>.ipynb` when a notebook exists, and clear primary source citations.
    - `results/summary.json`: structured quantitative readouts so the study page and any future tools stay grounded in exact numbers.
    - `notebooks/`: include both the clean runnable notebook and (when <= 25 MiB) the fully executed notebook.
 3. **Register the study in `studies.json`** (newest study first) and add its static fallback card in root `index.html` (so the homepage works cleanly even without JS and for crawlers) plus a row in `README.md`.
