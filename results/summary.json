@@ -1,0 +1,178 @@
+{
+  "genomic_context": {
+    "driver": "EGFR D770delinsGY (near-loop exon 20 insertion)",
+    "co_mutation": "TP53 I254fs (loss-of-function)",
+    "tmb_mut_per_mb": 24.01,
+    "tcga_matched_tumors": {
+      "TCGA-44-5645-01": "EGFR A767_V769dup (near-loop ex20ins) + TP53 Q354* (truncating)",
+      "TCGA-50-6673-01": "EGFR H773dup (ex20ins) + TP53 R337C"
+    }
+  },
+  "cellgemma_pathway_scores_tahoe": {
+    "EGFR_KD": {
+      "MAPK / ERK Output": -0.0115,
+      "PI3K / AKT / Survival": 0.0121,
+      "Proliferation / Cell Cycle": 0.0031,
+      "Apoptosis & Growth Arrest": 0.023,
+      "Immune Surface Visibility": 0.0103,
+      "Bypass / HER2 / EMT Tracks": -0.0037
+    },
+    "MET_KD": {
+      "MAPK / ERK Output": -0.0164,
+      "PI3K / AKT / Survival": 0.0345,
+      "Proliferation / Cell Cycle": 0.0047,
+      "Apoptosis & Growth Arrest": 0.0578,
+      "Immune Surface Visibility": 0.0099,
+      "Bypass / HER2 / EMT Tracks": -0.0329
+    },
+    "DUAL_EGFR_MET_KD": {
+      "MAPK / ERK Output": -0.0113,
+      "PI3K / AKT / Survival": 0.0203,
+      "Proliferation / Cell Cycle": 0.0029,
+      "Apoptosis & Growth Arrest": 0.0259,
+      "Immune Surface Visibility": 0.0076,
+      "Bypass / HER2 / EMT Tracks": -0.0121
+    },
+    "SUNVO_PLUS_CAP": {
+      "MAPK / ERK Output": -0.0342,
+      "PI3K / AKT / Survival": 0.0174,
+      "Proliferation / Cell Cycle": 0.0031,
+      "Apoptosis & Growth Arrest": 0.0241,
+      "Immune Surface Visibility": 0.0138,
+      "Bypass / HER2 / EMT Tracks": -0.0124
+    },
+    "LAZ_PLUS_CAP": {
+      "MAPK / ERK Output": -0.0326,
+      "PI3K / AKT / Survival": 0.0148,
+      "Proliferation / Cell Cycle": 0.0031,
+      "Apoptosis & Growth Arrest": 0.0193,
+      "Immune Surface Visibility": 0.0121,
+      "Bypass / HER2 / EMT Tracks": -0.0182
+    },
+    "AMI_ZEROSHOT": {
+      "MAPK / ERK Output": -0.0165,
+      "PI3K / AKT / Survival": 0.0189,
+      "Proliferation / Cell Cycle": -0.0039,
+      "Apoptosis & Growth Arrest": 0.0323,
+      "Immune Surface Visibility": 0.0097,
+      "Bypass / HER2 / EMT Tracks": -0.013
+    }
+  },
+  "cellgemma_pathway_scores_tcga_dual_kd": {
+    "TCGA-44-5645-01": {
+      "MAPK / ERK Output": 0.0042,
+      "PI3K / AKT / Survival": 0.0138,
+      "Proliferation / Cell Cycle": 0.0029,
+      "Apoptosis & Growth Arrest": 0.0339,
+      "Immune Surface Visibility": 0.0097,
+      "Bypass / HER2 / EMT Tracks": -0.003
+    },
+    "TCGA-50-6673-01": {
+      "MAPK / ERK Output": -0.0311,
+      "PI3K / AKT / Survival": -0.0093,
+      "Proliferation / Cell Cycle": 0.0039,
+      "Apoptosis & Growth Arrest": 0.0048,
+      "Immune Surface Visibility": -0.041,
+      "Bypass / HER2 / EMT Tracks": -0.0059
+    }
+  },
+  "real_wetlab_gse294175_pathways": {
+    "7d_DTP_vs_Vehicle": {
+      "MAPK / ERK Output": -0.0332,
+      "PI3K / AKT / Survival": -0.0155,
+      "Proliferation / Cell Cycle": -0.0462,
+      "Apoptosis & Growth Arrest": -0.0336,
+      "Immune Surface Visibility": 0.0744,
+      "Bypass / HER2 / EMT Tracks": 0.0083
+    },
+    "28d_Regrowth_vs_Vehicle": {
+      "MAPK / ERK Output": -0.0076,
+      "PI3K / AKT / Survival": -0.0169,
+      "Proliferation / Cell Cycle": -0.0055,
+      "Apoptosis & Growth Arrest": -0.0218,
+      "Immune Surface Visibility": -0.0845,
+      "Bypass / HER2 / EMT Tracks": 0.033
+    },
+    "ERBB2_HER2_shift": {
+      "7d_DTP_delta": 0.0423,
+      "28d_Regrowth_delta": -0.0029
+    }
+  },
+  "real_wetlab_gse341700_nk_adcc_log2fc": {
+    "EGR1": {
+      "nc_fpkm": 3.4,
+      "ami_fpkm": 11.2,
+      "log2fc": 1.462
+    },
+    "CRTAM": {
+      "nc_fpkm": 148.9,
+      "ami_fpkm": 199.5,
+      "log2fc": 0.419
+    },
+    "TNFRSF9": {
+      "nc_fpkm": 215.5,
+      "ami_fpkm": 249.1,
+      "log2fc": 0.209
+    },
+    "TNF": {
+      "nc_fpkm": 213.4,
+      "ami_fpkm": 381.3,
+      "log2fc": 0.834
+    },
+    "IFNG": {
+      "nc_fpkm": 1915.6,
+      "ami_fpkm": 2349.9,
+      "log2fc": 0.295
+    },
+    "GZMB": {
+      "nc_fpkm": 3894.3,
+      "ami_fpkm": 5043.3,
+      "log2fc": 0.373
+    },
+    "FASLG": {
+      "nc_fpkm": 110.9,
+      "ami_fpkm": 145.9,
+      "log2fc": 0.393
+    },
+    "PRF1": {
+      "nc_fpkm": 1131.9,
+      "ami_fpkm": 1231.9,
+      "log2fc": 0.122
+    },
+    "CSF2": {
+      "nc_fpkm": 1640.0,
+      "ami_fpkm": 2514.5,
+      "log2fc": 0.616
+    },
+    "CCL4L2": {
+      "nc_fpkm": 191.3,
+      "ami_fpkm": 407.5,
+      "log2fc": 1.087
+    },
+    "CCL3L3": {
+      "nc_fpkm": 88.1,
+      "ami_fpkm": 169.9,
+      "log2fc": 0.94
+    },
+    "CCL4": {
+      "nc_fpkm": 3074.0,
+      "ami_fpkm": 4717.1,
+      "log2fc": 0.618
+    },
+    "CCL3": {
+      "nc_fpkm": 3154.1,
+      "ami_fpkm": 4222.8,
+      "log2fc": 0.421
+    },
+    "XCL2": {
+      "nc_fpkm": 253.3,
+      "ami_fpkm": 442.2,
+      "log2fc": 0.802
+    },
+    "XCL1": {
+      "nc_fpkm": 61.4,
+      "ami_fpkm": 98.4,
+      "log2fc": 0.673
+    }
+  }
+}
