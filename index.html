@@ -16,297 +16,105 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body class="home">
 
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
-      <img src="/favicon.svg" alt="Residual Science logo">
+      <img src="/favicon.svg" alt="" width="22" height="22">
       <span>Residual Science</span>
     </a>
-    <nav class="nav-links" aria-label="Primary navigation">
+    <nav class="nav-links nav-always" aria-label="Primary navigation">
       <a href="#studies">Studies</a>
-      <a href="#ethos">Methodology</a>
-      <a href="#upcoming">Scope</a>
+      <a href="#method">Method</a>
+      <a href="https://github.com/theamanbhargava/residualscience.com" target="_blank" rel="noopener">GitHub</a>
     </nav>
-    <div class="header-actions">
-      <a class="btn hide-mobile" href="/studies.json" target="_blank" rel="noopener">studies.json</a>
-      <a class="btn btn-primary btn-compact btn-mobile-hide-xs" href="https://github.com/theamanbhargava/residualscience.com" target="_blank" rel="noopener">GitHub</a>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
-        <svg class="icon-menu" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
-        </svg>
-        <svg class="icon-close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M5 5l10 10M15 5L5 15"/>
-        </svg>
-        <span>Menu</span>
-      </button>
-    </div>
-  </div>
-  <div class="mobile-drawer" id="mobile-drawer" hidden>
-    <nav class="mobile-drawer-links" aria-label="Mobile navigation">
-      <a href="#studies"><span>Published Studies</span><span aria-hidden="true">&rarr;</span></a>
-      <a href="#ethos"><span>Methodology</span><span aria-hidden="true">&rarr;</span></a>
-      <a href="#upcoming"><span>Multi-Domain Scope</span><span aria-hidden="true">&rarr;</span></a>
-    </nav>
-    <div class="mobile-drawer-actions">
-      <a class="btn" href="/studies.json" target="_blank" rel="noopener">studies.json</a>
-      <a class="btn btn-primary" href="https://github.com/theamanbhargava/residualscience.com" target="_blank" rel="noopener">GitHub</a>
-    </div>
   </div>
 </header>
 
 <main>
-  <!-- HERO -->
-  <section class="hero hero-home">
+  <section class="home-intro">
     <div class="container">
-      <div class="kicker">
-        <span class="kicker-dot" aria-hidden="true"></span>
-        <span>OPEN SCIENTIFIC NOTEBOOK &middot; MULTI-DOMAIN COMPUTATIONAL STUDIES</span>
-      </div>
-      <h1>Residual Science</h1>
-      <p class="hero-lead">
-        Independent computational experiments, mechanistic deep dives, and reproducible notebooks across <strong>biology, chemistry, physics, materials, and scientific AI</strong>&mdash;published as open foundation models and real-world datasets arrive. Named for the <strong>residual</strong>: the context-specific signal that remains once you subtract out the average.
+      <svg class="residual-plot" viewBox="0 0 760 132" role="img" aria-label="A residual plot: most points sit close to the zero line, one sits far above it">
+        <line class="zero" x1="0" y1="82" x2="760" y2="82"/>
+        <line class="stem" x1="14.0" y1="82" x2="14.0" y2="85.6"/><line class="stem" x1="28.4" y1="82" x2="28.4" y2="80.0"/><line class="stem" x1="42.7" y1="82" x2="42.7" y2="83.7"/><line class="stem" x1="57.1" y1="82" x2="57.1" y2="79.7"/><line class="stem" x1="71.4" y1="82" x2="71.4" y2="74.8"/><line class="stem" x1="85.8" y1="82" x2="85.8" y2="74.0"/><line class="stem" x1="100.1" y1="82" x2="100.1" y2="73.5"/><line class="stem" x1="114.5" y1="82" x2="114.5" y2="94.2"/><line class="stem" x1="128.8" y1="82" x2="128.8" y2="72.8"/><line class="stem" x1="143.2" y1="82" x2="143.2" y2="76.5"/><line class="stem" x1="157.5" y1="82" x2="157.5" y2="73.7"/><line class="stem" x1="171.9" y1="82" x2="171.9" y2="88.0"/><line class="stem" x1="186.2" y1="82" x2="186.2" y2="93.9"/><line class="stem" x1="200.6" y1="82" x2="200.6" y2="85.2"/><line class="stem" x1="214.9" y1="82" x2="214.9" y2="70.1"/><line class="stem" x1="229.3" y1="82" x2="229.3" y2="87.4"/><line class="stem" x1="243.6" y1="82" x2="243.6" y2="78.4"/><line class="stem" x1="258.0" y1="82" x2="258.0" y2="84.8"/><line class="stem" x1="272.4" y1="82" x2="272.4" y2="92.2"/><line class="stem" x1="286.7" y1="82" x2="286.7" y2="85.4"/><line class="stem" x1="301.1" y1="82" x2="301.1" y2="79.4"/><line class="stem" x1="315.4" y1="82" x2="315.4" y2="83.8"/><line class="stem" x1="329.8" y1="82" x2="329.8" y2="81.7"/><line class="stem" x1="344.1" y1="82" x2="344.1" y2="78.1"/><line class="stem" x1="358.5" y1="82" x2="358.5" y2="91.8"/><line class="stem" x1="372.8" y1="82" x2="372.8" y2="87.5"/><line class="stem" x1="387.2" y1="82" x2="387.2" y2="74.3"/><line class="stem" x1="401.5" y1="82" x2="401.5" y2="69.2"/><line class="stem" x1="415.9" y1="82" x2="415.9" y2="76.4"/><line class="stem" x1="430.2" y1="82" x2="430.2" y2="75.1"/><line class="stem" x1="444.6" y1="82" x2="444.6" y2="78.9"/><line class="stem" x1="458.9" y1="82" x2="458.9" y2="79.6"/><line class="stem" x1="473.3" y1="82" x2="473.3" y2="86.4"/><line class="stem" x1="487.6" y1="82" x2="487.6" y2="89.3"/><line class="stem" x1="502.0" y1="82" x2="502.0" y2="74.3"/><line class="stem" x1="516.4" y1="82" x2="516.4" y2="71.3"/><line class="stem" x1="530.7" y1="82" x2="530.7" y2="78.1"/><line class="stem" x1="545.1" y1="82" x2="545.1" y2="78.2"/><line class="stem" x1="559.4" y1="82" x2="559.4" y2="69.9"/><line class="stem" x1="588.1" y1="82" x2="588.1" y2="74.6"/><line class="stem" x1="602.5" y1="82" x2="602.5" y2="77.4"/><line class="stem" x1="616.8" y1="82" x2="616.8" y2="87.9"/><line class="stem" x1="631.2" y1="82" x2="631.2" y2="80.2"/><line class="stem" x1="645.5" y1="82" x2="645.5" y2="87.7"/><line class="stem" x1="659.9" y1="82" x2="659.9" y2="68.4"/><line class="stem" x1="674.2" y1="82" x2="674.2" y2="75.5"/><line class="stem" x1="688.6" y1="82" x2="688.6" y2="73.4"/><line class="stem" x1="702.9" y1="82" x2="702.9" y2="72.9"/><line class="stem" x1="717.3" y1="82" x2="717.3" y2="89.1"/><line class="stem" x1="731.6" y1="82" x2="731.6" y2="70.6"/><line class="stem" x1="746.0" y1="82" x2="746.0" y2="76.6"/>
+        <circle class="pt" cx="14.0" cy="85.6" r="2.4"/><circle class="pt" cx="28.4" cy="80.0" r="2.4"/><circle class="pt" cx="42.7" cy="83.7" r="2.4"/><circle class="pt" cx="57.1" cy="79.7" r="2.4"/><circle class="pt" cx="71.4" cy="74.8" r="2.4"/><circle class="pt" cx="85.8" cy="74.0" r="2.4"/><circle class="pt" cx="100.1" cy="73.5" r="2.4"/><circle class="pt" cx="114.5" cy="94.2" r="2.4"/><circle class="pt" cx="128.8" cy="72.8" r="2.4"/><circle class="pt" cx="143.2" cy="76.5" r="2.4"/><circle class="pt" cx="157.5" cy="73.7" r="2.4"/><circle class="pt" cx="171.9" cy="88.0" r="2.4"/><circle class="pt" cx="186.2" cy="93.9" r="2.4"/><circle class="pt" cx="200.6" cy="85.2" r="2.4"/><circle class="pt" cx="214.9" cy="70.1" r="2.4"/><circle class="pt" cx="229.3" cy="87.4" r="2.4"/><circle class="pt" cx="243.6" cy="78.4" r="2.4"/><circle class="pt" cx="258.0" cy="84.8" r="2.4"/><circle class="pt" cx="272.4" cy="92.2" r="2.4"/><circle class="pt" cx="286.7" cy="85.4" r="2.4"/><circle class="pt" cx="301.1" cy="79.4" r="2.4"/><circle class="pt" cx="315.4" cy="83.8" r="2.4"/><circle class="pt" cx="329.8" cy="81.7" r="2.4"/><circle class="pt" cx="344.1" cy="78.1" r="2.4"/><circle class="pt" cx="358.5" cy="91.8" r="2.4"/><circle class="pt" cx="372.8" cy="87.5" r="2.4"/><circle class="pt" cx="387.2" cy="74.3" r="2.4"/><circle class="pt" cx="401.5" cy="69.2" r="2.4"/><circle class="pt" cx="415.9" cy="76.4" r="2.4"/><circle class="pt" cx="430.2" cy="75.1" r="2.4"/><circle class="pt" cx="444.6" cy="78.9" r="2.4"/><circle class="pt" cx="458.9" cy="79.6" r="2.4"/><circle class="pt" cx="473.3" cy="86.4" r="2.4"/><circle class="pt" cx="487.6" cy="89.3" r="2.4"/><circle class="pt" cx="502.0" cy="74.3" r="2.4"/><circle class="pt" cx="516.4" cy="71.3" r="2.4"/><circle class="pt" cx="530.7" cy="78.1" r="2.4"/><circle class="pt" cx="545.1" cy="78.2" r="2.4"/><circle class="pt" cx="559.4" cy="69.9" r="2.4"/><circle class="pt" cx="588.1" cy="74.6" r="2.4"/><circle class="pt" cx="602.5" cy="77.4" r="2.4"/><circle class="pt" cx="616.8" cy="87.9" r="2.4"/><circle class="pt" cx="631.2" cy="80.2" r="2.4"/><circle class="pt" cx="645.5" cy="87.7" r="2.4"/><circle class="pt" cx="659.9" cy="68.4" r="2.4"/><circle class="pt" cx="674.2" cy="75.5" r="2.4"/><circle class="pt" cx="688.6" cy="73.4" r="2.4"/><circle class="pt" cx="702.9" cy="72.9" r="2.4"/><circle class="pt" cx="717.3" cy="89.1" r="2.4"/><circle class="pt" cx="731.6" cy="70.6" r="2.4"/><circle class="pt" cx="746.0" cy="76.6" r="2.4"/>
+        <line class="outlier-stem" x1="573.8" y1="82" x2="573.8" y2="20"/>
+        <circle class="outlier" cx="573.8" cy="20" r="4"/>
+        <text x="563.8" y="24" text-anchor="end">what the model missed</text>
+        <text x="0" y="128">ε = y − ŷ</text>
+      </svg>
+      <h1>An open notebook of computational experiments, checked against real data&thinsp;&mdash;&thinsp;misses included.</h1>
+      <p class="lead">
+        Open models run on open data, then held up against what was actually measured. Every study ships its notebook, its numbers and its sources, so anyone can rerun it and see where it breaks.
       </p>
-
-      <div class="hero-cta-row">
-        <a class="btn btn-primary" id="hero-latest-cta" href="/studies/amivantamab-two-phase-escape/">Read Latest Study (02) &rarr;</a>
-        <a class="btn" href="#studies">Browse All Studies</a>
-      </div>
-
-      <div class="hero-submeta">
-        <span>Zero-build static publication</span>
-        <span aria-hidden="true">&middot;</span>
-        <span>Apache 2.0</span>
-        <span aria-hidden="true">&middot;</span>
-        <span>Catalog: <a href="/studies.json">/studies.json</a></span>
-      </div>
-
-      <div class="ledger-grid" aria-label="Publication summary metrics">
-        <div class="ledger-card">
-          <div class="ledger-value teal" id="stat-studies">2</div>
-          <div class="ledger-label">Published Studies</div>
-          <div class="ledger-sub" id="stat-domains">Self-contained notebooks &amp; interactive web</div>
-        </div>
-        <div class="ledger-card">
-          <div class="ledger-value blue" id="stat-cells">100k+</div>
-          <div class="ledger-label">Single Cells Analyzed</div>
-          <div class="ledger-sub">4 public GEO series &middot; 7 NSCLC models + TCGA</div>
-        </div>
-        <div class="ledger-card">
-          <div class="ledger-value violet" id="stat-runs">305</div>
-          <div class="ledger-label">GPU Model Simulations</div>
-          <div class="ledger-sub">bfloat16 CellGemma runs (252 negative-control audited)</div>
-        </div>
-        <div class="ledger-card">
-          <div class="ledger-value amber" id="stat-repro">100%</div>
-          <div class="ledger-label">Reproducible Notebooks</div>
-          <div class="ledger-sub">Runnable Colab .ipynb + structured summary.json</div>
-        </div>
-      </div>
+      <p class="definition">
+        <span><b>residual</b> <i>n.</i></span>
+        <span>the part of an observation a model leaves unexplained.</span>
+      </p>
     </div>
   </section>
 
-  <!-- PUBLISHED STUDIES -->
-  <section class="section" id="studies">
+  <section class="home-section" id="studies">
     <div class="container">
-      <div class="section-header-row">
-        <div>
-          <div class="section-tag">Published Studies</div>
-          <h2>Experiments &amp; Mechanistic Deep Dives</h2>
-          <p class="section-intro">
-            Each study ships in its own folder under <code>/studies/&lt;slug&gt;/</code> with runnable notebooks, structured quantitative outputs, and interactive explorers.
-          </p>
-        </div>
-      </div>
-
-      <div class="filter-bar" aria-label="Filter studies by scientific domain">
-        <div class="filter-pills" id="domain-filters" role="group" aria-label="Scientific domain filters">
-          <button class="filter-pill active" type="button" data-domain="ALL" aria-pressed="true">
-            <span>All Studies</span>
-            <span class="filter-count">2</span>
-          </button>
-          <button class="filter-pill" type="button" data-domain="Computational Oncology" aria-pressed="false">
-            <span>Computational Oncology</span>
-            <span class="filter-count">2</span>
-          </button>
-        </div>
-        <span class="filter-status" id="filter-status">Showing 2 of 2 studies</span>
-      </div>
-
-      <div class="study-list" id="study-list">
-        <!-- Static fallback: Featured Latest Study (Study 02) -->
-        <article class="study-card study-card-featured">
-          <div>
-            <div class="study-eyebrow">
-              <span class="badge badge-ink">LATEST &middot; STUDY 02</span>
-              <span class="badge badge-teal">Novel Discovery</span>
-              <div class="study-meta">
-                <span>COMPUTATIONAL ONCOLOGY</span>
-                <span>&middot;</span>
-                <span>2026-12-03</span>
-              </div>
-            </div>
-            <h3>
-              <a href="/studies/amivantamab-two-phase-escape/">The Two-Phase Escape Architecture of Amivantamab in <em>EGFR</em>-Mutant NSCLC</a>
-            </h3>
-            <div class="study-eli5">
-              <span class="study-eli5-label">ELI5</span>Amivantamab tags lung cancer cells so immune cells can bite off their growth antennas&mdash;so cancer cells survive in two stages: first they flash &ldquo;don&rsquo;t eat me&rdquo; invisibility signs (CD24/<wbr>CD47) and dump the cholesterol landing pads the drug grabs; later, when regrowing, they crank cholesterol factories into overdrive to rebuild fresh antennas and hide their immune ID tags. Our AI drug screen suggests pairing amivantamab with epigenetic drugs (HDAC inhibitors) early and common cholesterol-lowering statins later could block both escape moves.
-            </div>
-            <p class="study-summary">
-              Auditing 65,658 single cells (45,997 purified epithelial tumor cells across all 9 replicates of <code>GSE294175</code>), 6 independent validation cohorts (<code>GSE302284</code>, <code>GSE341996</code>, <code>GSE303284</code>, <code>GSE341700</code>, TCGA-LUAD n=510, and 9,726 lung genomes against <code>PDB 6WVZ</code>), and 252 negative-control-calibrated CellGemma L4 GPU runs uncovers a two-phase amivantamab escape program: an unreported Day-7 Fc-evasion shield (CD24/<wbr>CD47/<wbr>VTCN1/<wbr>SECTM1/<wbr>CEACAM5/<wbr>MUC16) and a biphasic LXR-efflux to Mevalonate/<wbr>CAV1 lipid-raft overdrive + squamous/<wbr>MHC-II collapse in regrowth&mdash;paired with 4-seed validated HDACi and statin countermeasures.
-            </p>
-            <ul class="study-highlights">
-              <li>11/11 pure-epithelial Fc-evasion shield UP in Day-7 DTP (MW p=2.1e-7; 80.8% carry &ge;3 shields)</li>
-              <li>Biphasic LXR efflux &rarr; 20/21 Mevalonate + 22&times; CAV1 overdrive &amp; 9/9 MHC-II collapse (TCGA OS p=0.0046)</li>
-              <li>4-seed CellGemma vs 6 negative controls: HDACi collapses DTP/<wbr>CD24/<wbr>Squamous (p&lt;0.001) &amp; Statins collapse Phase II CAV1 (p=0.001, 87.5% = CRISPR HMGCR)</li>
-            </ul>
-            <div class="study-tags">
-              <span class="pill">Novel Discovery</span>
-              <span class="pill">Amivantamab</span>
-              <span class="pill">scRNA-seq</span>
-              <span class="pill">CellGemma</span>
-              <span class="pill">Lipid Rafts &amp; Statins</span>
-              <span class="pill">HDAC Inhibitors</span>
-              <span class="pill">PDB 6WVZ</span>
-            </div>
-            <div class="download-actions">
-              <a class="btn btn-primary" href="/studies/amivantamab-two-phase-escape/">Read Study 02 &rarr;</a>
-              <a class="btn btn-colab" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-two-phase-escape/notebooks/amivantamab_two_phase_escape.ipynb" target="_blank" rel="noopener">Open in Colab</a>
-              <a class="btn" href="/studies/amivantamab-two-phase-escape/results/summary.json" target="_blank" rel="noopener">summary.json</a>
-            </div>
+      <h2 class="label"><span>Studies</span><span id="study-count">02</span></h2>
+      <ol class="study-index" id="study-list">
+        <li class="entry">
+          <div class="entry-num">02</div>
+          <div class="entry-body">
+            <div class="entry-meta">2026-12-03 · Computational Oncology</div>
+            <h3 class="entry-title"><a href="/studies/amivantamab-two-phase-escape/">The Two-Phase Escape Architecture of Amivantamab in EGFR-Mutant NSCLC</a></h3>
+            <p class="entry-eli5">Amivantamab tags lung cancer cells so immune cells can bite off their growth antennas—so cancer cells survive in two stages: first they flash &quot;don't eat me&quot; invisibility signs (CD24/<wbr>CD47) and dump the cholesterol landing pads the drug grabs; later, when regrowing, they crank cholesterol factories into overdrive to rebuild fresh antennas and hide their immune ID tags. Our AI drug screen suggests pairing amivantamab with epigenetic drugs (HDAC inhibitors) early and common cholesterol-lowering statins later could block both escape moves.</p>
+            <div class="entry-links"><a href="/studies/amivantamab-two-phase-escape/">Read study</a>
+              <a href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-two-phase-escape/notebooks/amivantamab_two_phase_escape.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+              <a href="/studies/amivantamab-two-phase-escape/results/summary.json">summary.json</a></div>
           </div>
-          <a class="study-thumb-wrap" href="/studies/amivantamab-two-phase-escape/">
-            <div class="study-thumb-stage">
-              <img src="/studies/amivantamab-two-phase-escape/results/fig2_seven_model_conservation.png" alt="Preview figure from Study 02: Seven-model cross-cohort conservation heatmap">
-            </div>
-            <div class="study-thumb-caption">
-              <span><strong>Key Figure</strong> &middot; 7-model cross-cohort matrix</span>
-              <span>Inspect &rarr;</span>
-            </div>
-          </a>
-        </article>
-
-        <div class="archive-divider">Earlier Studies</div>
-
-        <!-- Static fallback: Study 01 Archive Card -->
-        <article class="study-card">
-          <div>
-            <div class="study-meta">
-              <span class="study-num">STUDY 01</span>
-              <span>&middot;</span>
-              <span>COMPUTATIONAL ONCOLOGY</span>
-              <span>&middot;</span>
-              <span>2026-12-03</span>
-            </div>
-            <h3>
-              <a href="/studies/amivantamab-egfr-exon20/">How Amivantamab Acts on <em>EGFR</em> Exon 20 Insertion Lung Adenocarcinoma</a>
-            </h3>
-            <div class="study-eli5">
-              <span class="study-eli5-label">ELI5</span>Some lung cancers have a jammed &ldquo;gas pedal&rdquo; inside the cell (EGFR exon 20 insertion) shaped in a way that blocks older cancer pills from fitting inside the keyhole. Amivantamab skips the locked keyhole completely&mdash;it grabs the outside of the cancer cell with two arms, shuts down its backup escape antenna (MET), and summons immune cells to destroy it.
-            </div>
-            <p class="study-summary">
-              A multi-modal dissection of how amivantamab (an EGFR &times; MET bispecific IgG1 antibody) acts on <code>EGFR D770delinsGY</code> + <code>TP53</code>-mutant high-TMB lung adenocarcinoma&mdash;integrating X-ray crystallography (<code>4LRM</code>, <code>6WVZ</code>, <code>1YY9</code>), full <code>bfloat16</code> CellGemma simulations across TCGA-LUAD exon 20 tumors, and real wet-lab amivantamab scRNA-seq (<code>GSE294175</code>) and NK-cell ADCC RNA-seq (<code>GSE341700</code>).
-            </p>
-            <ul class="study-highlights">
-              <li>r = 0.71 genetic &harr; chemical concordance in CellGemma</li>
-              <li>MHC-I visibility +0.074 on Day 7 &rarr; &minus;0.084 at Regrowth (GSE294175)</li>
-              <li>3.3&times; EGR1 + TNF/<wbr>GZMB/<wbr>CSF2/<wbr>XCL2 surge in NK cells (GSE341700)</li>
-            </ul>
-            <div class="study-tags">
-              <span class="pill">CellGemma</span>
-              <span class="pill">EGFR Exon 20</span>
-              <span class="pill">Bispecific Antibody</span>
-              <span class="pill">3D Structural Biology</span>
-              <span class="pill">scRNA-seq</span>
-              <span class="pill">NK ADCC</span>
-            </div>
-            <div class="download-actions">
-              <a class="btn btn-primary" href="/studies/amivantamab-egfr-exon20/">Read Study 01 &rarr;</a>
-              <a class="btn btn-colab" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-egfr-exon20/notebooks/cellgemma_amivantamab_egfr_ex20ins.ipynb" target="_blank" rel="noopener">Open in Colab</a>
-              <a class="btn" href="/studies/amivantamab-egfr-exon20/results/summary.json" target="_blank" rel="noopener">summary.json</a>
-            </div>
+        </li>
+        <li class="entry">
+          <div class="entry-num">01</div>
+          <div class="entry-body">
+            <div class="entry-meta">2026-12-03 · Computational Oncology</div>
+            <h3 class="entry-title"><a href="/studies/amivantamab-egfr-exon20/">How Amivantamab Acts on EGFR Exon 20 Insertion Lung Adenocarcinoma</a></h3>
+            <p class="entry-eli5">Some lung cancers have a jammed &quot;gas pedal&quot; inside the cell (EGFR exon 20 insertion) shaped in a way that blocks older cancer pills from fitting inside the keyhole. Amivantamab skips the locked keyhole completely—it grabs the outside of the cancer cell with two arms, shuts down its backup escape antenna (MET), and summons immune cells to destroy it.</p>
+            <div class="entry-links"><a href="/studies/amivantamab-egfr-exon20/">Read study</a>
+              <a href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/amivantamab-egfr-exon20/notebooks/cellgemma_amivantamab_egfr_ex20ins.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+              <a href="/studies/amivantamab-egfr-exon20/results/summary.json">summary.json</a></div>
           </div>
-          <a class="study-thumb-wrap" href="/studies/amivantamab-egfr-exon20/">
-            <div class="study-thumb-stage">
-              <img src="/studies/amivantamab-egfr-exon20/results/fig4_real_nk_adcc_amivantamab.png" alt="Preview figure from Study 01: NK-cell ADCC activation by amivantamab">
-            </div>
-            <div class="study-thumb-caption">
-              <span><strong>Key Figure</strong> &middot; Sorted NK-cell ADCC (GSE341700)</span>
-              <span>Inspect &rarr;</span>
-            </div>
-          </a>
-        </article>
-      </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- HOW WE WORK -->
-  <section class="section" id="ethos">
+  <section class="home-section" id="method">
     <div class="container">
-      <div class="section-tag">Methodology</div>
-      <h2>How every study here is built</h2>
-      <p class="section-intro">
-        Scientific AI models are powerful hypothesis generators&mdash;and prone to silent confounders. Every study here pairs in-silico inference with negative controls and primary experimental benchmarks.
+      <h2 class="label"><span>Method</span></h2>
+      <ol class="principles">
+        <li>
+          <span class="n">i.</span>
+          <div><strong>Test against reality.</strong>
+          <p>Model outputs are checked head-to-head against public experimental data (GEO, PDB, TCGA and others), next to matched negative controls.</p></div>
+        </li>
+        <li>
+          <span class="n">ii.</span>
+          <div><strong>Report the residual.</strong>
+          <p>Misses, blind spots and null results get published with the same weight as the hits.</p></div>
+        </li>
+        <li>
+          <span class="n">iii.</span>
+          <div><strong>Ship everything.</strong>
+          <p>A runnable notebook, its executed output, a <code>summary.json</code> behind every headline number, and citations to primary sources.</p></div>
+        </li>
+      </ol>
+      <p class="note">
+        Biology for now; chemistry, physics and materials as good open models and datasets arrive. These are research models: nothing here is medical advice.
       </p>
-      <div class="card-grid-3">
-        <div class="card">
-          <span class="badge badge-teal">01 &middot; Model Meets Reality</span>
-          <h3>Benchmarked Against Real Data</h3>
-          <p>Foundation models have real blind spots. Every computational claim is audited head-to-head against public experimental archives and matched negative controls&mdash;documenting failures alongside hits.</p>
-        </div>
-        <div class="card">
-          <span class="badge badge-blue">02 &middot; End-to-End Reproducible</span>
-          <h3>Runnable Notebooks &amp; Raw Outputs</h3>
-          <p>No mystery screenshots. Every study ships a runnable Colab notebook, executed outputs, structured <code>summary.json</code>, and citations back to primary public records (GEO, PDB, cBioPortal, Hugging Face).</p>
-        </div>
-        <div class="card">
-          <span class="badge badge-amber">03 &middot; Multi-Domain &amp; Open</span>
-          <h3>Built to Expand Across Science</h3>
-          <p>Residual Science is not tied to one discipline. As compelling open models and datasets emerge across biology, chemistry, physics, or materials, each becomes a self-contained study under <code>/studies/</code>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPANDING HORIZONS -->
-  <section class="section" id="upcoming">
-    <div class="container">
-      <div class="section-tag">Multi-Domain Scope</div>
-      <h2>Research domains &amp; open horizons</h2>
-      <p class="section-intro">
-        Domain filter pills above expand automatically from <code>/studies.json</code> as new experiments are published across disciplines.
-      </p>
-      <div class="topic-grid">
-        <div class="topic-card">
-          <div class="topic-card-top">
-            <span class="badge badge-teal" id="bio-study-badge">Active &middot; 2 Studies</span>
-          </div>
-          <h3>Molecular &amp; Cellular Biology</h3>
-          <p>Perturbation foundation models, structural protein-ligand complexes, single-cell dynamics, and immune-microenvironment cohorts.</p>
-        </div>
-        <div class="topic-card is-horizon">
-          <div class="topic-card-top">
-            <span class="badge badge-blue">Open Horizon</span>
-          </div>
-          <h3>Chemistry &amp; Materials</h3>
-          <p>Small-molecule property prediction, catalyst &amp; crystal structure screening, battery electrolytes, and open quantum-chemistry benchmarks.</p>
-        </div>
-        <div class="topic-card is-horizon">
-          <div class="topic-card-top">
-            <span class="badge badge-violet">Open Horizon</span>
-          </div>
-          <h3>Physics, Earth &amp; Scientific AI</h3>
-          <p>Neural surrogates for physical systems, open observational datasets, and negative-control failure-mode audits of new AI-for-science releases.</p>
-        </div>
-      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span><strong>Residual Science</strong> &middot; Open scientific experiments &amp; notebooks (Apache 2.0)</span>
+    <span>Residual Science &middot; Apache 2.0</span>
     <span><a href="https://github.com/theamanbhargava/residualscience.com" target="_blank" rel="noopener">GitHub</a> &middot; <a href="/studies.json">studies.json</a></span>
   </div>
 </footer>

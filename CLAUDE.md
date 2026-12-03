@@ -58,7 +58,8 @@ residualscience.com/
 - Keep every figure, table, and headline metric traceable to an executed script/notebook and `results/summary.json`.
 
 ### 3. Visual & engineering conventions
-- Reuse `/styles.css` tokens (`--bg`, `--surface`, `--ink`, `--blue`, `--teal`, `--crimson`, `--amber`, `--font-serif`, `--font-sans`, `--font-mono`) so every study feels like part of the same editorial publication.
+- Reuse `/styles.css` tokens (`--bg`, `--surface`, `--ink`, `--accent`, `--blue`, `--teal`, `--crimson`, `--amber`, `--font-serif`, `--font-sans`, `--font-mono`) so every study feels like part of the same editorial publication.
+- The theme is deliberately minimal: paper, ink and hairline rules; no shadows, gradients or colored badges. `--accent` (residual red) is the only chrome color and is used sparingly. `--blue`/`--teal`/`--crimson`/`--amber`/`--violet` are data colors for charts and numeric readouts only.
 - Keep dependencies zero-build (plain HTML/CSS/vanilla JS + CDN scientific viewers like `3Dmol.js` or `Plotly` only when genuinely needed, always with clean fallbacks).
 - Never exceed Cloudflare Pages' 25 MiB single-file limit (if a dataset or executed notebook is larger, compress figures, strip heavy raw blobs, or host raw data externally).
 
