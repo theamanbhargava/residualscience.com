@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  const { DIET_META, VERDICT_META, getDinoSvg, getRefSvg, DinoSound } = window.DinoArt;
+  const { DIET_META, VERDICT_META, getDinoArtImg, getDinoSvg, getRefSvg, DinoSound } = window.DinoArt;
   const { DinoWorldMap, haversineKm } = window.DinoMapEngine;
 
   // Global App State
@@ -100,6 +100,7 @@
       renderDataLab();
       nextSurvivalRound();
       nextDetectiveRound();
+      handleInitialDeepLink();
     } catch (err) {
       console.error("Failed to initialize Dino Atlas:", err);
       const list = document.getElementById("radar-dino-list");
@@ -251,8 +252,8 @@
         const vm = VERDICT_META[d.verdict] || {};
         return `
           <div class="radar-dino-row" data-dino-id="${esc(d.id)}" role="button" tabindex="0">
-            <div class="radar-sil-box" style="background:${dm.bg};color:${dm.dark};">
-              ${getDinoSvg(d.silhouette)}
+            <div class="radar-sil-box">
+              ${getDinoArtImg(d.silhouette, d.name)}
             </div>
             <div class="radar-dino-info">
               <div class="radar-dino-name">${esc(d.name)}</div>
@@ -324,10 +325,10 @@
         const dangerBg = d.dangerScore >= 85 ? "#E11D48" : d.dangerScore >= 60 ? "#EA580C" : d.dangerScore >= 40 ? "#D97706" : "#059669";
         return `
           <article class="dino-card" data-dino-id="${esc(d.id)}" role="button" tabindex="0">
-            <div class="dino-card-art" style="background:${dm.bg};color:${dm.dark};">
+            <div class="dino-card-art">
               <span class="card-corner-badge">${dm.emoji} ${esc(d.era)} · ${d.maStart} Ma</span>
               <span class="card-danger-pill" style="background:${dangerBg};">💀 ${d.dangerScore}/100</span>
-              ${getDinoSvg(d.silhouette)}
+              ${getDinoArtImg(d.silhouette, d.name)}
             </div>
             <div class="dino-card-body">
               <h3 class="dino-card-title">${esc(d.name)}</h3>
@@ -403,11 +404,12 @@
             <button type="button" class="btn-fun" id="btn-speak-dino" style="padding:0.22rem 0.55rem;font-size:0.76rem;">🔊 Say Name</button>
             <button type="button" class="btn-fun btn-sky" id="btn-fly-dino" style="padding:0.22rem 0.55rem;font-size:0.76rem;">📍 Fly on Map</button>
             <button type="button" class="btn-fun btn-crimson" id="btn-send-arena" style="padding:0.22rem 0.55rem;font-size:0.76rem;">⚔️ Send to VS Arena</button>
+            <button type="button" class="btn-fun btn-amber" id="btn-share-dino" style="padding:0.22rem 0.55rem;font-size:0.76rem;">🔗 Share</button>
           </div>
         </div>
-        <div class="dossier-art-stage" style="color:${dm.dark};">
-          ${getDinoSvg(d.silhouette)}
-          <div style="font-family:var(--font-mono);font-size:0.74rem;font-weight:800;margin-top:0.25rem;">
+        <div class="dossier-art-stage">
+          ${getDinoArtImg(d.silhouette, d.name, { eager: true })}
+          <div style="font-family:var(--font-mono);font-size:0.74rem;font-weight:800;margin-top:0.4rem;">
             📏 ${d.lengthM} m (${d.lengthFt} ft) · ⬆️ ${d.heightM} m tall · ⚖️ ${formatWeight(d.weightKg)}
           </div>
         </div>
@@ -634,12 +636,20 @@
       renderArena();
     });
 
+    // Shareable deep link
+    document.getElementById("btn-share-dino").addEventListener("click", (e) => {
+      const url = `${window.location.origin}${window.location.pathname}?dino=${encodeURIComponent(d.id)}`;
+      copyShareUrl(url, e.currentTarget);
+    });
+
+    updateUrlParam("dino", d.id);
     backdrop.classList.add("open");
     document.getElementById("dossier-modal").scrollTop = 0;
   }
 
   function closeDossier() {
     document.getElementById("dossier-backdrop").classList.remove("open");
+    updateUrlParam("dino", null);
   }
 
   // -------------------------------------------------------------------------
@@ -722,12 +732,16 @@
     const hB = Math.max(36, Math.round((b.heightM / maxH) * 155));
 
     document.getElementById("arena-stage").innerHTML = `
-      <div class="arena-fighter-visual" style="color:#E11D48;">
-        ${getDinoSvg(a.silhouette).replace("<svg ", `<svg style="height:${hA}px;width:auto;" `)}
+      <div class="arena-fighter-visual">
+        <div class="arena-portrait-frame" style="border-color:#E11D48;">
+          ${getDinoArtImg(a.silhouette, a.name, { eager: true })}
+        </div>
         <span class="weapon-chip" style="background:#FFE4E6;">🔴 ${esc(a.name)} (${a.lengthM}m · ${formatWeight(a.weightKg)})</span>
       </div>
-      <div class="arena-fighter-visual" style="color:#0284C7;">
-        ${getDinoSvg(b.silhouette, { flip: true }).replace("<svg ", `<svg style="height:${hB}px;width:auto;" `)}
+      <div class="arena-fighter-visual">
+        <div class="arena-portrait-frame" style="border-color:#0284C7;">
+          ${getDinoArtImg(b.silhouette, b.name, { eager: true, flip: true })}
+        </div>
         <span class="weapon-chip" style="background:#E0F2FE;">🔵 ${esc(b.name)} (${b.lengthM}m · ${formatWeight(b.weightKg)})</span>
       </div>
     `;
@@ -819,11 +833,16 @@
       <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.25rem;">
         <button type="button" class="btn-fun" id="arena-open-a" style="font-size:0.78rem;padding:0.3rem 0.65rem;">Inspect ${esc(a.name.split(" ")[0])}</button>
         <button type="button" class="btn-fun" id="arena-open-b" style="font-size:0.78rem;padding:0.3rem 0.65rem;">Inspect ${esc(b.name.split(" ")[0])}</button>
+        <button type="button" class="btn-fun btn-amber" id="arena-share-vs" style="font-size:0.78rem;padding:0.3rem 0.65rem;">🔗 Copy Battle Link</button>
       </div>
     `;
 
     document.getElementById("arena-open-a").addEventListener("click", () => openDossier(a));
     document.getElementById("arena-open-b").addEventListener("click", () => openDossier(b));
+    document.getElementById("arena-share-vs").addEventListener("click", (e) => {
+      const url = `${window.location.origin}${window.location.pathname}?vs=${encodeURIComponent(a.id)},${encodeURIComponent(b.id)}`;
+      copyShareUrl(url, e.currentTarget);
+    });
   }
 
   // -------------------------------------------------------------------------
@@ -1080,7 +1099,7 @@
 
     const dm = DIET_META[dino.diet];
     document.getElementById("surv-prompt").innerHTML = `
-      <div style="color:${dm.dark};">${getDinoSvg(dino.silhouette)}</div>
+      ${getDinoArtImg(dino.silhouette, dino.name)}
       <div>
         <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:800;color:${dm.color};">${esc(dino.name)} · 💀 Danger ${dino.dangerScore}/100</div>
         <div style="font-weight:800;font-size:0.95rem;margin-top:0.15rem;">${esc(sc.setting)}</div>
@@ -1594,6 +1613,79 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeDossier();
     });
+  }
+
+  // -------------------------------------------------------------------------
+  // Deep-Linking & Share URL Helpers (?dino=, ?city=, ?vs=, ?tab=)
+  // -------------------------------------------------------------------------
+  function updateUrlParam(key, value) {
+    try {
+      const url = new URL(window.location.href);
+      if (value) {
+        url.searchParams.set(key, value);
+      } else {
+        url.searchParams.delete(key);
+      }
+      window.history.replaceState({}, "", url.toString());
+    } catch (e) {}
+  }
+
+  function copyShareUrl(url, btnEl) {
+    const orig = btnEl.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => {
+        DinoSound.victory();
+        btnEl.textContent = "✅ Link Copied!";
+        setTimeout(() => (btnEl.textContent = orig), 1800);
+      }).catch(() => {
+        window.prompt("Copy share link:", url);
+      });
+    } else {
+      window.prompt("Copy share link:", url);
+    }
+  }
+
+  function handleInitialDeepLink() {
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get("tab");
+    if (tab && ["map", "encyclopedia", "arena", "lab", "games"].includes(tab)) {
+      switchView(tab);
+    }
+    const vs = params.get("vs");
+    if (vs && vs.includes(",")) {
+      const [idA, idB] = vs.split(",").map((s) => s.trim());
+      const foundA = state.dinos.find((d) => d.id === idA);
+      const foundB = state.dinos.find((d) => d.id === idB);
+      if (foundA && foundB) {
+        state.arenaA = foundA.id;
+        state.arenaB = foundB.id;
+        document.getElementById("arena-select-a").value = foundA.id;
+        document.getElementById("arena-select-b").value = foundB.id;
+        switchView("arena");
+        renderArena();
+        return;
+      }
+    }
+    const citySlug = params.get("city");
+    if (citySlug) {
+      const q = citySlug.toLowerCase();
+      const c = state.cities.find(
+        (x) => (x.slug && x.slug === q) || x.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === q
+      );
+      if (c) {
+        switchView("map");
+        runRadarScan(c.lat, c.lng, `${c.name}, ${c.country}`, true);
+      }
+    }
+    const dinoId = params.get("dino");
+    if (dinoId) {
+      const d = state.dinos.find((x) => x.id === dinoId);
+      if (d) {
+        if (state.map) state.map.flyTo(d.lat, d.lng, 3.4);
+        runRadarScan(d.lat, d.lng, d.locations[0].place, false);
+        openDossier(d);
+      }
+    }
   }
 
   document.addEventListener("DOMContentLoaded", init);

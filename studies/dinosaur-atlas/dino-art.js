@@ -231,6 +231,20 @@
     }
   };
 
+  function getDinoArtUrl(silhouetteKey) {
+    const key = SILHOUETTES[silhouetteKey] ? silhouetteKey : "allosaur";
+    return `./art/${key}.webp`;
+  }
+
+  function getDinoArtImg(silhouetteKey, altText, opts) {
+    const o = opts || {};
+    const url = getDinoArtUrl(silhouetteKey);
+    const cls = o.className ? ` class="${o.className}"` : "";
+    const style = o.flip ? ' style="transform:scaleX(-1);"' : "";
+    const loading = o.eager ? "eager" : "lazy";
+    return `<img src="${url}" alt="${String(altText || "Dinosaur illustration").replace(/"/g, "&quot;")}"${cls}${style} loading="${loading}" decoding="async">`;
+  }
+
   function getDinoSvg(silhouetteKey, opts) {
     const o = opts || {};
     const s = SILHOUETTES[silhouetteKey] || SILHOUETTES.allosaur;
@@ -422,6 +436,8 @@
     DIET_META,
     VERDICT_META,
     SILHOUETTES,
+    getDinoArtUrl,
+    getDinoArtImg,
     getDinoSvg,
     getHumanSvg,
     getRefSvg,

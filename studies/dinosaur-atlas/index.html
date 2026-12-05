@@ -4,11 +4,86 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DINO ATLAS — Interactive Prehistoric World Map &amp; Survival Encyclopedia | Residual Science</title>
-  <meta name="description" content="Click anywhere on Earth to scan which dinosaurs lived under your feet! Explore 125 dinosaurs across all 7 continents with bite-force crush tests, 'Would it kill you today?' survival verdicts, time-travel slider (233–66 Ma), Dino VS Battle Arena, and survival mini-games.">
+  <meta name="description" content="Click anywhere on Earth to scan which dinosaurs lived under your feet! Explore 125 dinosaurs across all 7 continents with custom illustrated paleoart, bite-force crush tests up to 57,000 N, 'Would it kill you today?' survival verdicts, 233–66 Ma time machine, Dino VS Battle Arena, and survival mini-games.">
+  <link rel="canonical" href="https://residualscience.com/studies/dinosaur-atlas/">
   <meta property="og:title" content="DINO ATLAS — The Interactive Prehistoric World Map &amp; Survival Encyclopedia">
-  <meta property="og:description" content="Click anywhere on Earth to discover what dinosaurs roamed there, how deadly your backyard was, bite forces up to 57,000 N, interactive scale comparators, VS battles, and survival games.">
+  <meta property="og:description" content="Click anywhere on Earth to discover what dinosaurs roamed there, how deadly your backyard was, bite forces up to 57,000 N, illustrated paleoart, VS battles, and survival games.">
+  <meta property="og:image" content="https://residualscience.com/studies/dinosaur-atlas/art/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://residualscience.com/studies/dinosaur-atlas/">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DINO ATLAS — Interactive Prehistoric World Map &amp; Survival Encyclopedia">
+  <meta name="twitter:description" content="Click anywhere on Earth to see which dinosaurs lived under your feet, their bite force, and whether they'd kill you today!">
+  <meta name="twitter:image" content="https://residualscience.com/studies/dinosaur-atlas/art/og-card.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "DINO ATLAS — Interactive Prehistoric World Map & Survival Encyclopedia",
+        "url": "https://residualscience.com/studies/dinosaur-atlas/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "image": "https://residualscience.com/studies/dinosaur-atlas/art/og-card.jpg",
+        "description": "Interactive world dinosaur map covering 125 non-avian dinosaurs across all 7 continents, 188 fossil sites, 110 geological formations, and 97 searchable cities with bite-force crush tests, survival odds, 233–66 Ma time travel, and VS battle arena.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Organization", "name": "Residual Science", "url": "https://residualscience.com/" }
+      },
+      {
+        "@type": "Dataset",
+        "name": "Residual Science 125-Species Global Dinosaur Geospatial & Biomechanics Dataset",
+        "description": "Peer-reviewed-grounded dinosaur fossil coordinates, formations, geological ages (233.2–66.0 Ma), body dimensions, estimated speeds, and bite force ranges (12 N–57,000 N) across all 7 continents.",
+        "url": "https://residualscience.com/studies/dinosaur-atlas/",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "creator": { "@type": "Organization", "name": "Residual Science" },
+        "distribution": [
+          { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://residualscience.com/studies/dinosaur-atlas/data/dinosaurs.json" },
+          { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://residualscience.com/studies/dinosaur-atlas/results/summary.json" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can I find out what dinosaurs lived where I live?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Click any spot on the interactive DINO ATLAS world map, search any of 97 major world cities, or press Scan My Location to compute Haversine distances to the nearest real dinosaur fossil formations and calculate your backyard Mesozoic Danger Score."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which dinosaur had the strongest bite force?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tyrannosaurus rex holds the terrestrial bite-force record at an estimated 35,000 to 57,000 Newtons (about 80 times stronger than a human bite and 3.5 times stronger than a saltwater crocodile), followed by Tarbosaurus (~36,000 N) and Giganotosaurus (~28,000 N)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Would a real Velociraptor kill a human today?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Real Velociraptor mongoliensis was feathered and only the size of a wild turkey (~18 kg, 0.55 m hip height) with a ~650 N bite similar to a human or medium dog. While its 6.5 cm curved toe-claws could seriously injure bare legs, it was much smaller than Hollywood's movie raptors (which were modeled on Deinonychus and Utahraptor)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Did dinosaurs live on all 7 continents including Antarctica?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Non-avian dinosaur fossils have been excavated on all seven continents, including Cryolophosaurus and Antarctopelta in Antarctica, Nanuqsaurus and Pachyrhinosaurus in Arctic Alaska, and Issi saaneq in Greenland."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -356,6 +431,20 @@
   </section>
 
 </main>
+
+
+<!-- SEO-Crawlable Full Species & City Directory -->
+<section class="atlas-main" style="padding-top:0;padding-bottom:0.5rem;">
+  <details style="background:var(--paper-2);border:2px solid var(--ink);border-radius:14px;padding:0.8rem 1.05rem;">
+    <summary style="font-family:var(--font-display);font-weight:800;font-size:0.95rem;cursor:pointer;">
+      📚 Browse Full Index: All 125 Dinosaur Species &amp; 97 World City Reports
+    </summary>
+    <div style="margin-top:0.75rem;font-size:0.8rem;line-height:1.75;color:var(--ink-soft);">
+      <div style="margin-bottom:0.65rem;"><strong style="color:var(--ink);">🦕 All 125 Dinosaurs:</strong> <a href="./dinosaurs/acrocanthosaurus-atokensis/">Acrocanthosaurus atokensis</a> · <a href="./dinosaurs/adaffa-titanosaur/">Adaffa Titanosaur (Saudi Arabia)</a> · <a href="./dinosaurs/albertosaurus-sarcophagus/">Albertosaurus sarcophagus</a> · <a href="./dinosaurs/allosaurus-fragilis/">Allosaurus fragilis</a> · <a href="./dinosaurs/amargasaurus-cazaui/">Amargasaurus cazaui</a> · <a href="./dinosaurs/ampelosaurus-atacis/">Ampelosaurus atacis</a> · <a href="./dinosaurs/ankylosaurus-magniventris/">Ankylosaurus magniventris</a> · <a href="./dinosaurs/antarctopelta-oliveroi/">Antarctopelta oliveroi</a> · <a href="./dinosaurs/appalachiosaurus-montgomeriensis/">Appalachiosaurus montgomeriensis</a> · <a href="./dinosaurs/archaeopteryx-lithographica/">Archaeopteryx lithographica</a> · <a href="./dinosaurs/argentinosaurus-huinculensis/">Argentinosaurus huinculensis</a> · <a href="./dinosaurs/atlasaurus-imelakei/">Atlasaurus imelakei</a> · <a href="./dinosaurs/augustynolophus-morrisi/">Augustynolophus morrisi</a> · <a href="./dinosaurs/australovenator-wintonensis/">Australovenator wintonensis</a> · <a href="./dinosaurs/austroraptor-cabazai/">Austroraptor cabazai</a> · <a href="./dinosaurs/bagualia-alba/">Bagualia alba</a> · <a href="./dinosaurs/barapasaurus-tagorei/">Barapasaurus tagorei</a> · <a href="./dinosaurs/baryonyx-walkeri/">Baryonyx walkeri</a> · <a href="./dinosaurs/borealopelta-markmitchelli/">Borealopelta markmitchelli</a> · <a href="./dinosaurs/brachiosaurus-altithorax/">Brachiosaurus altithorax</a> · <a href="./dinosaurs/carcharodontosaurus-saharicus/">Carcharodontosaurus saharicus</a> · <a href="./dinosaurs/carnotaurus-sastrei/">Carnotaurus sastrei</a> · <a href="./dinosaurs/ceratosaurus-nasicornis/">Ceratosaurus nasicornis</a> · <a href="./dinosaurs/cetiosaurus-oxoniensis/">Cetiosaurus oxoniensis</a> · <a href="./dinosaurs/chilesaurus-diegosuarezi/">Chilesaurus diegosuarezi</a> · <a href="./dinosaurs/coahuilaceratops-magnacuerna/">Coahuilaceratops magnacuerna</a> · <a href="./dinosaurs/coelophysis-bauri/">Coelophysis bauri</a> · <a href="./dinosaurs/compsognathus-longipes/">Compsognathus longipes</a> · <a href="./dinosaurs/concavenator-corcovatus/">Concavenator corcovatus</a> · <a href="./dinosaurs/corythosaurus-casuarius/">Corythosaurus casuarius</a> · <a href="./dinosaurs/cryolophosaurus-ellioti/">Cryolophosaurus ellioti</a> · <a href="./dinosaurs/deinocheirus-mirificus/">Deinocheirus mirificus</a> · <a href="./dinosaurs/deinonychus-antirrhopus/">Deinonychus antirrhopus</a> · <a href="./dinosaurs/diamantinasaurus-matildae/">Diamantinasaurus matildae</a> · <a href="./dinosaurs/dilophosaurus-wetherilli/">Dilophosaurus wetherilli</a> · <a href="./dinosaurs/diplodocus-carnegii/">Diplodocus carnegii</a> · <a href="./dinosaurs/dreadnoughtus-schrani/">Dreadnoughtus schrani</a> · <a href="./dinosaurs/dryptosaurus-aquilunguis/">Dryptosaurus aquilunguis</a> · <a href="./dinosaurs/edmontosaurus-annectens/">Edmontosaurus annectens</a> · <a href="./dinosaurs/eoraptor-lunensis/">Eoraptor lunensis</a> · <a href="./dinosaurs/fukuiraptor-kitadaniensis/">Fukuiraptor kitadaniensis</a> · <a href="./dinosaurs/gallimimus-bullatus/">Gallimimus bullatus</a> · <a href="./dinosaurs/giganotosaurus-carolinii/">Giganotosaurus carolinii</a> · <a href="./dinosaurs/giraffatitan-brancai/">Giraffatitan brancai</a> · <a href="./dinosaurs/gorgosaurus-libratus/">Gorgosaurus libratus</a> · <a href="./dinosaurs/herrerasaurus-ischigualastensis/">Herrerasaurus ischigualastensis</a> · <a href="./dinosaurs/heterodontosaurus-tucki/">Heterodontosaurus tucki</a> · <a href="./dinosaurs/iguanodon-bernissartensis/">Iguanodon bernissartensis</a> · <a href="./dinosaurs/irritator-challengeri/">Irritator challengeri</a> · <a href="./dinosaurs/isisaurus-colberti/">Isisaurus colberti</a> · <a href="./dinosaurs/issi-saaneq/">Issi saaneq</a> · <a href="./dinosaurs/mangahouanga-theropod/">Joan Wiffen&#x27;s Theropod (Mangahouanga)</a> · <a href="./dinosaurs/kamuysaurus-japonicus/">Kamuysaurus japonicus</a> · <a href="./dinosaurs/kentrosaurus-aethiopicus/">Kentrosaurus aethiopicus</a> · <a href="./dinosaurs/koreaceratops-hwaseongensis/">Koreaceratops hwaseongensis</a> · <a href="./dinosaurs/kosmoceratops-richardsoni/">Kosmoceratops richardsoni</a> · <a href="./dinosaurs/kulindadromeus-zabaikalicus/">Kulindadromeus zabaikalicus</a> · <a href="./dinosaurs/leaellynasaura-amicagraphica/">Leaellynasaura amicagraphica</a> · <a href="./dinosaurs/liliensternus-liliensterni/">Liliensternus liliensterni</a> · <a href="./dinosaurs/lufengosaurus-huenei/">Lufengosaurus huenei</a> · <a href="./dinosaurs/magyarosaurus-dacus/">Magyarosaurus dacus</a> · <a href="./dinosaurs/maip-macrothorax/">Maip macrothorax</a> · <a href="./dinosaurs/majungasaurus-crenatissimus/">Majungasaurus crenatissimus</a> · <a href="./dinosaurs/malawisaurus-dixeyi/">Malawisaurus dixeyi</a> · <a href="./dinosaurs/mamenchisaurus-sinocanadorum/">Mamenchisaurus sinocanadorum</a> · <a href="./dinosaurs/mansourasaurus-shahinae/">Mansourasaurus shahinae</a> · <a href="./dinosaurs/mapusaurus-roseae/">Mapusaurus roseae</a> · <a href="./dinosaurs/massospondylus-carinatus/">Massospondylus carinatus</a> · <a href="./dinosaurs/mbiresaurus-raathi/">Mbiresaurus raathi</a> · <a href="./dinosaurs/megalosaurus-bucklandii/">Megalosaurus bucklandii</a> · <a href="./dinosaurs/microraptor-gui/">Microraptor gui</a> · <a href="./dinosaurs/minmi-paravertebra/">Minmi paravertebra</a> · <a href="./dinosaurs/muttaburrasaurus-langdoni/">Muttaburrasaurus langdoni</a> · <a href="./dinosaurs/nanuqsaurus-hoglundi/">Nanuqsaurus hoglundi</a> · <a href="./dinosaurs/neovenator-salerii/">Neovenator salerii</a> · <a href="./dinosaurs/nigersaurus-taqueti/">Nigersaurus taqueti</a> · <a href="./dinosaurs/olorotitan-arharensis/">Olorotitan arharensis</a> · <a href="./dinosaurs/ouranosaurus-nigeriensis/">Ouranosaurus nigeriensis</a> · <a href="./dinosaurs/oviraptor-philoceratops/">Oviraptor philoceratops</a> · <a href="./dinosaurs/pachycephalosaurus-wyomingensis/">Pachycephalosaurus wyomingensis</a> · <a href="./dinosaurs/pachyrhinosaurus-perotorum/">Pachyrhinosaurus perotorum</a> · <a href="./dinosaurs/padillasaurus-leivaensis/">Padillasaurus leivaensis</a> · <a href="./dinosaurs/paralititan-stromeri/">Paralititan stromeri</a> · <a href="./dinosaurs/parasaurolophus-walkeri/">Parasaurolophus walkeri</a> · <a href="./dinosaurs/patagotitan-mayorum/">Patagotitan mayorum</a> · <a href="./dinosaurs/phuwiangosaurus-sirindhornae/">Phuwiangosaurus sirindhornae</a> · <a href="./dinosaurs/plateosaurus-engelhardti/">Plateosaurus engelhardti</a> · <a href="./dinosaurs/polacanthus-foxii/">Polacanthus foxii</a> · <a href="./dinosaurs/protoceratops-andrewsi/">Protoceratops andrewsi</a> · <a href="./dinosaurs/psittacosaurus-mongoliensis/">Psittacosaurus mongoliensis</a> · <a href="./dinosaurs/pycnonemosaurus-nevesi/">Pycnonemosaurus nevesi</a> · <a href="./dinosaurs/pyroraptor-olympius/">Pyroraptor olympius</a> · <a href="./dinosaurs/qianzhousaurus-sinensis/">Qianzhousaurus sinensis</a> · <a href="./dinosaurs/rajasaurus-narmadensis/">Rajasaurus narmadensis</a> · <a href="./dinosaurs/saltasaurus-loricatus/">Saltasaurus loricatus</a> · <a href="./dinosaurs/sauroposeidon-proteles/">Sauroposeidon proteles</a> · <a href="./dinosaurs/scelidosaurus-harrisonii/">Scelidosaurus harrisonii</a> · <a href="./dinosaurs/scipionyx-samniticus/">Scipionyx samniticus</a> · <a href="./dinosaurs/shantungosaurus-giganteus/">Shantungosaurus giganteus</a> · <a href="./dinosaurs/shuvuuia-deserti/">Shuvuuia deserti</a> · <a href="./dinosaurs/siamotyrannus-isanensis/">Siamotyrannus isanensis</a> · <a href="./dinosaurs/sinosauropteryx-prima/">Sinosauropteryx prima</a> · <a href="./dinosaurs/sinraptor-dongi/">Sinraptor dongi</a> · <a href="./dinosaurs/spicomellus-afer/">Spicomellus afer</a> · <a href="./dinosaurs/spinosaurus-aegyptiacus/">Spinosaurus aegyptiacus</a> · <a href="./dinosaurs/staurikosaurus-pricei/">Staurikosaurus pricei</a> · <a href="./dinosaurs/stegosaurus-stenops/">Stegosaurus stenops</a> · <a href="./dinosaurs/stegouros-elengassen/">Stegouros elengassen</a> · <a href="./dinosaurs/stenonychosaurus-inequalis/">Stenonychosaurus inequalis (Troodon)</a> · <a href="./dinosaurs/styracosaurus-albertensis/">Styracosaurus albertensis</a> · <a href="./dinosaurs/suchomimus-tenerensis/">Suchomimus tenerensis</a> · <a href="./dinosaurs/tachiraptor-admirabilis/">Tachiraptor admirabilis</a> · <a href="./dinosaurs/tarbosaurus-bataar/">Tarbosaurus bataar</a> · <a href="./dinosaurs/therizinosaurus-cheloniformis/">Therizinosaurus cheloniformis</a> · <a href="./dinosaurs/timurlengia-euotica/">Timurlengia euotica</a> · <a href="./dinosaurs/torvosaurus-gurneyi/">Torvosaurus gurneyi</a> · <a href="./dinosaurs/triceratops-horridus/">Triceratops horridus</a> · <a href="./dinosaurs/turiasaurus-riodevensis/">Turiasaurus riodevensis</a> · <a href="./dinosaurs/tyrannosaurus-rex/">Tyrannosaurus rex</a> · <a href="./dinosaurs/utahraptor-ostrommaysi/">Utahraptor ostrommaysi</a> · <a href="./dinosaurs/velafrons-coahuilensis/">Velafrons coahuilensis</a> · <a href="./dinosaurs/velociraptor-mongoliensis/">Velociraptor mongoliensis</a> · <a href="./dinosaurs/yi-qi/">Yi qi</a> · <a href="./dinosaurs/yutyrannus-huali/">Yutyrannus huali</a> · <a href="./dinosaurs/zuul-crurivastator/">Zuul crurivastator</a></div>
+      <div><strong style="color:var(--ink);">📍 All 97 Cities:</strong> <a href="./locations/ahmedabad/">Ahmedabad</a> · <a href="./locations/albuquerque/">Albuquerque</a> · <a href="./locations/algiers/">Algiers</a> · <a href="./locations/amsterdam/">Amsterdam</a> · <a href="./locations/anchorage/">Anchorage</a> · <a href="./locations/antananarivo/">Antananarivo</a> · <a href="./locations/athens/">Athens</a> · <a href="./locations/atlanta/">Atlanta</a> · <a href="./locations/auckland/">Auckland</a> · <a href="./locations/bangkok/">Bangkok</a> · <a href="./locations/barcelona/">Barcelona</a> · <a href="./locations/beijing/">Beijing</a> · <a href="./locations/bengaluru/">Bengaluru</a> · <a href="./locations/berlin/">Berlin</a> · <a href="./locations/bogota/">Bogotá</a> · <a href="./locations/boston/">Boston</a> · <a href="./locations/brisbane/">Brisbane</a> · <a href="./locations/brussels/">Brussels</a> · <a href="./locations/bucharest/">Bucharest</a> · <a href="./locations/buenos-aires/">Buenos Aires</a> · <a href="./locations/cairo/">Cairo</a> · <a href="./locations/calgary/">Calgary</a> · <a href="./locations/cancun-chicxulub-rim/">Cancún (Chicxulub Rim)</a> · <a href="./locations/cape-town/">Cape Town</a> · <a href="./locations/caracas/">Caracas</a> · <a href="./locations/casablanca/">Casablanca</a> · <a href="./locations/chengdu/">Chengdu</a> · <a href="./locations/chicago/">Chicago</a> · <a href="./locations/dallas-fort-worth/">Dallas / Fort Worth</a> · <a href="./locations/dar-es-salaam/">Dar es Salaam</a> · <a href="./locations/denver/">Denver</a> · <a href="./locations/dubai/">Dubai</a> · <a href="./locations/edinburgh/">Edinburgh</a> · <a href="./locations/hanoi/">Hanoi</a> · <a href="./locations/harare/">Harare</a> · <a href="./locations/hong-kong/">Hong Kong</a> · <a href="./locations/houston/">Houston</a> · <a href="./locations/hyderabad/">Hyderabad</a> · <a href="./locations/istanbul/">Istanbul</a> · <a href="./locations/jakarta/">Jakarta</a> · <a href="./locations/johannesburg/">Johannesburg</a> · <a href="./locations/kolkata/">Kolkata</a> · <a href="./locations/lagos/">Lagos</a> · <a href="./locations/lima/">Lima</a> · <a href="./locations/lisbon/">Lisbon</a> · <a href="./locations/london/">London</a> · <a href="./locations/los-angeles/">Los Angeles</a> · <a href="./locations/madrid/">Madrid</a> · <a href="./locations/marrakesh/">Marrakesh</a> · <a href="./locations/marseille/">Marseille</a> · <a href="./locations/mcmurdo-station/">McMurdo Station</a> · <a href="./locations/melbourne/">Melbourne</a> · <a href="./locations/mexico-city/">Mexico City</a> · <a href="./locations/miami/">Miami</a> · <a href="./locations/monterrey/">Monterrey</a> · <a href="./locations/montreal/">Montreal</a> · <a href="./locations/moscow/">Moscow</a> · <a href="./locations/mumbai/">Mumbai</a> · <a href="./locations/munich/">Munich</a> · <a href="./locations/nairobi/">Nairobi</a> · <a href="./locations/naples/">Naples</a> · <a href="./locations/neuquen-patagonia/">Neuquén (Patagonia)</a> · <a href="./locations/new-delhi/">New Delhi</a> · <a href="./locations/new-york/">New York</a> · <a href="./locations/niamey/">Niamey</a> · <a href="./locations/nuuk/">Nuuk</a> · <a href="./locations/osaka/">Osaka</a> · <a href="./locations/oxford/">Oxford</a> · <a href="./locations/paris/">Paris</a> · <a href="./locations/perth/">Perth</a> · <a href="./locations/philadelphia/">Philadelphia</a> · <a href="./locations/phoenix/">Phoenix</a> · <a href="./locations/rio-de-janeiro/">Rio de Janeiro</a> · <a href="./locations/riyadh/">Riyadh</a> · <a href="./locations/rome/">Rome</a> · <a href="./locations/salt-lake-city/">Salt Lake City</a> · <a href="./locations/san-francisco/">San Francisco</a> · <a href="./locations/santiago/">Santiago</a> · <a href="./locations/sapporo/">Sapporo</a> · <a href="./locations/seattle/">Seattle</a> · <a href="./locations/seoul/">Seoul</a> · <a href="./locations/shanghai/">Shanghai</a> · <a href="./locations/singapore/">Singapore</a> · <a href="./locations/stockholm/">Stockholm</a> · <a href="./locations/sydney/">Sydney</a> · <a href="./locations/s-o-paulo/">São Paulo</a> · <a href="./locations/tashkent/">Tashkent</a> · <a href="./locations/tokyo/">Tokyo</a> · <a href="./locations/toronto/">Toronto</a> · <a href="./locations/ulaanbaatar-gobi/">Ulaanbaatar (Gobi)</a> · <a href="./locations/utqiagvik-arctic-alaska/">Utqiaġvik (Arctic Alaska)</a> · <a href="./locations/vancouver/">Vancouver</a> · <a href="./locations/vienna/">Vienna</a> · <a href="./locations/warsaw/">Warsaw</a> · <a href="./locations/washington-d-c/">Washington, D.C.</a> · <a href="./locations/wellington/">Wellington</a> · <a href="./locations/zurich/">Zurich</a></div>
+    </div>
+  </details>
+</section>
 
 <!-- Footer with Open Data & Reproducibility Links -->
 <footer class="atlas-footer">
