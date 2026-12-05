@@ -116,8 +116,7 @@ button, input, select {
   transition: transform 0.15s, background 0.15s;
 }
 .back-chip:hover {
-  background: rgba(255, 255, 255, 0.18);
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .atlas-logo {
@@ -164,17 +163,16 @@ button, input, select {
   background: var(--paper-2);
   color: var(--ink);
   cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  transition: box-shadow 0.12s ease, background 0.12s ease, filter 0.12s ease;
   text-decoration: none;
   white-space: nowrap;
 }
 .btn-fun:hover {
-  transform: translate(-1.5px, -1.5px);
-  box-shadow: 4.5px 4.5px 0 var(--ink);
+  filter: brightness(0.96);
+  box-shadow: 4px 4px 0 var(--ink);
 }
 .btn-fun:active {
-  transform: translate(1.5px, 1.5px);
-  box-shadow: 1.5px 1.5px 0 var(--ink);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 .btn-fun.btn-amber {
   background: var(--amber-bright);
@@ -292,10 +290,6 @@ button, input, select {
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  transition: transform 0.15s;
-}
-.hero-stat-card:hover {
-  transform: translateY(-2px) rotate(-0.5deg);
 }
 .hero-stat-card.accent-amber { background: #FEF3C7; }
 .hero-stat-card.accent-crimson { background: #FFE4E6; }
@@ -343,16 +337,18 @@ button, input, select {
   color: var(--ink);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+  transition: box-shadow 0.12s ease, background 0.12s ease;
 }
 .mode-tab:hover {
-  transform: translate(-1.5px, -1.5px);
-  box-shadow: 4.5px 4.5px 0 var(--ink);
+  background: var(--amber-pale);
+  box-shadow: var(--shadow);
 }
 .mode-tab.active {
   background: var(--amber-bright);
   box-shadow: var(--shadow);
-  transform: translate(-1px, -1px);
+}
+.mode-tab.active:hover {
+  background: var(--amber-bright);
 }
 .mode-tab .tab-pill {
   font-family: var(--font-mono);
@@ -499,8 +495,7 @@ button, input, select {
   transition: transform 0.1s, background 0.1s;
 }
 .filter-pill:hover {
-  transform: translateY(-1px);
-  background: var(--paper-warm);
+  background: var(--amber-pale);
 }
 .filter-pill.active {
   background: var(--ink);
@@ -533,7 +528,6 @@ button, input, select {
 }
 .city-chip:hover {
   background: var(--amber-pale);
-  transform: translateY(-1px);
 }
 
 /* ---------- Map + Backyard Radar Split Stage ---------- */
@@ -1063,11 +1057,10 @@ button, input, select {
   border-radius: 12px;
   background: var(--paper);
   cursor: pointer;
-  transition: transform 0.12s, background 0.12s, box-shadow 0.12s;
+  transition: background 0.12s ease, box-shadow 0.12s ease;
 }
 .radar-dino-row:hover {
   background: #FFFBEB;
-  transform: translate(-1.5px, -1.5px);
   box-shadow: 3px 3px 0 var(--ink);
 }
 
@@ -1151,11 +1144,10 @@ button, input, select {
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  transition: box-shadow 0.14s ease, border-color 0.14s ease;
 }
 .dino-card:hover {
-  transform: translate(-2.5px, -3px);
-  box-shadow: 6.5px 7px 0 var(--ink);
+  box-shadow: var(--shadow-lg);
 }
 
 .dino-card-art {
@@ -1585,12 +1577,11 @@ button, input, select {
   font-size: 0.88rem;
   box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: transform 0.12s, background 0.12s;
+  transition: background 0.12s ease, box-shadow 0.12s ease;
 }
 .choice-btn:hover:not(:disabled) {
   background: var(--amber-pale);
-  transform: translate(-1.5px, -1.5px);
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: var(--shadow);
 }
 .choice-btn:disabled {
   color: var(--ink);
@@ -1824,7 +1815,7 @@ button, input, select {
   cursor: pointer;
   transition: transform 0.1s;
 }
-.crush-btn:hover { background: var(--amber-pale); transform: translateY(-1px); }
+.crush-btn:hover { background: var(--amber-pale); }
 .crush-result {
   margin-top: 0.55rem;
   padding: 0.55rem 0.7rem;
