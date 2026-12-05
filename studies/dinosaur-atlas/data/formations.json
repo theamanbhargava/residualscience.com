@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Hell Creek Formation",
+    "lat": 47.4,
+    "lng": -106.5,
+    "age": "68–66 Ma",
+    "vibe": "T. rex & Triceratops final showdown"
+  },
+  {
+    "name": "Morrison Formation",
+    "lat": 40.3,
+    "lng": -108.0,
+    "age": "155–145 Ma",
+    "vibe": "Jurassic giant central (Allosaurus, Stegosaurus, Diplodocus)"
+  },
+  {
+    "name": "Dinosaur Park Formation",
+    "lat": 50.8,
+    "lng": -111.5,
+    "age": "77–74 Ma",
+    "vibe": "Richest Cretaceous bonebeds in North America"
+  },
+  {
+    "name": "Prince Creek Formation",
+    "lat": 70.0,
+    "lng": -151.5,
+    "age": "73–68 Ma",
+    "vibe": "Snowy Arctic dinosaurs enduring polar night"
+  },
+  {
+    "name": "Kem Kem Group",
+    "lat": 30.9,
+    "lng": -4.1,
+    "age": "100–93 Ma",
+    "vibe": "'Most dangerous place in Earth history' (Spinosaurus + Carcharodontosaurus)"
+  },
+  {
+    "name": "Bahariya Formation",
+    "lat": 28.4,
+    "lng": 28.9,
+    "age": "99–93 Ma",
+    "vibe": "Egypt's mangrove swamp of giants"
+  },
+  {
+    "name": "Tendaguru Formation",
+    "lat": -9.7,
+    "lng": 39.2,
+    "age": "152–145 Ma",
+    "vibe": "East Africa's Jurassic skyscraper park"
+  },
+  {
+    "name": "Nemegt & Djadochta (Gobi)",
+    "lat": 43.8,
+    "lng": 102.3,
+    "age": "75–68 Ma",
+    "vibe": "Mongolia's Velociraptor, Tarbosaurus & giant-claw weirdos"
+  },
+  {
+    "name": "Jehol Biota (Yixian)",
+    "lat": 41.6,
+    "lng": 120.6,
+    "age": "125–120 Ma",
+    "vibe": "China's volcanic feather-preservation paradise"
+  },
+  {
+    "name": "Lameta Formation",
+    "lat": 22.8,
+    "lng": 76.5,
+    "age": "67–66 Ma",
+    "vibe": "Island-India's volcano-rimmed dinosaur egg sanctuary"
+  },
+  {
+    "name": "Candeleros & Huincul",
+    "lat": -39.1,
+    "lng": -69.0,
+    "age": "100–92 Ma",
+    "vibe": "Patagonia's Land of Titans (Argentinosaurus & Giganotosaurus)"
+  },
+  {
+    "name": "Ischigualasto & Santa Maria",
+    "lat": -30.0,
+    "lng": -61.0,
+    "age": "233–228 Ma",
+    "vibe": "Cradle of the Dinosaur Age in Pangaea"
+  },
+  {
+    "name": "Weald & Wessex (UK)",
+    "lat": 50.9,
+    "lng": -0.8,
+    "age": "130–125 Ma",
+    "vibe": "Birthplace of dinosaur science (Iguanodon & Baryonyx)"
+  },
+  {
+    "name": "Solnhofen Limestone",
+    "lat": 48.9,
+    "lng": 11.0,
+    "age": "152–148 Ma",
+    "vibe": "Bavaria's crystal-clear dino-bird coral lagoons"
+  },
+  {
+    "name": "Lourinhã Formation",
+    "lat": 39.2,
+    "lng": -9.3,
+    "age": "152–148 Ma",
+    "vibe": "Portugal's Atlantic Jurassic giant cliffs"
+  },
+  {
+    "name": "Winton Formation",
+    "lat": -22.4,
+    "lng": 143.1,
+    "age": "98–94 Ma",
+    "vibe": "Outback Australia's billabong ambush traps"
+  },
+  {
+    "name": "Hanson Formation",
+    "lat": -84.3,
+    "lng": 166.4,
+    "age": "194–188 Ma",
+    "vibe": "Green Jurassic forests 640 km from the South Pole"
+  },
+  {
+    "name": "Chicxulub Impact Crater",
+    "lat": 21.4,
+    "lng": -89.5,
+    "age": "66.0 Ma",
+    "vibe": "10–15 km asteroid impact ending the Non-Avian Dinosaur Era"
+  }
+]

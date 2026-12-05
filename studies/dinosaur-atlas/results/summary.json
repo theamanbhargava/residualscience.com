@@ -1,0 +1,181 @@
+{
+  "title": "Dinosaur World Atlas & Interactive Survival Encyclopedia",
+  "slug": "dinosaur-atlas",
+  "version": "1.0",
+  "date": "2026-12-06",
+  "counts": {
+    "species": 125,
+    "continents": 7,
+    "fossil_sites": 188,
+    "unique_formations": 110,
+    "cities_searchable": 97,
+    "landmark_formations": 18
+  },
+  "breakdown": {
+    "by_continent": {
+      "North America": 33,
+      "South America": 20,
+      "Europe": 18,
+      "Africa": 16,
+      "Asia": 30,
+      "Oceania": 6,
+      "Antarctica": 2
+    },
+    "by_diet": {
+      "carnivore": 47,
+      "herbivore": 64,
+      "omnivore": 9,
+      "piscivore": 5
+    },
+    "by_era": {
+      "Cretaceous": 88,
+      "Jurassic": 29,
+      "Triassic": 8
+    },
+    "by_would_it_kill_you": {
+      "INSTANTLY": 30,
+      "ONLY IF PROVOKED": 31,
+      "BY ACCIDENT (STEPPED ON)": 25,
+      "VERY LIKELY": 13,
+      "PROBABLY NOT": 26
+    }
+  },
+  "records": {
+    "strongest_bite": [
+      {
+        "name": "Tyrannosaurus rex",
+        "biteForceN": 57000,
+        "biteRangeN": "35,000–57,000 N"
+      },
+      {
+        "name": "Tarbosaurus bataar",
+        "biteForceN": 36000,
+        "biteRangeN": "28,000–40,000 N"
+      },
+      {
+        "name": "Giganotosaurus carolinii",
+        "biteForceN": 28000,
+        "biteRangeN": "20,000–32,000 N"
+      },
+      {
+        "name": "Mapusaurus roseae",
+        "biteForceN": 26000,
+        "biteRangeN": "19,000–30,000 N"
+      },
+      {
+        "name": "Carcharodontosaurus saharicus",
+        "biteForceN": 25000,
+        "biteRangeN": "19,000–29,000 N"
+      }
+    ],
+    "heaviest": [
+      {
+        "name": "Argentinosaurus huinculensis",
+        "weightKg": 75000,
+        "lengthM": 35.0
+      },
+      {
+        "name": "Patagotitan mayorum",
+        "weightKg": 62000,
+        "lengthM": 37.0
+      },
+      {
+        "name": "Paralititan stromeri",
+        "weightKg": 55000,
+        "lengthM": 27.0
+      },
+      {
+        "name": "Dreadnoughtus schrani",
+        "weightKg": 49000,
+        "lengthM": 26.0
+      },
+      {
+        "name": "Brachiosaurus altithorax",
+        "weightKg": 45000,
+        "lengthM": 21.0
+      }
+    ],
+    "fastest": [
+      {
+        "name": "Compsognathus longipes",
+        "speedKmh": 60,
+        "weightKg": 3.0
+      },
+      {
+        "name": "Gallimimus bullatus",
+        "speedKmh": 56,
+        "weightKg": 440
+      },
+      {
+        "name": "Carnotaurus sastrei",
+        "speedKmh": 52,
+        "weightKg": 1600
+      },
+      {
+        "name": "Coelophysis bauri",
+        "speedKmh": 45,
+        "weightKg": 25
+      },
+      {
+        "name": "Microraptor gui",
+        "speedKmh": 45,
+        "weightKg": 1.0
+      }
+    ],
+    "most_dangerous": [
+      {
+        "name": "Tyrannosaurus rex",
+        "dangerScore": 99,
+        "verdict": "INSTANTLY",
+        "survivalOddsPct": 2
+      },
+      {
+        "name": "Tarbosaurus bataar",
+        "dangerScore": 98,
+        "verdict": "INSTANTLY",
+        "survivalOddsPct": 2
+      },
+      {
+        "name": "Giganotosaurus carolinii",
+        "dangerScore": 98,
+        "verdict": "INSTANTLY",
+        "survivalOddsPct": 2
+      },
+      {
+        "name": "Mapusaurus roseae",
+        "dangerScore": 98,
+        "verdict": "INSTANTLY",
+        "survivalOddsPct": 2
+      },
+      {
+        "name": "Carcharodontosaurus saharicus",
+        "dangerScore": 98,
+        "verdict": "INSTANTLY",
+        "survivalOddsPct": 2
+      }
+    ],
+    "oldest_ma": 233.2,
+    "youngest_ma": 66.0
+  },
+  "modern_benchmarks": {
+    "human_bite_N": 700,
+    "lion_bite_N": 2900,
+    "hyena_bite_N": 4500,
+    "hippo_bite_N": 8100,
+    "saltwater_croc_bite_N": 16400,
+    "great_white_shark_bite_N": 18000,
+    "human_jog_kmh": 16,
+    "usain_bolt_kmh": 44.7
+  },
+  "scientific_honesty_note": "Fossil localities, geological formations, geological ages (Ma), body dimensions, and biomechanical bite-force/speed ranges are compiled from peer-reviewed paleontological literature and the Paleobiology Database (PBDB). Modern human encounter verdicts, 'Would it kill you today?' odds, and head-to-head matchup scores are playful biomechanical thought experiments transparently derived from body mass, estimated speed, bite force, weaponry, and inferred trophic ecology.",
+  "primary_references": [
+    "Gignac & Erickson (2017) Scientific Reports — T. rex bite-force biomechanics",
+    "Sakamoto (2022) Current Biology — Bite force evolution across Dinosauria",
+    "Ibrahim et al. (2020) Nature — Tail-propelled aquatic locomotion in Spinosaurus",
+    "Sellers et al. (2013, 2017) PLOS ONE / PeerJ — Locomotor speed bounds in giant dinosaurs",
+    "Lautenschlager et al. (2016) Scientific Reports — Cranial biomechanics of Stegosaurus",
+    "Soto-Acuña et al. (2021) Nature — Stegouros & Gondwanan parankylosaurs",
+    "Griffin et al. (2022) Nature — Mbiresaurus & Pangaean climatic barriers",
+    "Natural Earth 1:110m Cultural Vectors (world-atlas) — Base world country polygons"
+  ]
+}

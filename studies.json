@@ -1,5 +1,32 @@
 [
   {
+    "id": "04",
+    "slug": "dinosaur-atlas",
+    "url": "/studies/dinosaur-atlas/",
+    "title": "DINO ATLAS: Interactive Prehistoric World Map, Backyard Survival Radar & 125-Species Paleontology Encyclopedia",
+    "date": "2026-12-06",
+    "domain": "Interactive Paleontology & Geospatial Atlas",
+    "eli5": "Click literally anywhere on Earth (or search 97 world cities) to fire a Mesozoic radar scan of your backyard: see every dinosaur that roamed nearby across 125 species on all 7 continents, calculate your backyard Danger Score, test bite forces up to 57,000 Newtons on everyday objects, race dinosaurs over 100 meters, scrub 167 million years of evolution (233–66 Ma) to the Chicxulub asteroid impact, pit any two titans head-to-head in a VS Battle Arena, and play survival & fossil-detective games.",
+    "tags": [
+      "Interactive Map",
+      "Paleontology",
+      "125 Dinosaurs",
+      "Bite Force Biomechanics",
+      "Backyard Radar",
+      "Time Machine 233–66 Ma",
+      "VS Battle Arena",
+      "All 7 Continents"
+    ],
+    "summary": "Zero-build interactive vector world atlas built on Natural Earth 1:110m country geometry and 125 peer-reviewed non-avian dinosaur records spanning all 7 continents, 188 fossil sites, 110 geological formations, and 97 searchable world cities. Features Haversine backyard proximity radar, Danger Heatmap & Mesozoic Seaway overlays, 233–66 Ma Time-Lapse scrubber with Chicxulub impact animation, 18 custom SVG morphotypes, interactive scale comparator, jaw crush-test widget, 100m speed race simulator, head-to-head VS Battle Arena, bite-force & size/mass leaderboards, and two playable biomechanical mini-games.",
+    "highlights": [
+      "125 non-avian dinosaurs across all 7 continents, 188 fossil sites, 110 formations, and 97 searchable cities",
+      "Peer-reviewed bite forces from 12 N (Yi qi) to 57,000 N (T. rex — 80× human) with live object crush-testing & modern animal benchmarks",
+      "Interactive click-anywhere Haversine backyard radar, 233–66 Ma time-travel animation, VS Battle Arena, and playable survival games"
+    ],
+    "colab_url": "https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/dinosaur-atlas/notebooks/dinosaur_atlas_audit.ipynb",
+    "summary_json": "/studies/dinosaur-atlas/results/summary.json"
+  },
+  {
     "id": "03",
     "slug": "topical-rhegf-egfr-exon20",
     "url": "/studies/topical-rhegf-egfr-exon20/",

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DINO ATLAS — Interactive Prehistoric World Map &amp; Survival Encyclopedia | Residual Science</title>
+  <meta name="description" content="Click anywhere on Earth to scan which dinosaurs lived under your feet! Explore 125 dinosaurs across all 7 continents with bite-force crush tests, 'Would it kill you today?' survival verdicts, time-travel slider (233–66 Ma), Dino VS Battle Arena, and survival mini-games.">
+  <meta property="og:title" content="DINO ATLAS — The Interactive Prehistoric World Map &amp; Survival Encyclopedia">
+  <meta property="og:description" content="Click anywhere on Earth to discover what dinosaurs roamed there, how deadly your backyard was, bite forces up to 57,000 N, interactive scale comparators, VS battles, and survival games.">
+  <meta property="og:url" content="https://residualscience.com/studies/dinosaur-atlas/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./atlas.css">
+</head>
+<body class="dino-atlas">
+
+<!-- Top Sticky Expedition Navigation -->
+<header class="atlas-topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <a class="back-chip" href="/">← Residual Science</a>
+      <div class="atlas-logo">
+        <span>🦖 DINO ATLAS</span>
+        <span class="badge-live">125 SPECIES · 7 CONTINENTS</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn-fun btn-amber" id="btn-surprise">🎲 Surprise Dino!</button>
+      <button type="button" class="btn-fun btn-sky" id="btn-locate">📍 Scan My Location</button>
+      <button type="button" class="btn-fun btn-dark" id="btn-sound" title="Toggle Web Audio sound effects">🔊 FX: ON</button>
+    </div>
+  </div>
+</header>
+
+<!-- Vibrant Expedition Hero Banner -->
+<section class="atlas-hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-kicker">🌍 Interactive Paleontology Playground &amp; Survival Atlas · 233–66 Ma</div>
+      <h1>Where Every Dinosaur Roamed — And <span class="hl-amber">Would It Have Killed You</span> <span class="hl-mint">Today?</span></h1>
+      <p class="hero-sub">
+        Click <strong>literally anywhere on Earth</strong> (or search any city) to fire a Mesozoic radar scan of your backyard. Inspect bite forces up to <strong>57,000 Newtons</strong>, run jaw crush-tests on car roofs, race dinosaurs over 100 meters, scrub 167 million years of history, and pit any two titans head-to-head.
+      </p>
+      <div class="hero-eli5">
+        <strong>TL;DR / Scientific Honesty:</strong> Every fossil site, geological formation, age (Ma), length, mass, speed, and bite-force range is grounded in peer-reviewed paleontology &amp; PBDB records (125 species across all 7 continents). The <em>"Would it kill you today?"</em> verdicts, survival odds, and VS Arena brawls are playful biomechanical thought experiments built directly on top of those measurements.
+      </div>
+    </div>
+    <div class="hero-stats-grid">
+      <div class="hero-stat-card accent-amber">
+        <span class="hero-stat-num" id="stat-species">125</span>
+        <span class="hero-stat-label">🦕 Dinosaurs Across All 7 Continents</span>
+      </div>
+      <div class="hero-stat-card accent-crimson">
+        <span class="hero-stat-num">57,000 N</span>
+        <span class="hero-stat-label">🦷 Peak Bite Force (T. rex · 80× Human)</span>
+      </div>
+      <div class="hero-stat-card accent-emerald">
+        <span class="hero-stat-num" id="stat-formations">110</span>
+        <span class="hero-stat-label">🪨 Real Fossil Formations &amp; 188 Sites</span>
+      </div>
+      <div class="hero-stat-card accent-sky">
+        <span class="hero-stat-num">167 Myr</span>
+        <span class="hero-stat-label">⏳ Time-Travel Span (233.2 → 66.0 Ma)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Interactive Mode Switcher -->
+<div class="mode-nav-wrap">
+  <nav class="mode-tabs" aria-label="Atlas Interactive Modes">
+    <button type="button" class="mode-tab active" data-view="map">🗺️ World Map &amp; Backyard Radar <span class="tab-pill" id="tab-count-map">125</span></button>
+    <button type="button" class="mode-tab" data-view="encyclopedia">📚 Dinosaur Encyclopedia <span class="tab-pill" id="tab-count-ency">125</span></button>
+    <button type="button" class="mode-tab" data-view="arena">⚔️ Dino VS Battle Arena</button>
+    <button type="button" class="mode-tab" data-view="lab">💀 Bite Force &amp; Speed Lab</button>
+    <button type="button" class="mode-tab" data-view="games">🎮 Survive the Mesozoic Games</button>
+  </nav>
+</div>
+
+<main class="atlas-main">
+
+  <!-- Shared Search, Filter & City Quick-Jump Bar (Visible in Map & Encyclopedia) -->
+  <section class="control-bar" id="shared-controls">
+    <div class="control-row">
+      <div class="search-box-wrap">
+        <span class="search-icon">🔎</span>
+        <input type="text" class="search-input" id="global-search" placeholder="Search any dinosaur, city (Tokyo, Mumbai, NYC, London…), country, or formation…" autocomplete="off">
+        <div class="search-dropdown" id="search-dropdown"></div>
+      </div>
+
+      <div class="pill-group" role="group" aria-label="Diet filter">
+        <span class="pill-label">Diet:</span>
+        <button type="button" class="filter-pill active" data-diet="all">All</button>
+        <button type="button" class="filter-pill diet-carnivore" data-diet="carnivore">🥩 Carnivore</button>
+        <button type="button" class="filter-pill diet-herbivore" data-diet="herbivore">🌿 Herbivore</button>
+        <button type="button" class="filter-pill diet-piscivore" data-diet="piscivore">🐟 Piscivore</button>
+        <button type="button" class="filter-pill diet-omnivore" data-diet="omnivore">🫐 Omnivore</button>
+      </div>
+
+      <div class="pill-group" role="group" aria-label="Era filter">
+        <span class="pill-label">Era:</span>
+        <button type="button" class="filter-pill active" data-era="all">All</button>
+        <button type="button" class="filter-pill" data-era="Triassic">Triassic</button>
+        <button type="button" class="filter-pill" data-era="Jurassic">Jurassic</button>
+        <button type="button" class="filter-pill" data-era="Cretaceous">Cretaceous</button>
+      </div>
+
+      <div class="pill-group" role="group" aria-label="Danger filter">
+        <span class="pill-label">Threat:</span>
+        <button type="button" class="filter-pill active" data-danger="all">Any</button>
+        <button type="button" class="filter-pill" data-danger="lethal">☠️ Lethal (80+)</button>
+        <button type="button" class="filter-pill" data-danger="provoked">⚠️ Provoked</button>
+        <button type="button" class="filter-pill" data-danger="chill">😎 Chill (&lt;45)</button>
+      </div>
+    </div>
+
+    <div class="city-shortcuts" id="city-shortcuts">
+      <span class="pill-label">⚡ Quick-Scan Backyard:</span>
+      <!-- Hydrated dynamically from cities.json -->
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 1: INTERACTIVE WORLD MAP & RADAR ==================== -->
+  <section class="atlas-view active" id="view-map">
+    <div class="map-stage-grid">
+      <!-- Left: Interactive Vector World Map + Time Machine -->
+      <div class="map-card">
+        <div class="map-hud-top">
+          <div class="layer-toggles">
+            <button type="button" class="layer-btn active" data-layer="pins">🦕 Pins</button>
+            <button type="button" class="layer-btn active" data-layer="ranges">🗺️ Ranges</button>
+            <button type="button" class="layer-btn" data-layer="heatmap">🔥 Danger Heatmap</button>
+            <button type="button" class="layer-btn" data-layer="seaways">🌊 Mesozoic Seaways</button>
+            <button type="button" class="layer-btn" data-layer="formations">🏷️ Formations</button>
+            <button type="button" class="layer-btn" id="btn-colormode" title="Switch pin color between Diet and Danger">🎨 Color: Diet</button>
+          </div>
+          <div class="map-zoom-controls">
+            <button type="button" class="zoom-btn" id="btn-zoom-in" title="Zoom in">+</button>
+            <button type="button" class="zoom-btn" id="btn-zoom-out" title="Zoom out">−</button>
+            <button type="button" class="zoom-btn wide" id="btn-zoom-reset" title="Reset World View">🌍 Reset</button>
+          </div>
+        </div>
+
+        <div class="map-viewport" id="map-viewport">
+          <svg class="map-svg" id="map-svg" role="img" aria-label="Interactive Prehistoric World Dinosaur Map"></svg>
+          <div class="map-tooltip" id="map-tooltip"></div>
+          <div class="map-hint-badge">🎯 Click ANY spot on Earth to scan local dinosaurs · Scroll to zoom · Drag to pan</div>
+          <div class="map-legend" id="map-legend">
+            <span><i class="legend-dot" style="background:#E11D48"></i>Carnivore</span>
+            <span><i class="legend-dot" style="background:#059669"></i>Herbivore</span>
+            <span><i class="legend-dot" style="background:#0284C7"></i>Piscivore</span>
+            <span><i class="legend-dot" style="background:#7C3AED"></i>Omnivore</span>
+          </div>
+        </div>
+
+        <!-- Time Machine Bar -->
+        <div class="time-machine-bar">
+          <div class="tm-top">
+            <div class="tm-readout">
+              <span class="tm-ma-badge" id="tm-ma-label">ALL MESOZOIC (233–66 Ma)</span>
+              <span class="tm-era-text" id="tm-era-label">Showing all filtered species</span>
+              <span class="tm-climate" id="tm-climate-label">🌡️ Earth avg: +4°C to +10°C warmer than today · Zero polar ice caps</span>
+            </div>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+              <button type="button" class="btn-fun btn-amber" id="btn-tm-play" style="padding:0.32rem 0.7rem;font-size:0.8rem;">▶ Play Time-Lapse</button>
+              <button type="button" class="btn-fun btn-dark" id="btn-tm-all" style="padding:0.32rem 0.7rem;font-size:0.8rem;">∞ Show All Eras</button>
+            </div>
+          </div>
+          <div class="tm-slider-wrap">
+            <span style="font-family:var(--font-mono);font-size:0.74rem;font-weight:700;color:#FDE68A;">233 Ma</span>
+            <input type="range" class="tm-slider" id="tm-slider" min="66" max="233" step="1" value="68" aria-label="Mesozoic Time Slider (Millions of Years Ago)" style="direction:rtl;">
+            <span style="font-family:var(--font-mono);font-size:0.74rem;font-weight:700;color:#FCA5A5;">☄️ 66 Ma</span>
+          </div>
+          <div class="tm-era-ticks">
+            <span>Late Triassic (233–201 Ma · Pangaea)</span>
+            <span>Jurassic (201–145 Ma · Giant Sauropods)</span>
+            <span>Early Cretaceous (145–100 Ma)</span>
+            <span>Late Cretaceous (100–66 Ma · T. rex &amp; Asteroid!)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Docked "Was Your Backyard Safe?" Survival Radar Panel -->
+      <aside class="radar-panel" aria-label="Backyard Dinosaur Radar Report">
+        <div class="radar-header">
+          <div class="radar-kicker">📡 Prehistoric Backyard Radar</div>
+          <h2 class="radar-title" id="radar-loc-title">Denver, USA</h2>
+          <div class="radar-coords" id="radar-loc-coords">39.74°N, 104.99°W · Click anywhere on the map to rescan!</div>
+        </div>
+
+        <div class="radar-forecast-box">
+          <div class="danger-meter-row">
+            <div>
+              <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:var(--muted);">Location Danger Score</div>
+              <div class="danger-score-big" id="radar-danger-score">98<span style="font-size:0.95rem;color:var(--muted);">/100</span></div>
+            </div>
+            <div id="radar-tier-badge" style="font-family:var(--font-mono);font-size:0.76rem;font-weight:800;padding:0.28rem 0.6rem;border-radius:8px;border:2px solid var(--ink);background:#FFE4E6;color:#E11D48;">☠️ EXTREME DANGER</div>
+          </div>
+          <div class="danger-bar-track">
+            <div class="danger-bar-fill" id="radar-danger-bar" style="width:98%"></div>
+          </div>
+          <div class="lifespan-banner" id="radar-lifespan">
+            ⏱️ <strong>Survival Forecast:</strong> Loading backyard threat analysis…
+          </div>
+          <div class="radar-radius-row">
+            <label for="radar-radius">Scan Radius: <strong id="radar-radius-val">1,400 km</strong></label>
+            <input type="range" id="radar-radius" min="400" max="2800" step="100" value="1400">
+          </div>
+        </div>
+
+        <div class="radar-list" id="radar-dino-list">
+          <!-- Hydrated dynamically -->
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: TRADING-CARD ENCYCLOPEDIA ==================== -->
+  <section class="atlas-view" id="view-encyclopedia">
+    <div class="ency-toolbar">
+      <div>
+        <strong id="ency-count-label" style="font-family:var(--font-display);font-size:1.08rem;">125 Dinosaurs Found</strong>
+        <span style="font-size:0.84rem;color:var(--muted);margin-left:0.5rem;">Click any trading card to open its full survival dossier, jaw crush-test &amp; scale comparator!</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+        <label for="ency-continent" style="font-weight:700;font-size:0.84rem;">Continent:</label>
+        <select id="ency-continent" class="ency-select">
+          <option value="all">🌍 All 7 Continents</option>
+          <option value="North America">North America</option>
+          <option value="South America">South America</option>
+          <option value="Europe">Europe</option>
+          <option value="Africa">Africa</option>
+          <option value="Asia">Asia</option>
+          <option value="Oceania">Oceania</option>
+          <option value="Antarctica">Antarctica</option>
+        </select>
+        <label for="ency-sort" style="font-weight:700;font-size:0.84rem;">Sort by:</label>
+        <select id="ency-sort" class="ency-select">
+          <option value="danger">💀 Most Dangerous</option>
+          <option value="bite">🦷 Strongest Bite (N)</option>
+          <option value="weight">⚖️ Heaviest (kg)</option>
+          <option value="length">📏 Longest (m)</option>
+          <option value="speed">⚡ Fastest (km/h)</option>
+          <option value="oldest">⏳ Oldest (Ma)</option>
+          <option value="safe">😎 Safest to Meet</option>
+          <option value="name">🔤 Alphabetical (A–Z)</option>
+        </select>
+      </div>
+    </div>
+    <div class="ency-grid" id="ency-grid"></div>
+  </section>
+
+  <!-- ==================== VIEW 3: DINO VS BATTLE ARENA ==================== -->
+  <section class="atlas-view" id="view-arena">
+    <div class="arena-shell">
+      <div class="arena-banner">
+        <div>
+          <h2>⚔️ Head-to-Head Dino VS Battle Arena</h2>
+          <div style="font-size:0.88rem;color:#FDE68A;">Pick ANY two of our 125 dinosaurs for a true-scale biomechanical showdown!</div>
+        </div>
+        <button type="button" class="btn-fun btn-amber" id="btn-arena-random">🎲 Random Dream Matchup!</button>
+      </div>
+      <div class="arena-presets" id="arena-presets">
+        <span class="pill-label">🔥 Classic Showdowns:</span>
+      </div>
+      <div class="arena-selectors">
+        <div>
+          <label for="arena-select-a" style="font-family:var(--font-mono);font-size:0.74rem;font-weight:800;color:var(--crimson);">RED CORNER (CHALLENGER A)</label>
+          <select id="arena-select-a" class="arena-fighter-select"></select>
+        </div>
+        <div class="arena-vs-badge">VS</div>
+        <div>
+          <label for="arena-select-b" style="font-family:var(--font-mono);font-size:0.74rem;font-weight:800;color:var(--sky);">BLUE CORNER (CHALLENGER B)</label>
+          <select id="arena-select-b" class="arena-fighter-select"></select>
+        </div>
+      </div>
+
+      <div class="arena-stage" id="arena-stage"></div>
+
+      <div class="arena-stats-grid">
+        <div class="arena-stat-bars" id="arena-stat-bars"></div>
+        <div class="arena-verdict-box" id="arena-verdict-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: BITE FORCE, SPEED & SIZE LAB ==================== -->
+  <section class="atlas-view" id="view-lab">
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>🦷 Bite Force Hall of Fame (Newtons)</h3>
+        <p class="chart-sub">Peer-reviewed jaw force estimates alongside modern animal benchmarks. Click any dinosaur bar to inspect its dossier!</p>
+        <div class="hbar-list" id="chart-bite"></div>
+      </div>
+
+      <div class="chart-card">
+        <h3>⚡ Could You Outrun It? Top Speeds (km/h)</h3>
+        <p class="chart-sub">Compare dinosaur sprinting models against an average human jogger (16 km/h) and Usain Bolt (44.7 km/h)!</p>
+        <div class="hbar-list" id="chart-speed"></div>
+      </div>
+
+      <div class="chart-card full-width">
+        <h3>📐 Size vs. Mass Universe — All 125 Dinosaurs Plotted</h3>
+        <p class="chart-sub">Log-scale weight (0.4 kg → 75,000 kg) vs. length (0.5 m → 37 m), colored by diet. Hover any bubble for specs and click to open its full field dossier!</p>
+        <div id="chart-scatter-wrap"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 5: SURVIVE THE MESOZOIC MINI-GAMES ==================== -->
+  <section class="atlas-view" id="view-games">
+    <div class="games-grid">
+      <!-- Game 1: Modern Encounter Survival Simulator -->
+      <div class="game-card">
+        <div class="game-head survival">
+          <div>
+            <h3>🏃 Survive the Encounter!</h3>
+            <div style="font-size:0.8rem;font-weight:600;color:var(--ink-soft);">Pick the biomechanically smart move to stay alive!</div>
+          </div>
+          <span class="streak-badge" id="surv-streak">🔥 Streak: 0</span>
+        </div>
+        <div class="game-body">
+          <div class="scenario-prompt" id="surv-prompt"></div>
+          <div class="choice-grid" id="surv-choices"></div>
+          <div class="game-feedback" id="surv-feedback"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;">
+            <span id="surv-score-meta" style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--muted);">Survived: 0 / 0</span>
+            <button type="button" class="btn-fun btn-amber" id="btn-surv-next">Next Encounter →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 2: Mystery Fossil Detective -->
+      <div class="game-card">
+        <div class="game-head mystery">
+          <div>
+            <h3>🦴 Mystery Fossil Detective</h3>
+            <div style="font-size:0.8rem;font-weight:600;color:var(--ink-soft);">Identify the dinosaur from field clues to earn Field Ranks!</div>
+          </div>
+          <span class="streak-badge" id="det-rank">🧭 Intern (0 pts)</span>
+        </div>
+        <div class="game-body">
+          <div class="widget-box" id="det-clues" style="background:#FFFDF7;"></div>
+          <div class="choice-grid" id="det-choices"></div>
+          <div class="game-feedback" id="det-feedback"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;">
+            <button type="button" class="btn-fun" id="btn-det-hint">💡 Reveal Extra Clue</button>
+            <button type="button" class="btn-fun btn-emerald" id="btn-det-next">Next Mystery →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer with Open Data & Reproducibility Links -->
+<footer class="atlas-footer">
+  <div>
+    <strong>Residual Science · Study 04 — DINO ATLAS</strong><br>
+    Built with zero-build HTML/CSS/JS + bundled Natural Earth 1:110m vector cartography + 125 peer-reviewed dinosaur records.
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+    <a class="btn-fun" href="./results/summary.json" target="_blank" rel="noopener">📊 summary.json</a>
+    <a class="btn-fun" href="./data/dinosaurs.json" target="_blank" rel="noopener">🧬 dinosaurs.json</a>
+    <a class="btn-fun btn-amber" href="https://colab.research.google.com/github/theamanbhargava/residualscience.com/blob/main/studies/dinosaur-atlas/notebooks/dinosaur_atlas_audit.ipynb" target="_blank" rel="noopener">📓 Audit Notebook in Colab ↗</a>
+    <a class="btn-fun" href="/">← All Residual Science Studies</a>
+  </div>
+</footer>
+
+<!-- Deep Interactive Dinosaur Field Dossier Modal -->
+<div class="dossier-backdrop" id="dossier-backdrop" role="dialog" aria-modal="true" aria-labelledby="dossier-title">
+  <div class="dossier-modal" id="dossier-modal">
+    <button type="button" class="dossier-close" id="dossier-close" aria-label="Close dossier">✕</button>
+    <div id="dossier-content"></div>
+  </div>
+</div>
+
+<script src="./dino-art.js"></script>
+<script src="./map-engine.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,694 @@
+[
+  {
+    "name": "New York",
+    "country": "USA",
+    "lat": 40.71,
+    "lng": -74.01,
+    "featured": true,
+    "emoji": "🗽"
+  },
+  {
+    "name": "Los Angeles",
+    "country": "USA",
+    "lat": 34.05,
+    "lng": -118.24,
+    "featured": false
+  },
+  {
+    "name": "San Francisco",
+    "country": "USA",
+    "lat": 37.77,
+    "lng": -122.42,
+    "featured": true,
+    "emoji": "🌉"
+  },
+  {
+    "name": "Denver",
+    "country": "USA",
+    "lat": 39.74,
+    "lng": -104.99,
+    "featured": true,
+    "emoji": "🏔️"
+  },
+  {
+    "name": "Dallas / Fort Worth",
+    "country": "USA",
+    "lat": 32.78,
+    "lng": -96.8,
+    "featured": true,
+    "emoji": "🤠"
+  },
+  {
+    "name": "Chicago",
+    "country": "USA",
+    "lat": 41.88,
+    "lng": -87.63,
+    "featured": false
+  },
+  {
+    "name": "Houston",
+    "country": "USA",
+    "lat": 29.76,
+    "lng": -95.37,
+    "featured": false
+  },
+  {
+    "name": "Seattle",
+    "country": "USA",
+    "lat": 47.61,
+    "lng": -122.33,
+    "featured": false
+  },
+  {
+    "name": "Phoenix",
+    "country": "USA",
+    "lat": 33.45,
+    "lng": -112.07,
+    "featured": false
+  },
+  {
+    "name": "Salt Lake City",
+    "country": "USA",
+    "lat": 40.76,
+    "lng": -111.89,
+    "featured": false
+  },
+  {
+    "name": "Atlanta",
+    "country": "USA",
+    "lat": 33.75,
+    "lng": -84.39,
+    "featured": false
+  },
+  {
+    "name": "Miami",
+    "country": "USA",
+    "lat": 25.76,
+    "lng": -80.19,
+    "featured": false
+  },
+  {
+    "name": "Boston",
+    "country": "USA",
+    "lat": 42.36,
+    "lng": -71.06,
+    "featured": false
+  },
+  {
+    "name": "Washington, D.C.",
+    "country": "USA",
+    "lat": 38.91,
+    "lng": -77.04,
+    "featured": false
+  },
+  {
+    "name": "Philadelphia",
+    "country": "USA",
+    "lat": 39.95,
+    "lng": -75.17,
+    "featured": false
+  },
+  {
+    "name": "Albuquerque",
+    "country": "USA",
+    "lat": 35.08,
+    "lng": -106.65,
+    "featured": false
+  },
+  {
+    "name": "Anchorage",
+    "country": "USA (Alaska)",
+    "lat": 61.22,
+    "lng": -149.9,
+    "featured": false
+  },
+  {
+    "name": "Utqiaġvik (Arctic Alaska)",
+    "country": "USA (Alaska)",
+    "lat": 71.29,
+    "lng": -156.79,
+    "featured": false
+  },
+  {
+    "name": "Calgary",
+    "country": "Canada",
+    "lat": 51.05,
+    "lng": -114.07,
+    "featured": false
+  },
+  {
+    "name": "Toronto",
+    "country": "Canada",
+    "lat": 43.65,
+    "lng": -79.38,
+    "featured": false
+  },
+  {
+    "name": "Vancouver",
+    "country": "Canada",
+    "lat": 49.28,
+    "lng": -123.12,
+    "featured": false
+  },
+  {
+    "name": "Montreal",
+    "country": "Canada",
+    "lat": 45.5,
+    "lng": -73.57,
+    "featured": false
+  },
+  {
+    "name": "Mexico City",
+    "country": "Mexico",
+    "lat": 19.43,
+    "lng": -99.13,
+    "featured": false
+  },
+  {
+    "name": "Monterrey",
+    "country": "Mexico",
+    "lat": 25.69,
+    "lng": -100.32,
+    "featured": false
+  },
+  {
+    "name": "Cancún (Chicxulub Rim)",
+    "country": "Mexico",
+    "lat": 21.16,
+    "lng": -86.85,
+    "featured": false
+  },
+  {
+    "name": "Nuuk",
+    "country": "Greenland",
+    "lat": 64.18,
+    "lng": -51.72,
+    "featured": false
+  },
+  {
+    "name": "London",
+    "country": "United Kingdom",
+    "lat": 51.51,
+    "lng": -0.13,
+    "featured": true,
+    "emoji": "🎡"
+  },
+  {
+    "name": "Oxford",
+    "country": "United Kingdom",
+    "lat": 51.75,
+    "lng": -1.26,
+    "featured": false
+  },
+  {
+    "name": "Edinburgh",
+    "country": "United Kingdom",
+    "lat": 55.95,
+    "lng": -3.19,
+    "featured": false
+  },
+  {
+    "name": "Paris",
+    "country": "France",
+    "lat": 48.86,
+    "lng": 2.35,
+    "featured": true,
+    "emoji": "🗼"
+  },
+  {
+    "name": "Marseille",
+    "country": "France",
+    "lat": 43.3,
+    "lng": 5.37,
+    "featured": false
+  },
+  {
+    "name": "Brussels",
+    "country": "Belgium",
+    "lat": 50.85,
+    "lng": 4.35,
+    "featured": false
+  },
+  {
+    "name": "Amsterdam",
+    "country": "Netherlands",
+    "lat": 52.37,
+    "lng": 4.9,
+    "featured": false
+  },
+  {
+    "name": "Berlin",
+    "country": "Germany",
+    "lat": 52.52,
+    "lng": 13.41,
+    "featured": false
+  },
+  {
+    "name": "Munich",
+    "country": "Germany",
+    "lat": 48.14,
+    "lng": 11.58,
+    "featured": false
+  },
+  {
+    "name": "Zurich",
+    "country": "Switzerland",
+    "lat": 47.37,
+    "lng": 8.54,
+    "featured": false
+  },
+  {
+    "name": "Madrid",
+    "country": "Spain",
+    "lat": 40.42,
+    "lng": -3.7,
+    "featured": false
+  },
+  {
+    "name": "Barcelona",
+    "country": "Spain",
+    "lat": 41.39,
+    "lng": 2.17,
+    "featured": false
+  },
+  {
+    "name": "Lisbon",
+    "country": "Portugal",
+    "lat": 38.72,
+    "lng": -9.14,
+    "featured": false
+  },
+  {
+    "name": "Rome",
+    "country": "Italy",
+    "lat": 41.9,
+    "lng": 12.5,
+    "featured": false
+  },
+  {
+    "name": "Naples",
+    "country": "Italy",
+    "lat": 40.85,
+    "lng": 14.27,
+    "featured": false
+  },
+  {
+    "name": "Bucharest",
+    "country": "Romania",
+    "lat": 44.43,
+    "lng": 26.1,
+    "featured": false
+  },
+  {
+    "name": "Warsaw",
+    "country": "Poland",
+    "lat": 52.23,
+    "lng": 21.01,
+    "featured": false
+  },
+  {
+    "name": "Vienna",
+    "country": "Austria",
+    "lat": 48.21,
+    "lng": 16.37,
+    "featured": false
+  },
+  {
+    "name": "Stockholm",
+    "country": "Sweden",
+    "lat": 59.33,
+    "lng": 18.07,
+    "featured": false
+  },
+  {
+    "name": "Athens",
+    "country": "Greece",
+    "lat": 37.98,
+    "lng": 23.73,
+    "featured": false
+  },
+  {
+    "name": "Istanbul",
+    "country": "Turkey",
+    "lat": 41.01,
+    "lng": 28.98,
+    "featured": false
+  },
+  {
+    "name": "Moscow",
+    "country": "Russia",
+    "lat": 55.76,
+    "lng": 37.62,
+    "featured": false
+  },
+  {
+    "name": "Marrakesh",
+    "country": "Morocco",
+    "lat": 31.63,
+    "lng": -7.98,
+    "featured": true,
+    "emoji": "🏜️"
+  },
+  {
+    "name": "Casablanca",
+    "country": "Morocco",
+    "lat": 33.57,
+    "lng": -7.59,
+    "featured": false
+  },
+  {
+    "name": "Cairo",
+    "country": "Egypt",
+    "lat": 30.04,
+    "lng": 31.24,
+    "featured": false
+  },
+  {
+    "name": "Algiers",
+    "country": "Algeria",
+    "lat": 36.75,
+    "lng": 3.06,
+    "featured": false
+  },
+  {
+    "name": "Niamey",
+    "country": "Niger",
+    "lat": 13.51,
+    "lng": 2.13,
+    "featured": false
+  },
+  {
+    "name": "Lagos",
+    "country": "Nigeria",
+    "lat": 6.52,
+    "lng": 3.38,
+    "featured": false
+  },
+  {
+    "name": "Nairobi",
+    "country": "Kenya",
+    "lat": -1.29,
+    "lng": 36.82,
+    "featured": false
+  },
+  {
+    "name": "Dar es Salaam",
+    "country": "Tanzania",
+    "lat": -6.79,
+    "lng": 39.21,
+    "featured": false
+  },
+  {
+    "name": "Harare",
+    "country": "Zimbabwe",
+    "lat": -17.83,
+    "lng": 31.05,
+    "featured": false
+  },
+  {
+    "name": "Johannesburg",
+    "country": "South Africa",
+    "lat": -26.2,
+    "lng": 28.05,
+    "featured": false
+  },
+  {
+    "name": "Cape Town",
+    "country": "South Africa",
+    "lat": -33.92,
+    "lng": 18.42,
+    "featured": false
+  },
+  {
+    "name": "Antananarivo",
+    "country": "Madagascar",
+    "lat": -18.88,
+    "lng": 47.51,
+    "featured": false
+  },
+  {
+    "name": "Riyadh",
+    "country": "Saudi Arabia",
+    "lat": 24.71,
+    "lng": 46.68,
+    "featured": false
+  },
+  {
+    "name": "Dubai",
+    "country": "UAE",
+    "lat": 25.2,
+    "lng": 55.27,
+    "featured": false
+  },
+  {
+    "name": "Tashkent",
+    "country": "Uzbekistan",
+    "lat": 41.3,
+    "lng": 69.24,
+    "featured": false
+  },
+  {
+    "name": "Mumbai",
+    "country": "India",
+    "lat": 19.08,
+    "lng": 72.88,
+    "featured": true,
+    "emoji": "🕌"
+  },
+  {
+    "name": "Ahmedabad",
+    "country": "India",
+    "lat": 23.02,
+    "lng": 72.57,
+    "featured": false
+  },
+  {
+    "name": "New Delhi",
+    "country": "India",
+    "lat": 28.61,
+    "lng": 77.21,
+    "featured": false
+  },
+  {
+    "name": "Bengaluru",
+    "country": "India",
+    "lat": 12.97,
+    "lng": 77.59,
+    "featured": false
+  },
+  {
+    "name": "Hyderabad",
+    "country": "India",
+    "lat": 17.39,
+    "lng": 78.49,
+    "featured": false
+  },
+  {
+    "name": "Kolkata",
+    "country": "India",
+    "lat": 22.57,
+    "lng": 88.36,
+    "featured": false
+  },
+  {
+    "name": "Bangkok",
+    "country": "Thailand",
+    "lat": 13.76,
+    "lng": 100.5,
+    "featured": false
+  },
+  {
+    "name": "Singapore",
+    "country": "Singapore",
+    "lat": 1.35,
+    "lng": 103.82,
+    "featured": false
+  },
+  {
+    "name": "Hanoi",
+    "country": "Vietnam",
+    "lat": 21.03,
+    "lng": 105.85,
+    "featured": false
+  },
+  {
+    "name": "Jakarta",
+    "country": "Indonesia",
+    "lat": -6.21,
+    "lng": 106.85,
+    "featured": false
+  },
+  {
+    "name": "Beijing",
+    "country": "China",
+    "lat": 39.9,
+    "lng": 116.41,
+    "featured": true,
+    "emoji": "🏮"
+  },
+  {
+    "name": "Shanghai",
+    "country": "China",
+    "lat": 31.23,
+    "lng": 121.47,
+    "featured": false
+  },
+  {
+    "name": "Hong Kong",
+    "country": "China",
+    "lat": 22.32,
+    "lng": 114.17,
+    "featured": false
+  },
+  {
+    "name": "Chengdu",
+    "country": "China",
+    "lat": 30.57,
+    "lng": 104.07,
+    "featured": false
+  },
+  {
+    "name": "Ulaanbaatar (Gobi)",
+    "country": "Mongolia",
+    "lat": 47.92,
+    "lng": 106.92,
+    "featured": false
+  },
+  {
+    "name": "Seoul",
+    "country": "South Korea",
+    "lat": 37.57,
+    "lng": 126.98,
+    "featured": false
+  },
+  {
+    "name": "Tokyo",
+    "country": "Japan",
+    "lat": 35.68,
+    "lng": 139.65,
+    "featured": true,
+    "emoji": "🏯"
+  },
+  {
+    "name": "Osaka",
+    "country": "Japan",
+    "lat": 34.69,
+    "lng": 135.5,
+    "featured": false
+  },
+  {
+    "name": "Sapporo",
+    "country": "Japan",
+    "lat": 43.06,
+    "lng": 141.35,
+    "featured": false
+  },
+  {
+    "name": "Sydney",
+    "country": "Australia",
+    "lat": -33.87,
+    "lng": 151.21,
+    "featured": false
+  },
+  {
+    "name": "Melbourne",
+    "country": "Australia",
+    "lat": -37.81,
+    "lng": 144.96,
+    "featured": false
+  },
+  {
+    "name": "Brisbane",
+    "country": "Australia",
+    "lat": -27.47,
+    "lng": 153.03,
+    "featured": true,
+    "emoji": "🦘"
+  },
+  {
+    "name": "Perth",
+    "country": "Australia",
+    "lat": -31.95,
+    "lng": 115.86,
+    "featured": false
+  },
+  {
+    "name": "Auckland",
+    "country": "New Zealand",
+    "lat": -36.85,
+    "lng": 174.76,
+    "featured": false
+  },
+  {
+    "name": "Wellington",
+    "country": "New Zealand",
+    "lat": -41.29,
+    "lng": 174.78,
+    "featured": false
+  },
+  {
+    "name": "Buenos Aires",
+    "country": "Argentina",
+    "lat": -34.6,
+    "lng": -58.38,
+    "featured": false
+  },
+  {
+    "name": "Neuquén (Patagonia)",
+    "country": "Argentina",
+    "lat": -38.95,
+    "lng": -68.06,
+    "featured": true,
+    "emoji": "🦖"
+  },
+  {
+    "name": "Santiago",
+    "country": "Chile",
+    "lat": -33.45,
+    "lng": -70.67,
+    "featured": false
+  },
+  {
+    "name": "São Paulo",
+    "country": "Brazil",
+    "lat": -23.55,
+    "lng": -46.63,
+    "featured": false
+  },
+  {
+    "name": "Rio de Janeiro",
+    "country": "Brazil",
+    "lat": -22.91,
+    "lng": -43.17,
+    "featured": false
+  },
+  {
+    "name": "Bogotá",
+    "country": "Colombia",
+    "lat": 4.71,
+    "lng": -74.07,
+    "featured": false
+  },
+  {
+    "name": "Caracas",
+    "country": "Venezuela",
+    "lat": 10.48,
+    "lng": -66.9,
+    "featured": false
+  },
+  {
+    "name": "Lima",
+    "country": "Peru",
+    "lat": -12.05,
+    "lng": -77.04,
+    "featured": false
+  },
+  {
+    "name": "McMurdo Station",
+    "country": "Antarctica",
+    "lat": -77.85,
+    "lng": 166.67,
+    "featured": true,
+    "emoji": "🧊"
+  }
+]
