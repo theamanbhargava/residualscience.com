@@ -377,7 +377,130 @@
     { id: "car", label: "🚗 Compact Car Roof", reqN: 40000, win: "TOTALED! Punches straight through sheet metal and roof pillars like an aluminum soda can!", fail: "Dents the paint badly, yet only T. rex's record 57,000 N jaws fully crush a car roof!" }
   ];
 
+  // -------------------------------------------------------------------------
+  // Motion Clips: lazy, muted, looping AI-generated illustrations
+  // (Time-Machine era backdrops, Chicxulub impact card, Modern Encounter clips)
+  // Videos are only attached when needed, unloaded on close, and replaced by
+  // static poster frames when the visitor prefers reduced motion.
+  // -------------------------------------------------------------------------
+  const VIDEO_BASE = "./assets/video/";
+  const ENCOUNTER_CLIPS = new Set([
+    "tyrannosaurus-rex",
+    "spinosaurus-aegyptiacus",
+    "carnotaurus-sastrei",
+    "argentinosaurus-huinculensis"
+  ]);
+  const reducedMotionMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+
+  function unmountClip(container) {
+    if (!container) return;
+    container.querySelectorAll("video").forEach((v) => {
+      v.pause();
+      v.removeAttribute("src");
+      v.load();
+      v.remove();
+    });
+    container.classList.remove("is-playing");
+    container.textContent = "";
+  }
+
+  function mountClip(container, name, alt) {
+    if (!container) return;
+    unmountClip(container);
+    const posterUrl = `${VIDEO_BASE}${name}-poster.webp`;
+    const img = document.createElement("img");
+    img.src = posterUrl;
+    img.alt = alt || "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    container.appendChild(img);
+    if (reducedMotionMQ.matches) return;
+    const v = document.createElement("video");
+    v.muted = true;
+    v.defaultMuted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.preload = "none";
+    v.poster = posterUrl;
+    v.disablePictureInPicture = true;
+    v.setAttribute("aria-hidden", "true");
+    v.addEventListener("playing", () => container.classList.add("is-playing"));
+    v.addEventListener("error", () => v.remove()); // graceful fallback to the poster frame
+    v.src = `${VIDEO_BASE}${name}.mp4`;
+    container.appendChild(v);
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+
+  let tmEraKey = null;
+  function updateEraBackdrop(ma) {
+    const bg = document.getElementById("tm-era-bg");
+    if (!bg) return;
+    let key = null;
+    if (ma !== null) key = ma > 201 ? "era-triassic" : ma > 145 ? "era-jurassic" : "era-cretaceous";
+    if (key === tmEraKey) return;
+    tmEraKey = key;
+    if (!key) {
+      bg.classList.remove("on");
+      unmountClip(bg);
+      return;
+    }
+    mountClip(bg, key, "");
+    bg.classList.add("on");
+  }
+
+  let cinemaDismissed = false;
+  function hideCinema() {
+    const card = document.getElementById("cinema-card");
+    if (!card) return;
+    card.hidden = true;
+    unmountClip(document.getElementById("cinema-stage"));
+  }
+  function showCinema() {
+    const card = document.getElementById("cinema-card");
+    if (!card) return;
+    card.hidden = false;
+    mountClip(
+      document.getElementById("cinema-stage"),
+      "chicxulub-impact",
+      "Stylized illustration of the Chicxulub asteroid striking the Yucatán coast 66 million years ago"
+    );
+  }
+  function updateCinema(ma) {
+    const impact = ma !== null && ma <= 67;
+    if (!impact) {
+      cinemaDismissed = false;
+      hideCinema();
+      return;
+    }
+    const card = document.getElementById("cinema-card");
+    if (card && card.hidden && !cinemaDismissed) showCinema();
+  }
+
+  function initMotionClips() {
+    const close = document.getElementById("cinema-close");
+    const replay = document.getElementById("cinema-replay");
+    if (close) {
+      close.addEventListener("click", () => {
+        cinemaDismissed = true;
+        hideCinema();
+      });
+    }
+    if (replay) {
+      if (reducedMotionMQ.matches) replay.hidden = true;
+      replay.addEventListener("click", showCinema);
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !document.getElementById("dossier-backdrop").classList.contains("open")) {
+        cinemaDismissed = true;
+        hideCinema();
+      }
+    });
+  }
+  initMotionClips();
+
   function openDossier(d) {
+    unmountClip(document.getElementById("encounter-clip"));
     if (state.map) state.map.setSelectedDino(d.id);
     const dm = DIET_META[d.diet] || DIET_META.herbivore;
     const vm = VERDICT_META[d.verdict] || {};
@@ -429,6 +552,7 @@
               <span style="font-family:var(--font-mono);font-size:0.78rem;font-weight:800;">💀 Danger ${d.dangerScore}/100 (${esc(d.dangerTier)})</span>
             </div>
             <p style="margin:0 0 0.45rem;font-size:0.9rem;font-weight:600;">${esc(d.modernEncounter)}</p>
+            ${ENCOUNTER_CLIPS.has(d.id) ? `<div class="clip-frame encounter-clip" id="encounter-clip"></div><div class="clip-caption">🎬 AI-generated stylized illustration of the scenario — imagination, not evidence.</div>` : ""}
             <div style="font-size:0.83rem;background:rgba(255,253,247,0.8);border:1.5px solid var(--ink);border-radius:8px;padding:0.45rem 0.65rem;">
               <strong>🛡️ How to Survive:</strong> ${esc(d.howToSurvive)}<br>
               <strong>☠️ Likely Cause of Death:</strong> ${esc(d.causeOfDeath)}
@@ -642,12 +766,21 @@
       copyShareUrl(url, e.currentTarget);
     });
 
+    if (ENCOUNTER_CLIPS.has(d.id)) {
+      mountClip(
+        document.getElementById("encounter-clip"),
+        `encounter-${d.id}`,
+        `Stylized illustration: ${d.name} in a modern town`
+      );
+    }
+
     updateUrlParam("dino", d.id);
     backdrop.classList.add("open");
     document.getElementById("dossier-modal").scrollTop = 0;
   }
 
   function closeDossier() {
+    unmountClip(document.getElementById("encounter-clip"));
     document.getElementById("dossier-backdrop").classList.remove("open");
     updateUrlParam("dino", null);
   }
@@ -1260,6 +1393,8 @@
         DinoSound.asteroid();
       }
     }
+    updateEraBackdrop(ma);
+    updateCinema(ma);
     applyFilters();
   }
 

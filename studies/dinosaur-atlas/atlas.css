@@ -871,6 +871,9 @@ button, input, select {
 
 /* ---------- Time-Machine Bar Under Map ---------- */
 .time-machine-bar {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: #102A2E;
   color: #FFFDF7;
   border-top: 2.5px solid var(--ink);
@@ -2004,4 +2007,103 @@ button, input, select {
   .dossier-hero {
     padding: 1.1rem 3.4rem 1.1rem 1.1rem;
   }
+}
+
+
+/* ---------- Motion clips: lazy era backdrops, impact card, encounter clips ---------- */
+.clip-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #102A2E;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+}
+.clip-frame img,
+.clip-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.clip-caption {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+  margin-top: 0.3rem;
+}
+.encounter-clip {
+  margin: 0.55rem 0 0;
+  max-width: 440px;
+}
+.encounter-clip + .clip-caption { margin-bottom: 0.55rem; }
+
+.tm-era-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+.tm-era-bg.on { opacity: 0.3; }
+.tm-era-bg img,
+.tm-era-bg video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cinema-card {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(380px, calc(100vw - 2rem));
+  z-index: 90;
+  background: #FFFDF7;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  padding-bottom: 0.45rem;
+}
+.cinema-card[hidden] { display: none; }
+.cinema-card .clip-caption { padding: 0 0.65rem; }
+.cinema-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  background: #102A2E;
+  color: #FDE68A;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+.cinema-actions { display: inline-flex; gap: 0.35rem; }
+.cinema-actions button {
+  background: transparent;
+  border: 1.5px solid #FDE68A;
+  color: #FDE68A;
+  border-radius: 6px;
+  padding: 0.1rem 0.45rem;
+  font: inherit;
+  cursor: pointer;
+}
+.cinema-actions button:hover { background: rgba(253, 230, 138, 0.16); }
+.cinema-stage {
+  border-radius: 0;
+  border-width: 2.5px 0;
+  margin-bottom: 0.3rem;
+}
+@media (max-width: 600px) {
+  .cinema-card { right: 0.75rem; bottom: 0.75rem; width: calc(100vw - 1.5rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm-era-bg { transition: none; }
 }

@@ -233,6 +233,7 @@
 
         <!-- Time Machine Bar -->
         <div class="time-machine-bar">
+          <div class="tm-era-bg" id="tm-era-bg" aria-hidden="true"></div>
           <div class="tm-top">
             <div class="tm-readout">
               <span class="tm-ma-badge" id="tm-ma-label">ALL MESOZOIC (233–66 Ma)</span>
@@ -467,6 +468,18 @@
     <div id="dossier-content"></div>
   </div>
 </div>
+
+<aside class="cinema-card" id="cinema-card" hidden aria-label="Chicxulub impact motion clip">
+  <div class="cinema-head">
+    <span>☄️ 66.0 Ma — Chicxulub Impact</span>
+    <span class="cinema-actions">
+      <button type="button" id="cinema-replay" aria-label="Replay impact clip">↻ Replay</button>
+      <button type="button" id="cinema-close" aria-label="Dismiss impact clip">✕</button>
+    </span>
+  </div>
+  <div class="clip-frame cinema-stage" id="cinema-stage"></div>
+  <div class="clip-caption">AI-generated stylized illustration of the impact — not a simulation.</div>
+</aside>
 
 <script src="./dino-art.js"></script>
 <script src="./map-engine.js"></script>
