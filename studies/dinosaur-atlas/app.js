@@ -1,7 +1,11 @@
 /* =========================================================================
  * DINO ATLAS — Main Interactive Application Controller
- * Connects Map, Backyard Radar, Time-Machine, Encyclopedia, Field Dossier,
- * Jaw Crush-Test, 100m Speed Race, VS Battle Arena, Data Lab & Mini-Games.
+ * Lean orchestrator: boot & data loading, filters, Map + Backyard Radar
+ * (+ Backyard Share Card & Formation Quests), Encyclopedia (+ Field Dex),
+ * Field Dossier (+ progression telemetry), Time Machine (+ era stamps),
+ * Data Lab, and deep links (?dino= ?city= ?vs= ?tab= ?game=).
+ * The VS Arena lives in arena.js, the Arcade in games.js, and the
+ * persistent progression spine in progress.js.
  * ========================================================================= */
 
 (function () {
@@ -9,6 +13,8 @@
 
   const { DIET_META, VERDICT_META, getDinoArtImg, getDinoSvg, getRefSvg, DinoSound } = window.DinoArt;
   const { DinoWorldMap, haversineKm } = window.DinoMapEngine;
+  const Progress = window.DinoProgress;
+  const VIEWS = ["map", "encyclopedia", "arena", "lab", "games"];
 
   // Global App State
   const state = {
@@ -22,6 +28,7 @@
       era: "all",
       danger: "all",
       continent: "all",
+      status: "all", // Field Dex filter: all | discovered | undiscovered | mastered
       sort: "danger",
       timeMa: null // null = all eras; number 66..233 = time window
     },
@@ -31,12 +38,11 @@
       label: "Denver, USA",
       radiusKm: 1400
     },
+    lastRadar: null, // snapshot of the latest radar report (for the Backyard share card)
+    activeFormation: null, // { formation, species } shown in the Formation Quest banner
+    huntMode: false,
     timePlayTimer: null,
-    map: null,
-    arenaA: "tyrannosaurus-rex",
-    arenaB: "spinosaurus-aegyptiacus",
-    survGame: { streak: 0, wins: 0, total: 0, current: null, answered: false },
-    detGame: { score: 0, current: null, clueLevel: 1, answered: false }
+    map: null
   };
 
   function esc(str) {
@@ -82,24 +88,42 @@
       const statFm = document.getElementById("stat-formations");
       if (statFm) statFm.textContent = String(uniqueFormCount);
 
+      // Persistent progression spine (localStorage) — must exist before any telemetry.
+      Progress.init({ dinos });
+
       // Initialize Interactive Vector World Map
       state.map = new DinoWorldMap({
         svg: document.getElementById("map-svg"),
         viewport: document.getElementById("map-viewport"),
         tooltip: document.getElementById("map-tooltip"),
         onSelectDino: (dino) => openDossier(dino),
-        onRadarScan: (lat, lng, label) => runRadarScan(lat, lng, label, false)
+        // A click on the map is always a genuine user-initiated scan.
+        onRadarScan: (lat, lng, label) => runRadarScan(lat, lng, label, false, true),
+        onSelectFormation: (formation, species) => selectFormation(formation, species)
       });
       state.map.loadWorld(worldTopo, dinos, formations);
+      state.map.setDiscovered(new Set(Progress.getState().discovered));
+
+      const moduleCtx = {
+        dinos,
+        formations,
+        countries: state.map.countries,
+        openDossier,
+        switchView,
+        updateUrlParam
+      };
 
       buildCityShortcuts();
       bindControls();
-      initArena();
+      bindGamification();
+      initModule("DinoArena", moduleCtx);
+      initModule("DinoGames", moduleCtx);
       applyFilters();
-      runRadarScan(state.radar.lat, state.radar.lng, state.radar.label, false);
+      // Auto-boot Denver scan: NOT a user action → never stamps, counts, or badges.
+      runRadarScan(state.radar.lat, state.radar.lng, state.radar.label, false, false);
       renderDataLab();
-      nextSurvivalRound();
-      nextDetectiveRound();
+      syncProgressUi();
+      Progress.onChange(scheduleProgressSync);
       handleInitialDeepLink();
     } catch (err) {
       console.error("Failed to initialize Dino Atlas:", err);
@@ -107,6 +131,31 @@
       if (list) {
         list.innerHTML = `<div style="padding:1rem;color:#E11D48;font-weight:700;">Could not load atlas data. Please refresh or check console.</div>`;
       }
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Feature modules (arena.js / games.js) — isolated so one failure never
+  // takes down the map, encyclopedia or dossier.
+  // -------------------------------------------------------------------------
+  function initModule(globalName, ctx) {
+    const mod = window[globalName];
+    if (!mod || typeof mod.init !== "function") return;
+    try {
+      mod.init(ctx);
+    } catch (err) {
+      console.error(`Failed to initialize ${globalName}:`, err);
+    }
+  }
+
+  function callModule(globalName, method, ...args) {
+    const mod = window[globalName];
+    if (!mod || typeof mod[method] !== "function") return undefined;
+    try {
+      return mod[method](...args);
+    } catch (err) {
+      console.error(`${globalName}.${method} failed:`, err);
+      return undefined;
     }
   }
 
@@ -144,14 +193,24 @@
   // -------------------------------------------------------------------------
   // Prehistoric Backyard Radar Engine
   // -------------------------------------------------------------------------
-  function runRadarScan(lat, lng, label, shouldFly) {
+  /**
+   * @param {boolean} shouldFly   animate the camera to the target
+   * @param {boolean} isUserAction ONLY genuine user clicks / city picks / geolocation
+   *   log continent stamps, scan counts and Danger badges (never the auto-boot scan).
+   * @param {boolean} [keepQuest] keep the Formation Quest banner open (formation clicks)
+   */
+  function runRadarScan(lat, lng, label, shouldFly, isUserAction, keepQuest) {
     state.radar.lat = lat;
     state.radar.lng = lng;
     state.radar.label = label || `${lat.toFixed(1)}°, ${lng.toFixed(1)}°`;
+    if (!keepQuest) hideFormationQuest();
     if (shouldFly && state.map) {
       state.map.flyTo(lat, lng, 2.8);
     }
-    updateRadarReport();
+    const report = updateRadarReport();
+    if (isUserAction && report) {
+      Progress.recordScan({ lat, lng, label: state.radar.label, danger: report.danger });
+    }
   }
 
   function updateRadarReport() {
@@ -223,40 +282,58 @@
       .slice()
       .sort((a, b) => b.dino.dangerScore - a.dino.dangerScore)[0];
 
+    let tierText = "";
+    let forecastText = "";
     if (dangerIndex >= 85) {
-      tierBadge.textContent = "☠️ EXTREME DANGER";
+      tierText = "☠️ EXTREME DANGER";
       tierBadge.style.background = "#FFE4E6";
       tierBadge.style.color = "#E11D48";
       lifespanEl.className = "lifespan-banner";
+      forecastText = `~3–12 minutes in a T-shirt & sneakers! Top local menace: ${topKiller.dino.name} (${topKiller.dino.biteForceN.toLocaleString()} N bite).`;
       lifespanEl.innerHTML = `⏱️ <strong>Backyard Survival Forecast:</strong> ~3–12 minutes in a T-shirt &amp; sneakers! Top local menace: <strong>${esc(topKiller.dino.name)}</strong> (${topKiller.dino.biteForceN.toLocaleString()} N bite).`;
     } else if (dangerIndex >= 58) {
-      tierBadge.textContent = "⚠️ HIGH CAUTION";
+      tierText = "⚠️ HIGH CAUTION";
       tierBadge.style.background = "#FEF3C7";
       tierBadge.style.color = "#B45309";
       lifespanEl.className = "lifespan-banner warn";
+      forecastText = `You might last a few hours if you stay alert and steer clear of ${topKiller.dino.name}!`;
       lifespanEl.innerHTML = `⏱️ <strong>Backyard Survival Forecast:</strong> You might last a few hours if you stay alert and steer clear of <strong>${esc(topKiller.dino.name)}</strong>!`;
     } else {
-      tierBadge.textContent = "😎 SURVIVABLE-ISH";
+      tierText = "😎 SURVIVABLE-ISH";
       tierBadge.style.background = "#D1FAE5";
       tierBadge.style.color = "#047857";
       lifespanEl.className = "lifespan-banner safe";
+      forecastText = "Surprisingly decent odds for the Mesozoic! Watch out for wandering giants & ancient seas.";
       lifespanEl.innerHTML = `⏱️ <strong>Backyard Survival Forecast:</strong> Surprisingly decent odds for the Mesozoic! Watch out for wandering giants &amp; ancient seas.`;
     }
+    tierBadge.textContent = tierText;
+
+    state.lastRadar = {
+      label,
+      lat,
+      lng,
+      radiusKm,
+      danger: dangerIndex,
+      tier: tierText,
+      forecast: forecastText,
+      neighbors: withinRadius.length,
+      topMenace: topKiller ? topKiller.dino : null
+    };
 
     const listEl = document.getElementById("radar-dino-list");
     listEl.innerHTML = displayMatches
       .slice(0, 18)
       .map((m) => {
         const d = m.dino;
-        const dm = DIET_META[d.diet] || DIET_META.herbivore;
         const vm = VERDICT_META[d.verdict] || {};
+        const logged = Progress.isDiscovered(d.id);
         return `
-          <div class="radar-dino-row" data-dino-id="${esc(d.id)}" role="button" tabindex="0">
+          <div class="radar-dino-row${logged ? " logged" : ""}" data-dino-id="${esc(d.id)}" role="button" tabindex="0">
             <div class="radar-sil-box">
               ${getDinoArtImg(d.silhouette, d.name)}
             </div>
             <div class="radar-dino-info">
-              <div class="radar-dino-name">${esc(d.name)}</div>
+              <div class="radar-dino-name">${logged ? '<span class="radar-logged" title="Logged in your Field Dex">✓</span> ' : ""}${esc(d.name)}</div>
               <div class="radar-dino-meta">
                 <span style="color:${vm.color};font-weight:800;">${vm.badge || d.verdict}</span> · 🦷 ${d.biteForceN.toLocaleString()} N · ${esc(m.nearestLoc.formation)}
               </div>
@@ -283,19 +360,45 @@
         }
       });
     });
+    return state.lastRadar;
   }
 
   // -------------------------------------------------------------------------
-  // Trading-Card Encyclopedia
+  // Trading-Card Encyclopedia (+ Field Dex meter, status filter & stamps)
   // -------------------------------------------------------------------------
+  function renderDexMeter() {
+    const total = state.dinos.length || 125;
+    const found = Progress.discoveredCount();
+    const pct = Math.round((found / total) * 100);
+    const label = document.getElementById("dex-meter-label");
+    const mastered = document.getElementById("dex-meter-mastered");
+    const fill = document.getElementById("dex-meter-fill");
+    const track = document.getElementById("dex-meter-track");
+    if (label) label.textContent = `🦴 Field Dex: ${found} / ${total} (${pct}%)`;
+    if (mastered) mastered.textContent = `⭐ ${Progress.masteredCount()} Mastered`;
+    if (fill) fill.style.width = `${pct}%`;
+    if (track) {
+      track.setAttribute("aria-valuemax", String(total));
+      track.setAttribute("aria-valuenow", String(found));
+    }
+  }
+
   function renderEncyclopedia() {
     const grid = document.getElementById("ency-grid");
     const countLabel = document.getElementById("ency-count-label");
     if (!grid) return;
+    renderDexMeter();
 
     const cont = state.filters.continent;
+    const status = state.filters.status;
     const sortBy = state.filters.sort;
-    let list = state.filtered.filter((d) => cont === "all" || d.continent === cont);
+    let list = state.filtered.filter((d) => {
+      if (cont !== "all" && d.continent !== cont) return false;
+      if (status === "discovered") return Progress.isDiscovered(d.id);
+      if (status === "undiscovered") return !Progress.isDiscovered(d.id);
+      if (status === "mastered") return Progress.isMastered(d.id);
+      return true;
+    });
 
     const sorters = {
       danger: (a, b) => b.dangerScore - a.dangerScore || b.biteForceN - a.biteForceN,
@@ -314,7 +417,15 @@
     }
 
     if (list.length === 0) {
-      grid.innerHTML = `<div class="widget-box" style="grid-column:1/-1;text-align:center;padding:2rem;">No dinosaurs match your current filter combination. Try resetting Era or Diet!</div>`;
+      const msg =
+        status === "mastered"
+          ? "No mastered species yet! Open a dossier, run a jaw crush test AND hit 🏁 RACE to master a species."
+          : status === "discovered"
+          ? "Nothing logged with these filters yet — open any dossier (or play the Arcade) to log species in your Field Dex!"
+          : status === "undiscovered"
+          ? "🎉 Every species matching these filters is already logged in your Field Dex!"
+          : "No dinosaurs match your current filter combination. Try resetting Era or Diet!";
+      grid.innerHTML = `<div class="widget-box" style="grid-column:1/-1;text-align:center;padding:2rem;">${msg}</div>`;
       return;
     }
 
@@ -323,11 +434,19 @@
         const dm = DIET_META[d.diet] || DIET_META.herbivore;
         const vm = VERDICT_META[d.verdict] || {};
         const dangerBg = d.dangerScore >= 85 ? "#E11D48" : d.dangerScore >= 60 ? "#EA580C" : d.dangerScore >= 40 ? "#D97706" : "#059669";
+        const mastered = Progress.isMastered(d.id);
+        const logged = mastered || Progress.isDiscovered(d.id);
+        const stamp = mastered
+          ? '<span class="dex-stamp mastered" title="Logged, crush-tested and raced">⭐ MASTERED</span>'
+          : logged
+          ? '<span class="dex-stamp logged" title="Logged in your Field Dex">✓ LOGGED</span>'
+          : "";
         return `
-          <article class="dino-card" data-dino-id="${esc(d.id)}" role="button" tabindex="0">
+          <article class="dino-card${logged ? " is-logged" : ""}${mastered ? " is-mastered" : ""}" data-dino-id="${esc(d.id)}" role="button" tabindex="0" aria-label="${esc(d.name)}${mastered ? " (mastered)" : logged ? " (logged in Field Dex)" : ""}">
             <div class="dino-card-art">
               <span class="card-corner-badge">${dm.emoji} ${esc(d.era)} · ${d.maStart} Ma</span>
               <span class="card-danger-pill" style="background:${dangerBg};">💀 ${d.dangerScore}/100</span>
+              ${stamp}
               ${getDinoArtImg(d.silhouette, d.name)}
             </div>
             <div class="dino-card-body">
@@ -499,9 +618,28 @@
   }
   initMotionClips();
 
+  function masteryStripHtml(d) {
+    const logged = Progress.isDiscovered(d.id);
+    const st = Progress.getState();
+    const crushed = st.crushedDinos.includes(d.id);
+    const raced = st.racedDinos.includes(d.id);
+    const step = (done, label) => `<span class="mastery-step${done ? " done" : ""}">${done ? "✓" : "○"} ${label}</span>`;
+    return `
+      <span class="mastery-title">${logged && crushed && raced ? "⭐ MASTERED" : "⭐ Mastery"}</span>
+      ${step(logged, "Logged")}${step(crushed, "Crush test")}${step(raced, "100 m race")}
+    `;
+  }
+
+  function refreshMasteryStrip(d) {
+    const el = document.getElementById("dossier-mastery");
+    if (el) el.innerHTML = masteryStripHtml(d);
+  }
+
   function openDossier(d) {
     unmountClip(document.getElementById("encounter-clip"));
     if (state.map) state.map.setSelectedDino(d.id);
+    // Opening a dossier logs the species in the Field Dex (+XP, toast, badges).
+    Progress.discoverDino(d);
     const dm = DIET_META[d.diet] || DIET_META.herbivore;
     const vm = VERDICT_META[d.verdict] || {};
 
@@ -529,6 +667,7 @@
             <button type="button" class="btn-fun btn-crimson" id="btn-send-arena" style="padding:0.22rem 0.55rem;font-size:0.76rem;">⚔️ Send to VS Arena</button>
             <button type="button" class="btn-fun btn-amber" id="btn-share-dino" style="padding:0.22rem 0.55rem;font-size:0.76rem;">🔗 Share</button>
           </div>
+          <div class="dossier-mastery" id="dossier-mastery" aria-live="polite">${masteryStripHtml(d)}</div>
         </div>
         <div class="dossier-art-stage">
           ${getDinoArtImg(d.silhouette, d.name, { eager: true })}
@@ -708,10 +847,12 @@
         resEl.innerHTML = crushed
           ? `💥 <strong>CRUSHED!</strong> (${d.biteForceN.toLocaleString()} N ≥ ${item.reqN.toLocaleString()} N needed) — ${esc(item.win)}`
           : `🛡️ <strong>SURVIVES!</strong> (${d.biteForceN.toLocaleString()} N &lt; ${item.reqN.toLocaleString()} N needed) — ${esc(item.fail)}`;
+        Progress.recordCrush(d, item, crushed);
+        refreshMasteryStrip(d);
       });
     });
 
-    // 100m Race Simulator
+    // 100m Race Simulator (auto-plays once as a preview; only a click on RACE counts toward mastery)
     const runRace = () => {
       DinoSound.click();
       const maxSpd = Math.max(d.speedKmh, 44.7, 16);
@@ -735,7 +876,11 @@
         });
       });
     };
-    document.getElementById("btn-run-race").addEventListener("click", runRace);
+    document.getElementById("btn-run-race").addEventListener("click", () => {
+      runRace();
+      Progress.recordRace(d);
+      refreshMasteryStrip(d);
+    });
     setTimeout(runRace, 150);
 
     // Speak name
@@ -748,16 +893,14 @@
       closeDossier();
       switchView("map");
       state.map.flyTo(d.lat, d.lng, 3.6);
-      runRadarScan(d.lat, d.lng, d.locations[0].place, false);
+      runRadarScan(d.lat, d.lng, d.locations[0].place, false, false);
     });
 
-    // Send to VS Arena
+    // Send to VS Arena (red corner)
     document.getElementById("btn-send-arena").addEventListener("click", () => {
-      state.arenaA = d.id;
-      document.getElementById("arena-select-a").value = d.id;
       closeDossier();
       switchView("arena");
-      renderArena();
+      callModule("DinoArena", "setFighter", "a", d.id);
     });
 
     // Shareable deep link
@@ -783,199 +926,6 @@
     unmountClip(document.getElementById("encounter-clip"));
     document.getElementById("dossier-backdrop").classList.remove("open");
     updateUrlParam("dino", null);
-  }
-
-  // -------------------------------------------------------------------------
-  // Head-to-Head Dino VS Battle Arena
-  // -------------------------------------------------------------------------
-  const ARENA_PRESETS = [
-    { label: "🦖 T. rex vs Spinosaurus", a: "tyrannosaurus-rex", b: "spinosaurus-aegyptiacus" },
-    { label: "🦏 Triceratops vs Giganotosaurus", a: "triceratops-horridus", b: "giganotosaurus-carolinii" },
-    { label: "🛡️ Ankylosaurus vs Tarbosaurus", a: "ankylosaurus-magniventris", b: "tarbosaurus-bataar" },
-    { label: "⚡ Utahraptor vs Deinonychus", a: "utahraptor-ostrommaysi", b: "deinonychus-antirrhopus" },
-    { label: "🗡️ Stegosaurus vs Allosaurus", a: "stegosaurus-stenops", b: "allosaurus-fragilis" },
-    { label: "🐂 Carnotaurus vs Albertosaurus", a: "carnotaurus-sastrei", b: "albertosaurus-sarcophagus" },
-    { label: "🏔️ Argentinosaurus vs T. rex", a: "argentinosaurus-huinculensis", b: "tyrannosaurus-rex" },
-    { label: "✂️ Therizinosaurus vs Maip", a: "therizinosaurus-cheloniformis", b: "maip-macrothorax" }
-  ];
-
-  function initArena() {
-    const selA = document.getElementById("arena-select-a");
-    const selB = document.getElementById("arena-select-b");
-    const presetsEl = document.getElementById("arena-presets");
-
-    const sorted = state.dinos.slice().sort((a, b) => a.name.localeCompare(b.name));
-    const optsHtml = sorted
-      .map((d) => `<option value="${esc(d.id)}">${esc(d.name)} (${d.biteForceN.toLocaleString()} N · ${formatWeight(d.weightKg)})</option>`)
-      .join("");
-    selA.innerHTML = optsHtml;
-    selB.innerHTML = optsHtml;
-    selA.value = state.arenaA;
-    selB.value = state.arenaB;
-
-    selA.addEventListener("change", () => {
-      state.arenaA = selA.value;
-      DinoSound.click();
-      renderArena();
-    });
-    selB.addEventListener("change", () => {
-      state.arenaB = selB.value;
-      DinoSound.click();
-      renderArena();
-    });
-
-    for (const p of ARENA_PRESETS) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "city-chip";
-      btn.textContent = p.label;
-      btn.addEventListener("click", () => {
-        state.arenaA = p.a;
-        state.arenaB = p.b;
-        selA.value = p.a;
-        selB.value = p.b;
-        DinoSound.click();
-        renderArena();
-      });
-      presetsEl.appendChild(btn);
-    }
-
-    document.getElementById("btn-arena-random").addEventListener("click", () => {
-      const i = Math.floor(Math.random() * state.dinos.length);
-      let j = Math.floor(Math.random() * state.dinos.length);
-      if (j === i) j = (i + 1) % state.dinos.length;
-      state.arenaA = state.dinos[i].id;
-      state.arenaB = state.dinos[j].id;
-      selA.value = state.arenaA;
-      selB.value = state.arenaB;
-      DinoSound.victory();
-      renderArena();
-    });
-
-    renderArena();
-  }
-
-  function renderArena() {
-    const a = state.dinos.find((x) => x.id === state.arenaA) || state.dinos[0];
-    const b = state.dinos.find((x) => x.id === state.arenaB) || state.dinos[1];
-
-    // True relative height visual stage
-    const maxH = Math.max(a.heightM, b.heightM, 2);
-    const hA = Math.max(36, Math.round((a.heightM / maxH) * 155));
-    const hB = Math.max(36, Math.round((b.heightM / maxH) * 155));
-
-    document.getElementById("arena-stage").innerHTML = `
-      <div class="arena-fighter-visual">
-        <div class="arena-portrait-frame" style="border-color:#E11D48;">
-          ${getDinoArtImg(a.silhouette, a.name, { eager: true })}
-        </div>
-        <span class="weapon-chip" style="background:#FFE4E6;">🔴 ${esc(a.name)} (${a.lengthM}m · ${formatWeight(a.weightKg)})</span>
-      </div>
-      <div class="arena-fighter-visual">
-        <div class="arena-portrait-frame" style="border-color:#0284C7;">
-          ${getDinoArtImg(b.silhouette, b.name, { eager: true, flip: true })}
-        </div>
-        <span class="weapon-chip" style="background:#E0F2FE;">🔵 ${esc(b.name)} (${b.lengthM}m · ${formatWeight(b.weightKg)})</span>
-      </div>
-    `;
-
-    // Dual Comparison Bars
-    const rows = [
-      { label: "🦷 Bite Force", va: a.biteForceN, vb: b.biteForceN, fmt: (v) => `${v.toLocaleString()} N` },
-      { label: "⚖️ Body Mass", va: a.weightKg, vb: b.weightKg, fmt: formatWeight },
-      { label: "📏 Length", va: a.lengthM, vb: b.lengthM, fmt: (v) => `${v} m` },
-      { label: "⚡ Top Speed", va: a.speedKmh, vb: b.speedKmh, fmt: (v) => `${v} km/h` },
-      { label: "🧠 Dino IQ", va: a.brainScore, vb: b.brainScore, fmt: (v) => `${v}/10` },
-      { label: "💀 Danger Rating", va: a.dangerScore, vb: b.dangerScore, fmt: (v) => `${v}/100` }
-    ];
-
-    document.getElementById("arena-stat-bars").innerHTML = rows
-      .map((r) => {
-        const mx = Math.max(r.va, r.vb, 1);
-        const pA = Math.max(6, Math.round((r.va / mx) * 100));
-        const pB = Math.max(6, Math.round((r.vb / mx) * 100));
-        return `
-          <div class="cmp-row">
-            <div class="cmp-labels">
-              <span style="color:var(--crimson);">${r.fmt(r.va)}</span>
-              <span>${r.label}</span>
-              <span style="color:var(--sky);">${r.fmt(r.vb)}</span>
-            </div>
-            <div class="cmp-dual-track">
-              <div class="cmp-half left"><div class="cmp-bar-a" style="width:${pA}%"></div></div>
-              <div class="cmp-half"><div class="cmp-bar-b" style="width:${pB}%"></div></div>
-            </div>
-          </div>
-        `;
-      })
-      .join("");
-
-    // Transparent Biomechanical Combat Power Score
-    const combatScore = (d) => {
-      const massTerm = Math.log10(d.weightKg + 1) * 18;
-      const biteTerm = Math.log10(d.biteForceN + 1) * 14;
-      const speedTerm = d.speedKmh * 0.32;
-      const armorBonus = ["ankylosaur", "ceratopsian", "stegosaur"].includes(d.silhouette) ? 14 : 0;
-      const predBonus = d.diet === "carnivore" ? 12 : d.diet === "piscivore" ? 7 : 0;
-      return massTerm + biteTerm + speedTerm + armorBonus + predBonus;
-    };
-
-    const scoreA = combatScore(a);
-    const scoreB = combatScore(b);
-    const total = scoreA + scoreB;
-    const oddsA = Math.round((scoreA / total) * 100);
-    const oddsB = 100 - oddsA;
-    const winner = scoreA >= scoreB ? a : b;
-    const loser = scoreA >= scoreB ? b : a;
-    const diff = Math.abs(scoreA - scoreB);
-
-    const sameEra = Math.max(a.maEnd, b.maEnd) <= Math.min(a.maStart, b.maStart);
-    const sameContinent = a.continent === b.continent;
-    const realLifeNote =
-      sameEra && sameContinent
-        ? `✅ <strong>Real-life neighbors!</strong> Both lived in ${esc(a.continent)} around ${Math.round((Math.max(a.maEnd, b.maEnd) + Math.min(a.maStart, b.maStart)) / 2)} Ma—this brawl could genuinely have happened!`
-        : `🕰️ <strong>Time-Machine Fantasy Brawl!</strong> In reality they were separated by ${
-            sameContinent ? "millions of years" : `${esc(a.continent)} vs ${esc(b.continent)} and deep time`
-          }.`;
-
-    let reason = "";
-    if (winner.weightKg > loser.weightKg * 2.5) {
-      reason = `<strong>Weight-class knockout:</strong> At ${formatWeight(winner.weightKg)}, ${winner.name} outweighs ${loser.name} (${formatWeight(loser.weightKg)}) by ${(winner.weightKg / loser.weightKg).toFixed(1)}×!`;
-    } else if (winner.biteForceN > loser.biteForceN * 1.8) {
-      reason = `<strong>Jaw dominance:</strong> ${winner.name}'s ${winner.biteForceN.toLocaleString()} N bite overwhelms ${loser.name} (${loser.biteForceN.toLocaleString()} N) in a close-quarters clash.`;
-    } else if (["ankylosaur", "ceratopsian", "stegosaur"].includes(winner.silhouette)) {
-      reason = `<strong>Heavy armor &amp; defensive weaponry:</strong> ${winner.name}'s ${winner.weapons[0].toLowerCase()} makes closing in dangerously punishing for ${loser.name}.`;
-    } else {
-      reason = `<strong>Edge in reach &amp; agility:</strong> ${winner.name} combines ${winner.lengthM} m reach with ${winner.speedKmh} km/h mobility and ${winner.weapons[0].toLowerCase()}.`;
-    }
-
-    document.getElementById("arena-verdict-box").innerHTML = `
-      <div style="font-family:var(--font-mono);font-size:0.74rem;font-weight:800;color:#92400E;text-transform:uppercase;">🏆 Biomechanical Matchup Forecast</div>
-      <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;line-height:1.15;">
-        ${diff < 4 ? "🤝 TOO CLOSE TO CALL! Edge to " : "🏆 Favored Winner: "}${esc(winner.name)}
-      </div>
-      <div style="display:flex;gap:0.5rem;font-family:var(--font-mono);font-size:0.8rem;font-weight:800;">
-        <span style="color:var(--crimson);">🔴 ${esc(a.name.split(" ")[0])}: ${oddsA}%</span>
-        <span>·</span>
-        <span style="color:var(--sky);">🔵 ${esc(b.name.split(" ")[0])}: ${oddsB}%</span>
-      </div>
-      <p style="margin:0;font-size:0.88rem;">${reason}</p>
-      <div style="font-size:0.81rem;background:rgba(255,253,247,0.8);border:1.5px solid var(--ink);border-radius:8px;padding:0.5rem 0.65rem;">
-        ${realLifeNote}
-      </div>
-      <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.25rem;">
-        <button type="button" class="btn-fun" id="arena-open-a" style="font-size:0.78rem;padding:0.3rem 0.65rem;">Inspect ${esc(a.name.split(" ")[0])}</button>
-        <button type="button" class="btn-fun" id="arena-open-b" style="font-size:0.78rem;padding:0.3rem 0.65rem;">Inspect ${esc(b.name.split(" ")[0])}</button>
-        <button type="button" class="btn-fun btn-amber" id="arena-share-vs" style="font-size:0.78rem;padding:0.3rem 0.65rem;">🔗 Copy Battle Link</button>
-      </div>
-    `;
-
-    document.getElementById("arena-open-a").addEventListener("click", () => openDossier(a));
-    document.getElementById("arena-open-b").addEventListener("click", () => openDossier(b));
-    document.getElementById("arena-share-vs").addEventListener("click", (e) => {
-      const url = `${window.location.origin}${window.location.pathname}?vs=${encodeURIComponent(a.id)},${encodeURIComponent(b.id)}`;
-      copyShareUrl(url, e.currentTarget);
-    });
   }
 
   // -------------------------------------------------------------------------
@@ -1137,231 +1087,18 @@
   }
 
   // -------------------------------------------------------------------------
-  // Mini-Game 1: Survive the Encounter! (Biomechanics Tactics)
-  // -------------------------------------------------------------------------
-  const SURVIVAL_SCENARIOS = [
-    {
-      dinoId: "tyrannosaurus-rex",
-      setting: "A 12.3-meter Tyrannosaurus rex steps out from behind a suburban grocery store 40 meters away!",
-      choices: [
-        { text: "🧊 Freeze completely still—its vision is based on movement!", ok: false, why: "MYTH BUSTED! Real T. rex had binocular vision sharper than an eagle's and massive olfactory bulbs. Standing still just makes you a convenient stationary snack!" },
-        { text: "🏢 Sprint into the narrow reinforced concrete stairwell of the parking garage!", ok: true, why: "SMART MOVE! T. rex topped out around ~27 km/h and weighed ~8.8 tons—it physically cannot squeeze inside tight concrete doorways or staircases." },
-        { text: "🚗 Hide inside a compact hatchback car!", ok: false, why: "BAD IDEA! With 57,000 N of bone-crushing bite force, a compact car roof crushes like a soda can!" },
-        { text: "🏊 Jump into a small park pond!", ok: false, why: "NOPE! T. rex had giant powerful legs and could easily wade into shallow water to scoop you out." }
-      ]
-    },
-    {
-      dinoId: "carnotaurus-sastrei",
-      setting: "A horned Carnotaurus locks onto you across an open park field!",
-      choices: [
-        { text: "🏃 Sprint in a straight line as fast as you can!", ok: false, why: "CAUGHT! Carnotaurus's giant tail muscles powered ~50 km/h straight-line dragster sprints—faster than Usain Bolt!" },
-        { text: "🔀 Zig-zag sharply around tight trees and concrete bollards!", ok: true, why: "SURVIVED! Carnotaurus's stiff sprint-tail gave it a sluggish turning radius—sharp 90° cuts and tight obstacles are your best defense!" },
-        { text: "🥊 Try to wrestle its tiny arms!", ok: false, why: "Its arms were useless nubs—which is why it immediately chomped you with its rapid-snap bull-horned skull!" },
-        { text: "🧍 Stare it down motionless!", ok: false, why: "Forward-facing eyes locked right onto you. Standing still gets you flattened at 50 km/h!" }
-      ]
-    },
-    {
-      dinoId: "spinosaurus-aegyptiacus",
-      setting: "A 15-meter sail-backed Spinosaurus rises out of a misty river 30 meters away!",
-      choices: [
-        { text: "🚣 Dive into the river and swim to the opposite bank!", ok: false, why: "FATAL MISTAKE! With a giant eel-like paddle tail, dense diver bones, and pressure-sensing croc snout, water is its home turf!" },
-        { text: "⛰️ Sprint UPHILL and far inland away from the shoreline!", ok: true, why: "GENIUS! Spinosaurus had relatively short hind legs built for wading and swimming—running uphill onto dry rugged terrain leaves it struggling!" },
-        { text: "🎣 Toss your fishing rod and stand on the dock!", ok: false, why: "A 15-meter river monster with giant hooked fishing claws can swipe right across that dock." },
-        { text: "📸 Walk closer to measure its 2-meter back sail!", ok: false, why: "12,500 N crocodile jaws say 'no close-up photos today!'" }
-      ]
-    },
-    {
-      dinoId: "stegosaurus-stenops",
-      setting: "You accidentally hike up behind a 5-ton Stegosaurus munching ferns!",
-      choices: [
-        { text: "📸 Sneak right behind its tail for a dramatic rear photo!", ok: false, why: "SKEWERED! Its four 90 cm 'thagomizer' tail spikes swung at 50+ km/h and literally punched holes through Allosaurus hip bones!" },
-        { text: "🏃 Jog calmly 25 meters away to its side and give it space!", ok: true, why: "SAFE! Stegosaurus was a plant-eater with a weaker bite than a human (~250 N) and a top speed of ~16 km/h—just stay out of tail range!" },
-        { text: "🪵 Poke its back plates with a hiking stick!", ok: false, why: "Bad idea—you just turned a chill fern-muncher into a spinning 5-ton medieval mace!" },
-        { text: "📢 Blast an airhorn right behind its hips!", ok: false, why: "Startling a 5-ton spiked herbivore from behind triggers a lightning defensive tail whip!" }
-      ]
-    },
-    {
-      dinoId: "ankylosaurus-magniventris",
-      setting: "A 6-ton Ankylosaurus blocks your suburban bike path!",
-      choices: [
-        { text: "🚲 Ride fast right past its rear tail club!", ok: false, why: "SHINS SHATTERED! Biomechanics show its 40+ kg bone tail club delivered >10,000 N—easily snapping legs and bike frames!" },
-        { text: "🚶 Lightly jog 15 meters around its front/side—it maxes out at 10 km/h!", ok: true, why: "EASY ESCAPE! Ankylosaurus topped out at a brisk human walk (10 km/h) and only eats ferns. Just respect the tail-swing arc!" },
-        { text: "🪨 Throw pebbles at its eyelids!", ok: false, why: "Fun fact: Ankylosaurus literally had BONY ARMOR PLATES IN ITS EYELIDS! All you did was make it grumpy!" },
-        { text: "🧗 Try to hop on its armored back for a ride!", ok: false, why: "You slid off its spiked osteoderms directly into range of the living wrecking ball!" }
-      ]
-    },
-    {
-      dinoId: "velociraptor-mongoliensis",
-      setting: "A real-life feathered Velociraptor leaps out from behind a desert cactus!",
-      choices: [
-        { text: "😱 Assume it's 2 meters tall and can unlock your SUV doors!", ok: false, why: "Hollywood tricked you! Real Velociraptor was only turkey-sized (~18 kg) and definitely wasn't opening car doors—though freezing still lets it slash your calves!" },
-        { text: "🎒 Shield your legs with your backpack, make loud noise, and kick firmly if it leaps!", ok: true, why: "SURVIVED! Real Velociraptor weighed ~18 kg (like a big wild turkey)—its 6.5 cm sickle claws are dangerous to bare legs, yet a prepared adult defending their shins can fend off a solitary one!" },
-        { text: "🏃 Turn your back and run across open dunes!", ok: false, why: "At 40 km/h it easily catches your heels from behind!" },
-        { text: "🐾 Reach down to pet the fluffy desert turkey!", ok: false, why: "650 N nip + razor toe-claws = instant ER trip!" }
-      ]
-    },
-    {
-      dinoId: "argentinosaurus-huinculensis",
-      setting: "A 75-ton Argentinosaurus strolls straight down Main Street!",
-      choices: [
-        { text: "🚶 Calmly step 40 meters to the side and watch in awe!", ok: true, why: "100% SAFE! At 75 tons it topped out at a gentle 8 km/h walk and only cared about treetops. Just never stand underneath its descending feet!" },
-        { text: "🚗 Race underneath its belly in a convertible!", ok: false, why: "One 15-ton footstep flattens your car without the titan even noticing a speed bump!" },
-        { text: "🏃 Sprint frantically for 5 kilometers in panic!", ok: false, why: "Total cardio overkill—it walks slower than a light jog and has zero interest in chasing you!" },
-        { text: "🌳 Climb the exact pine tree it's currently munching!", ok: false, why: "Congrats, you just volunteered to be accidentally swallowed as extra crunch on its salad!" }
-      ]
-    },
-    {
-      dinoId: "compsognathus-longipes",
-      setting: "A single Compsognathus darts out from behind a European garden hedge!",
-      choices: [
-        { text: "🥾 Clap loudly and stomp your hiking boots!", ok: true, why: "EASY WIN! Real Compsognathus weighed just 3 kg (Chihuahua-sized!) and had ZERO venom—it bolts away at 60 km/h the second you stomp!" },
-        { text: "💉 Panic about its deadly neurotoxin venom!", ok: false, why: "Pure movie fiction! There is zero fossil evidence of venom in Compsognathus." },
-        { text: "🏃 Try to chase and catch it bare-handed!", ok: false, why: "It sprints ~60 km/h—faster than Usain Bolt—and you'll face-plant into the hedge while it laughs!" },
-        { text: "📞 Call in a military tank battalion!", ok: false, why: "A little excessive for a 3-kilogram lizard-eating chicken!" }
-      ]
-    }
-  ];
-
-  function nextSurvivalRound() {
-    const g = state.survGame;
-    const pool = SURVIVAL_SCENARIOS.filter((s) => !g.current || s.dinoId !== g.current.dinoId);
-    const sc = pool[Math.floor(Math.random() * pool.length)];
-    const dino = state.dinos.find((d) => d.id === sc.dinoId) || state.dinos[0];
-    g.current = sc;
-    g.answered = false;
-
-    const dm = DIET_META[dino.diet];
-    document.getElementById("surv-prompt").innerHTML = `
-      ${getDinoArtImg(dino.silhouette, dino.name)}
-      <div>
-        <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:800;color:${dm.color};">${esc(dino.name)} · 💀 Danger ${dino.dangerScore}/100</div>
-        <div style="font-weight:800;font-size:0.95rem;margin-top:0.15rem;">${esc(sc.setting)}</div>
-      </div>
-    `;
-
-    const shuffled = sc.choices.slice().sort(() => Math.random() - 0.5);
-    const choicesEl = document.getElementById("surv-choices");
-    choicesEl.innerHTML = shuffled
-      .map((c, idx) => `<button type="button" class="choice-btn" data-idx="${idx}">${esc(c.text)}</button>`)
-      .join("");
-
-    const fb = document.getElementById("surv-feedback");
-    fb.className = "game-feedback";
-    fb.innerHTML = "";
-
-    choicesEl.querySelectorAll(".choice-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (g.answered) return;
-        g.answered = true;
-        g.total++;
-        const choice = shuffled[Number(btn.getAttribute("data-idx"))];
-        choicesEl.querySelectorAll(".choice-btn").forEach((b, i) => {
-          b.disabled = true;
-          if (shuffled[i].ok) b.classList.add("correct");
-        });
-        if (choice.ok) {
-          g.wins++;
-          g.streak++;
-          DinoSound.victory();
-          fb.className = "game-feedback visible win";
-          fb.innerHTML = `✅ <strong>YOU SURVIVED!</strong> ${esc(choice.why)}`;
-        } else {
-          g.streak = 0;
-          btn.classList.add("wrong");
-          DinoSound.crunch(true);
-          fb.className = "game-feedback visible lose";
-          fb.innerHTML = `☠️ <strong>MESOZOIC DOOM!</strong> ${esc(choice.why)}`;
-        }
-        document.getElementById("surv-streak").textContent = `🔥 Streak: ${g.streak}`;
-        document.getElementById("surv-score-meta").textContent = `Survived: ${g.wins} / ${g.total}`;
-      });
-    });
-  }
-
-  // -------------------------------------------------------------------------
-  // Mini-Game 2: Mystery Fossil Detective
-  // -------------------------------------------------------------------------
-  function getRankTitle(pts) {
-    if (pts >= 80) return `👑 Mesozoic Legend (${pts} pts)`;
-    if (pts >= 50) return `🏛️ Museum Director (${pts} pts)`;
-    if (pts >= 25) return `⛏️ Lead Paleontologist (${pts} pts)`;
-    if (pts >= 10) return `🦴 Fossil Hunter (${pts} pts)`;
-    return `🧭 Field Intern (${pts} pts)`;
-  }
-
-  function nextDetectiveRound() {
-    const g = state.detGame;
-    const answer = state.dinos[Math.floor(Math.random() * state.dinos.length)];
-    const distractors = state.dinos
-      .filter((d) => d.id !== answer.id)
-      .sort(() => Math.random() - 0.5)
-      .slice(0, 3);
-    const options = [answer, ...distractors].sort(() => Math.random() - 0.5);
-
-    g.current = { answer, options };
-    g.clueLevel = 1;
-    g.answered = false;
-
-    renderDetectiveClues();
-
-    const choicesEl = document.getElementById("det-choices");
-    choicesEl.innerHTML = options
-      .map((o) => `<button type="button" class="choice-btn" data-id="${esc(o.id)}">${esc(o.name)}<br><span style="font-size:0.74rem;color:var(--muted);">${esc(o.country)}</span></button>`)
-      .join("");
-
-    const fb = document.getElementById("det-feedback");
-    fb.className = "game-feedback";
-    fb.innerHTML = "";
-
-    choicesEl.querySelectorAll(".choice-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (g.answered) return;
-        g.answered = true;
-        const pickedId = btn.getAttribute("data-id");
-        choicesEl.querySelectorAll(".choice-btn").forEach((b) => {
-          b.disabled = true;
-          if (b.getAttribute("data-id") === answer.id) b.classList.add("correct");
-        });
-        if (pickedId === answer.id) {
-          const ptsEarned = g.clueLevel === 1 ? 15 : g.clueLevel === 2 ? 10 : 5;
-          g.score += ptsEarned;
-          DinoSound.victory();
-          fb.className = "game-feedback visible win";
-          fb.innerHTML = `🎉 <strong>NAILED IT (+${ptsEarned} pts)!</strong> It's <strong>${esc(answer.name)}</strong> ("${esc(answer.nickname)}")!`;
-        } else {
-          btn.classList.add("wrong");
-          DinoSound.crunch(true);
-          fb.className = "game-feedback visible lose";
-          fb.innerHTML = `🦴 <strong>Fossil Mismatch!</strong> That specimen was <strong>${esc(answer.name)}</strong> ("${esc(answer.nickname)}") from ${esc(answer.region)}.`;
-        }
-        document.getElementById("det-rank").textContent = getRankTitle(g.score);
-      });
-    });
-  }
-
-  function renderDetectiveClues() {
-    const g = state.detGame;
-    const d = g.current.answer;
-    const genus = d.name.split(" ")[0];
-    const stem = genus.length >= 7 ? genus.slice(0, Math.max(5, genus.length - 3)) : genus;
-    const safeRegex = new RegExp(stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[a-z]*", "gi");
-    const rawFact = d.weirdFacts[0].replace(safeRegex, "[REDACTED]");
-    const clue1 = `<strong>Clue #1 (Field Fact):</strong> ${esc(rawFact)}`;
-    const clue2 = `<strong>Clue #2 (Biomechanics):</strong> ${DIET_META[d.diet].emoji} ${DIET_META[d.diet].label} · ${d.lengthM} m long · ${formatWeight(d.weightKg)} · 🦷 ${d.biteForceN.toLocaleString()} N bite · 💀 Danger ${d.dangerScore}/100`;
-    const clue3 = `<strong>Clue #3 (Dig Site):</strong> ${esc(d.period)} (${d.maStart}–${d.maEnd} Ma) · Excavated in <strong>${esc(d.region)}</strong> (${esc(d.formations[0])})`;
-
-    let html = `<div style="font-size:0.88rem;display:flex;flex-direction:column;gap:0.45rem;"><div>${clue1}</div>`;
-    if (g.clueLevel >= 2) html += `<div>${clue2}</div>`;
-    if (g.clueLevel >= 3) html += `<div>${clue3}</div>`;
-    html += `</div>`;
-    document.getElementById("det-clues").innerHTML = html;
-  }
-
-  // -------------------------------------------------------------------------
   // Time-Machine Controls
   // -------------------------------------------------------------------------
-  function setTimeMachine(ma) {
+  /**
+   * @param {number|null} ma  time-machine cursor (null = all eras)
+   * @param {boolean} [isUserAction] user scrubbing / playback / Chicxulub jump → logs era stamps
+   */
+  function setTimeMachine(ma, isUserAction) {
     state.filters.timeMa = ma;
+    if (isUserAction && ma !== null) {
+      Progress.recordEra(ma > 201 ? "Triassic" : ma > 145 ? "Jurassic" : "Cretaceous");
+      if (ma <= 67) Progress.recordEra("Chicxulub");
+    }
     const maBadge = document.getElementById("tm-ma-label");
     const eraLbl = document.getElementById("tm-era-label");
     const climLbl = document.getElementById("tm-climate-label");
@@ -1410,31 +1147,47 @@
     let cur = state.filters.timeMa !== null && state.filters.timeMa > 67 ? state.filters.timeMa : 233;
     btn.textContent = "⏸ Pause";
     slider.value = String(cur);
-    setTimeMachine(cur);
+    setTimeMachine(cur, true);
 
     state.timePlayTimer = setInterval(() => {
       cur -= 3;
       if (cur <= 66) {
         cur = 66;
         slider.value = "66";
-        setTimeMachine(66);
+        setTimeMachine(66, true);
         clearInterval(state.timePlayTimer);
         state.timePlayTimer = null;
         btn.textContent = "▶ Replay Time-Lapse";
         return;
       }
       slider.value = String(cur);
-      setTimeMachine(cur);
+      setTimeMachine(cur, true);
     }, 320);
+  }
+
+  /** Stop playback and jump the Time Machine (used by the Chicxulub formation tag). */
+  function jumpTimeMachine(ma) {
+    if (state.timePlayTimer) {
+      clearInterval(state.timePlayTimer);
+      state.timePlayTimer = null;
+      document.getElementById("btn-tm-play").textContent = "▶ Play Time-Lapse";
+    }
+    const slider = document.getElementById("tm-slider");
+    if (slider) slider.value = String(ma);
+    setTimeMachine(ma, true);
   }
 
   // -------------------------------------------------------------------------
   // UI Wiring: Navigation, Search, Filters, City Shortcuts, Geolocation
   // -------------------------------------------------------------------------
   function switchView(viewName) {
+    if (!VIEWS.includes(viewName)) return;
+    const prev = state.view;
     state.view = viewName;
     document.querySelectorAll(".mode-tab").forEach((t) => {
-      t.classList.toggle("active", t.getAttribute("data-view") === viewName);
+      const on = t.getAttribute("data-view") === viewName;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-current", on ? "page" : "false");
     });
     document.querySelectorAll(".atlas-view").forEach((v) => {
       v.classList.toggle("active", v.id === `view-${viewName}`);
@@ -1443,6 +1196,14 @@
     if (sharedControls) {
       sharedControls.style.display = viewName === "map" || viewName === "encyclopedia" ? "" : "none";
     }
+    // Shareable URL state: ?tab= reflects the active view; mode params are dropped when leaving.
+    updateUrlParam("tab", viewName === "map" ? null : viewName);
+    if (prev !== viewName) {
+      if (prev === "games") updateUrlParam("game", null);
+      if (prev === "arena") updateUrlParam("vs", null);
+    }
+    callModule("DinoArena", "setTabVisible", viewName === "arena");
+    callModule("DinoGames", "setTabVisible", viewName === "games");
   }
 
   function buildCityShortcuts() {
@@ -1456,7 +1217,7 @@
       btn.addEventListener("click", () => {
         DinoSound.radar();
         switchView("map");
-        runRadarScan(c.lat, c.lng, `${c.name}, ${c.country}`, true);
+        runRadarScan(c.lat, c.lng, `${c.name}, ${c.country}`, true, true);
       });
       container.appendChild(btn);
     }
@@ -1479,13 +1240,16 @@
       if (DinoSound.enabled) DinoSound.click();
     });
 
-    // Surprise Dino Button
+    // Surprise Dino Button — while the Field Dex is incomplete, 80% of rolls
+    // favor an undiscovered species so every click feels rewarding.
     document.getElementById("btn-surprise").addEventListener("click", () => {
-      const d = state.dinos[Math.floor(Math.random() * state.dinos.length)];
+      const unseen = state.dinos.filter((x) => !Progress.isDiscovered(x.id));
+      const pool = unseen.length && Math.random() < 0.8 ? unseen : state.dinos;
+      const d = pool[Math.floor(Math.random() * pool.length)];
       DinoSound.victory();
       if (state.view === "map" && state.map) {
         state.map.flyTo(d.lat, d.lng, 3.2);
-        runRadarScan(d.lat, d.lng, d.locations[0].place, false);
+        runRadarScan(d.lat, d.lng, d.locations[0].place, false, false);
       }
       openDossier(d);
     });
@@ -1503,7 +1267,7 @@
         (pos) => {
           btn.textContent = "📍 Scan My Location";
           DinoSound.radar();
-          runRadarScan(pos.coords.latitude, pos.coords.longitude, "Your Exact Backyard!", true);
+          runRadarScan(pos.coords.latitude, pos.coords.longitude, "Your Exact Backyard!", true, true);
         },
         () => {
           btn.textContent = "📍 Scan My Location";
@@ -1580,6 +1344,7 @@
               Number(el.getAttribute("data-lat")),
               Number(el.getAttribute("data-lng")),
               el.getAttribute("data-label"),
+              true,
               true
             );
           } else if (type === "dino") {
@@ -1690,7 +1455,7 @@
         state.timePlayTimer = null;
         document.getElementById("btn-tm-play").textContent = "▶ Play Time-Lapse";
       }
-      setTimeMachine(Number(tmSlider.value));
+      setTimeMachine(Number(tmSlider.value), true);
     });
     document.getElementById("btn-tm-play").addEventListener("click", toggleTimeLapse);
     document.getElementById("btn-tm-all").addEventListener("click", () => {
@@ -1723,21 +1488,11 @@
       renderEncyclopedia();
     });
 
-    // Mini-Game Buttons
-    document.getElementById("btn-surv-next").addEventListener("click", () => {
+    // Encyclopedia Field Dex status filter
+    document.getElementById("ency-status").addEventListener("change", (e) => {
+      state.filters.status = e.target.value;
       DinoSound.click();
-      nextSurvivalRound();
-    });
-    document.getElementById("btn-det-hint").addEventListener("click", () => {
-      if (state.detGame.clueLevel < 3) {
-        state.detGame.clueLevel++;
-        DinoSound.click();
-        renderDetectiveClues();
-      }
-    });
-    document.getElementById("btn-det-next").addEventListener("click", () => {
-      DinoSound.click();
-      nextDetectiveRound();
+      renderEncyclopedia();
     });
 
     // Dossier Close Controls
@@ -1746,12 +1501,217 @@
       if (e.target.id === "dossier-backdrop") closeDossier();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeDossier();
+      if (e.key === "Escape" && !Progress.isPassportOpen()) closeDossier();
     });
   }
 
   // -------------------------------------------------------------------------
-  // Deep-Linking & Share URL Helpers (?dino=, ?city=, ?vs=, ?tab=)
+  // Gamification wiring: Hunt Mode, Backyard share card, progress sync
+  // -------------------------------------------------------------------------
+  function bindGamification() {
+    // 🔍 Hunt Mode: undiscovered species become amber "?" pins.
+    const btnHunt = document.getElementById("btn-hunt");
+    if (btnHunt) {
+      btnHunt.addEventListener("click", () => {
+        state.huntMode = !state.huntMode;
+        btnHunt.classList.toggle("active", state.huntMode);
+        btnHunt.setAttribute("aria-pressed", String(state.huntMode));
+        btnHunt.textContent = state.huntMode ? "🔍 Hunt Mode: ON" : "🔍 Hunt Mode";
+        DinoSound.click();
+        if (state.map) state.map.setHuntMode(state.huntMode);
+        if (state.huntMode) {
+          const left = state.dinos.length - Progress.discoveredCount();
+          Progress.toast({
+            icon: "🔍",
+            title: "Hunt Mode on",
+            body: left > 0 ? `${left} uncharted specimens hide behind amber ? pins — click one to investigate!` : "Every species is already logged — the whole Earth is charted!",
+            tone: "info"
+          });
+        }
+      });
+    }
+
+    // 🪪 Backyard Report: punchy shareable text summary.
+    const btnShare = document.getElementById("btn-share-backyard");
+    if (btnShare) {
+      btnShare.addEventListener("click", (e) => {
+        const r = state.lastRadar;
+        if (!r) return;
+        const skull = r.danger >= 85 ? " ☠️" : r.danger >= 58 ? " ⚠️" : " 😎";
+        const menace = r.topMenace ? ` | Top Menace: ${r.topMenace.name} (${r.topMenace.biteForceN.toLocaleString()} N)` : "";
+        const txt = `🦖 DINO ATLAS Backyard Scan — ${r.label}: Danger ${r.danger}/100${skull}${menace} | ${r.neighbors} Mesozoic neighbor${r.neighbors === 1 ? "" : "s"} within ${r.radiusKm.toLocaleString()} km\n${backyardShareUrl()}`;
+        Progress.copyText(txt, e.currentTarget);
+      });
+    }
+
+    // 🖼️ Backyard Survival Certificate PNG (client-side <canvas>, zero deps).
+    const btnSave = document.getElementById("btn-save-backyard");
+    if (btnSave) {
+      btnSave.addEventListener("click", async () => {
+        const r = state.lastRadar;
+        if (!r) return;
+        const orig = btnSave.textContent;
+        btnSave.disabled = true;
+        btnSave.textContent = "🖨️ Rendering…";
+        try {
+          const canvas = await Progress.renderBackyardCard(r);
+          const slug = String(r.label).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "backyard";
+          Progress.downloadCanvas(canvas, `dino-atlas-backyard-${slug}.png`);
+          DinoSound.stamp();
+          btnSave.textContent = "✅ Card saved!";
+        } catch (err) {
+          console.error("Backyard card render failed:", err);
+          btnSave.textContent = "⚠️ Render failed";
+        }
+        setTimeout(() => {
+          btnSave.disabled = false;
+          btnSave.textContent = orig;
+        }, 1800);
+      });
+    }
+  }
+
+  /** Deep link back to the scanned spot (city slug when it matches a known city). */
+  function backyardShareUrl() {
+    const base = `${window.location.origin}${window.location.pathname}`;
+    const r = state.lastRadar;
+    const city = r && state.cities.find((c) => `${c.name}, ${c.country}` === r.label);
+    return city && city.slug ? `${base}?city=${encodeURIComponent(city.slug)}` : base;
+  }
+
+  function utcDateKey() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  let progressSyncQueued = false;
+  function scheduleProgressSync() {
+    if (progressSyncQueued) return;
+    progressSyncQueued = true;
+    requestAnimationFrame(() => {
+      progressSyncQueued = false;
+      syncProgressUi();
+    });
+  }
+
+  /** Re-skin every progress-aware surface after any DinoProgress mutation. */
+  function syncProgressUi() {
+    if (state.map) state.map.setDiscovered(new Set(Progress.getState().discovered));
+    renderEncyclopedia();
+    if (state.activeFormation) renderFormationQuest();
+    const pill = document.getElementById("tab-daily-pill");
+    if (pill) {
+      const entry = Progress.getDailyEntry(utcDateKey());
+      pill.hidden = !!(entry && entry.status !== "playing");
+    }
+    // Radar rows show ✓ for logged species.
+    document.querySelectorAll("#radar-dino-list .radar-dino-row").forEach((row) => {
+      const logged = Progress.isDiscovered(row.getAttribute("data-dino-id"));
+      if (logged === row.classList.contains("logged")) return;
+      row.classList.toggle("logged", logged);
+      const nameEl = row.querySelector(".radar-dino-name");
+      if (logged && nameEl && !nameEl.querySelector(".radar-logged")) {
+        nameEl.insertAdjacentHTML("afterbegin", '<span class="radar-logged" title="Logged in your Field Dex">✓</span> ');
+      }
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // Clickable Landmark Formations → Formation Quest banner
+  // -------------------------------------------------------------------------
+  function selectFormation(formation, species) {
+    const isImpact = /chicxulub/i.test(formation.name);
+    switchView("map");
+    if (state.map) state.map.flyTo(formation.lat, formation.lng, isImpact ? 3.2 : 4.2);
+    if (isImpact) {
+      // ☄️ Chicxulub: jump the Time Machine straight to the 66.0 Ma impact.
+      jumpTimeMachine(66);
+    }
+    Progress.recordFormation(formation.name);
+    state.activeFormation = { formation, species: species || [] };
+    runRadarScan(formation.lat, formation.lng, formation.name, false, true, true);
+    renderFormationQuest();
+  }
+
+  function hideFormationQuest() {
+    state.activeFormation = null;
+    const el = document.getElementById("formation-quest");
+    if (el) {
+      el.hidden = true;
+      el.innerHTML = "";
+    }
+  }
+
+  function renderFormationQuest() {
+    const el = document.getElementById("formation-quest");
+    const af = state.activeFormation;
+    if (!el || !af) return;
+    const f = af.formation;
+    const isImpact = /chicxulub/i.test(f.name);
+    if (isImpact) {
+      el.innerHTML = `
+        <div class="fq-head">
+          <span class="fq-kicker">☄️ Extinction Event</span>
+          <button type="button" class="fq-close" aria-label="Close formation quest">✕</button>
+        </div>
+        <div class="fq-title">${esc(f.name)} <small>${esc(f.age)}</small></div>
+        <div class="fq-vibe">${esc(f.vibe)}</div>
+        <p class="fq-note">The Time Machine jumped to <strong>66.0 Ma</strong>. Only species that survived right up to the end of the Cretaceous remain on the map — scrub back with the slider to bring the Mesozoic back to life.</p>
+      `;
+    } else {
+      const found = af.species.filter((d) => Progress.isDiscovered(d.id)).length;
+      const total = af.species.length;
+      const pct = total ? Math.round((found / total) * 100) : 0;
+      const chips = af.species
+        .map((d) => {
+          const logged = Progress.isDiscovered(d.id);
+          return `<button type="button" class="fq-chip${logged ? " logged" : ""}" data-dino-id="${esc(d.id)}" title="${logged ? esc(d.name) : "Uncharted specimen — click to investigate"}">${logged ? `✓ ${esc(d.name.split(" ")[0])}` : "❓ Uncharted"}</button>`;
+        })
+        .join("");
+      el.innerHTML = `
+        <div class="fq-head">
+          <span class="fq-kicker">🪨 Formation Quest</span>
+          <button type="button" class="fq-close" aria-label="Close formation quest">✕</button>
+        </div>
+        <div class="fq-title">${esc(f.name)} <small>${esc(f.age)}</small></div>
+        <div class="fq-vibe">${esc(f.vibe)}</div>
+        <div class="fq-progress">
+          <span><strong>${found}/${total}</strong> species discovered${found === total && total ? " · ✓ Quest complete!" : ""}</span>
+          <span class="fq-track" aria-hidden="true"><i style="width:${pct}%"></i></span>
+        </div>
+        <div class="fq-chips">${chips}</div>
+        <div class="fq-actions">
+          <button type="button" class="btn-fun btn-amber" id="fq-excavate">⛏️ Excavate Here!</button>
+        </div>
+      `;
+      el.querySelectorAll(".fq-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const d = state.dinos.find((x) => x.id === chip.getAttribute("data-dino-id"));
+          if (d) {
+            DinoSound.click();
+            openDossier(d);
+          }
+        });
+      });
+      const dig = el.querySelector("#fq-excavate");
+      if (dig) {
+        dig.addEventListener("click", () => {
+          DinoSound.click();
+          switchView("games");
+          callModule("DinoGames", "openMode", "dig", { formation: f.name });
+          const root = document.getElementById("view-games");
+          if (root) root.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    }
+    el.querySelector(".fq-close").addEventListener("click", () => {
+      DinoSound.click();
+      hideFormationQuest();
+    });
+    el.hidden = false;
+  }
+
+  // -------------------------------------------------------------------------
+  // Deep-Linking & Share URL Helpers (?dino=, ?city=, ?vs=, ?tab=, ?game=)
   // -------------------------------------------------------------------------
   function updateUrlParam(key, value) {
     try {
@@ -1783,8 +1743,13 @@
   function handleInitialDeepLink() {
     const params = new URLSearchParams(window.location.search);
     const tab = params.get("tab");
-    if (tab && ["map", "encyclopedia", "arena", "lab", "games"].includes(tab)) {
+    const game = params.get("game");
+    if (tab && VIEWS.includes(tab)) {
       switchView(tab);
+    }
+    if (game && (tab === "games" || !tab)) {
+      switchView("games");
+      callModule("DinoGames", "openMode", game);
     }
     const vs = params.get("vs");
     if (vs && vs.includes(",")) {
@@ -1792,12 +1757,9 @@
       const foundA = state.dinos.find((d) => d.id === idA);
       const foundB = state.dinos.find((d) => d.id === idB);
       if (foundA && foundB) {
-        state.arenaA = foundA.id;
-        state.arenaB = foundB.id;
-        document.getElementById("arena-select-a").value = foundA.id;
-        document.getElementById("arena-select-b").value = foundB.id;
         switchView("arena");
-        renderArena();
+        updateUrlParam("vs", `${foundA.id},${foundB.id}`);
+        callModule("DinoArena", "setMatchup", foundA.id, foundB.id, { mode: "compare" });
         return;
       }
     }
@@ -1809,7 +1771,7 @@
       );
       if (c) {
         switchView("map");
-        runRadarScan(c.lat, c.lng, `${c.name}, ${c.country}`, true);
+        runRadarScan(c.lat, c.lng, `${c.name}, ${c.country}`, true, false);
       }
     }
     const dinoId = params.get("dino");
@@ -1817,7 +1779,7 @@
       const d = state.dinos.find((x) => x.id === dinoId);
       if (d) {
         if (state.map) state.map.flyTo(d.lat, d.lng, 3.4);
-        runRadarScan(d.lat, d.lng, d.locations[0].place, false);
+        runRadarScan(d.lat, d.lng, d.locations[0].place, false, false);
         openDossier(d);
       }
     }

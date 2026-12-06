@@ -103,6 +103,7 @@
       </div>
     </div>
     <div class="topbar-actions">
+      <button type="button" class="hud-pill" id="hud-pill" aria-haspopup="dialog" aria-controls="passport-backdrop" title="Open your Expedition Passport">🧭 Field Intern · 0/125 · 0 XP</button>
       <button type="button" class="btn-fun btn-amber" id="btn-surprise">🎲 Surprise Dino!</button>
       <button type="button" class="btn-fun btn-sky" id="btn-locate">📍 Scan My Location</button>
       <button type="button" class="btn-fun btn-dark" id="btn-sound" title="Toggle Web Audio sound effects">🔊 FX: ON</button>
@@ -151,7 +152,7 @@
     <button type="button" class="mode-tab" data-view="encyclopedia">📚 Dinosaur Encyclopedia <span class="tab-pill" id="tab-count-ency">125</span></button>
     <button type="button" class="mode-tab" data-view="arena">⚔️ Dino VS Battle Arena</button>
     <button type="button" class="mode-tab" data-view="lab">💀 Bite Force &amp; Speed Lab</button>
-    <button type="button" class="mode-tab" data-view="games">🎮 Survive the Mesozoic Games</button>
+    <button type="button" class="mode-tab" data-view="games">🎮 Mesozoic Arcade <span class="tab-pill tab-pill-daily" id="tab-daily-pill" hidden>📅 DAILY</span></button>
   </nav>
 </div>
 
@@ -209,8 +210,9 @@
             <button type="button" class="layer-btn active" data-layer="ranges">🗺️ Ranges</button>
             <button type="button" class="layer-btn" data-layer="heatmap">🔥 Danger Heatmap</button>
             <button type="button" class="layer-btn" data-layer="seaways">🌊 Mesozoic Seaways</button>
-            <button type="button" class="layer-btn" data-layer="formations">🏷️ Formations</button>
+            <button type="button" class="layer-btn" data-layer="formations" title="Show clickable landmark formations (Formation Quests)">🪨 Formation Quests</button>
             <button type="button" class="layer-btn" id="btn-colormode" title="Switch pin color between Diet and Danger">🎨 Color: Diet</button>
+            <button type="button" class="layer-btn layer-btn-hunt" id="btn-hunt" aria-pressed="false" title="Hide undiscovered species behind amber ? pins — turn the whole Earth into a scavenger hunt">🔍 Hunt Mode</button>
           </div>
           <div class="map-zoom-controls">
             <button type="button" class="zoom-btn" id="btn-zoom-in" title="Zoom in">+</button>
@@ -267,6 +269,8 @@
           <div class="radar-coords" id="radar-loc-coords">39.74°N, 104.99°W · Click anywhere on the map to rescan!</div>
         </div>
 
+        <div class="formation-quest" id="formation-quest" hidden aria-live="polite"></div>
+
         <div class="radar-forecast-box">
           <div class="danger-meter-row">
             <div>
@@ -285,6 +289,10 @@
             <label for="radar-radius">Scan Radius: <strong id="radar-radius-val">1,400 km</strong></label>
             <input type="range" id="radar-radius" min="400" max="2800" step="100" value="1400">
           </div>
+          <div class="radar-share-row">
+            <button type="button" class="btn-fun btn-amber" id="btn-share-backyard">🪪 Share Backyard Report</button>
+            <button type="button" class="btn-fun" id="btn-save-backyard">🖼️ Save Card PNG</button>
+          </div>
         </div>
 
         <div class="radar-list" id="radar-dino-list">
@@ -297,11 +305,22 @@
   <!-- ==================== VIEW 2: TRADING-CARD ENCYCLOPEDIA ==================== -->
   <section class="atlas-view" id="view-encyclopedia">
     <div class="ency-toolbar">
+      <div class="dex-meter" id="dex-meter" aria-live="polite">
+        <div class="dex-meter-text"><strong id="dex-meter-label">🦴 Field Dex: 0 / 125 (0%)</strong><span id="dex-meter-mastered">⭐ 0 Mastered</span></div>
+        <div class="dex-meter-track" role="progressbar" aria-label="Field Dex completion" aria-valuemin="0" aria-valuemax="125" aria-valuenow="0" id="dex-meter-track"><i id="dex-meter-fill" style="width:0%"></i></div>
+      </div>
       <div>
         <strong id="ency-count-label" style="font-family:var(--font-display);font-size:1.08rem;">125 Dinosaurs Found</strong>
         <span style="font-size:0.84rem;color:var(--muted);margin-left:0.5rem;">Click any trading card to open its full survival dossier, jaw crush-test &amp; scale comparator!</span>
       </div>
       <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+        <label for="ency-status" style="font-weight:700;font-size:0.84rem;">Field Dex:</label>
+        <select id="ency-status" class="ency-select">
+          <option value="all">🦕 All Species</option>
+          <option value="discovered">✓ Discovered</option>
+          <option value="undiscovered">❓ Undiscovered</option>
+          <option value="mastered">⭐ Mastered</option>
+        </select>
         <label for="ency-continent" style="font-weight:700;font-size:0.84rem;">Continent:</label>
         <select id="ency-continent" class="ency-select">
           <option value="all">🌍 All 7 Continents</option>
@@ -329,37 +348,10 @@
     <div class="ency-grid" id="ency-grid"></div>
   </section>
 
-  <!-- ==================== VIEW 3: DINO VS BATTLE ARENA ==================== -->
+  <!-- ==================== VIEW 3: DINO VS BATTLE ARENA (rendered by arena.js) ==================== -->
   <section class="atlas-view" id="view-arena">
-    <div class="arena-shell">
-      <div class="arena-banner">
-        <div>
-          <h2>⚔️ Head-to-Head Dino VS Battle Arena</h2>
-          <div style="font-size:0.88rem;color:#FDE68A;">Pick ANY two of our 125 dinosaurs for a true-scale biomechanical showdown!</div>
-        </div>
-        <button type="button" class="btn-fun btn-amber" id="btn-arena-random">🎲 Random Dream Matchup!</button>
-      </div>
-      <div class="arena-presets" id="arena-presets">
-        <span class="pill-label">🔥 Classic Showdowns:</span>
-      </div>
-      <div class="arena-selectors">
-        <div>
-          <label for="arena-select-a" style="font-family:var(--font-mono);font-size:0.74rem;font-weight:800;color:var(--crimson);">RED CORNER (CHALLENGER A)</label>
-          <select id="arena-select-a" class="arena-fighter-select"></select>
-        </div>
-        <div class="arena-vs-badge">VS</div>
-        <div>
-          <label for="arena-select-b" style="font-family:var(--font-mono);font-size:0.74rem;font-weight:800;color:var(--sky);">BLUE CORNER (CHALLENGER B)</label>
-          <select id="arena-select-b" class="arena-fighter-select"></select>
-        </div>
-      </div>
-
-      <div class="arena-stage" id="arena-stage"></div>
-
-      <div class="arena-stats-grid">
-        <div class="arena-stat-bars" id="arena-stat-bars"></div>
-        <div class="arena-verdict-box" id="arena-verdict-box"></div>
-      </div>
+    <div id="arena-root" class="arena-root">
+      <div class="widget-box module-loading">⚔️ Loading the VS Battle Arena…</div>
     </div>
   </section>
 
@@ -386,48 +378,10 @@
     </div>
   </section>
 
-  <!-- ==================== VIEW 5: SURVIVE THE MESOZOIC MINI-GAMES ==================== -->
+  <!-- ==================== VIEW 5: MESOZOIC ARCADE (rendered by games.js) ==================== -->
   <section class="atlas-view" id="view-games">
-    <div class="games-grid">
-      <!-- Game 1: Modern Encounter Survival Simulator -->
-      <div class="game-card">
-        <div class="game-head survival">
-          <div>
-            <h3>🏃 Survive the Encounter!</h3>
-            <div style="font-size:0.8rem;font-weight:600;color:var(--ink-soft);">Pick the biomechanically smart move to stay alive!</div>
-          </div>
-          <span class="streak-badge" id="surv-streak">🔥 Streak: 0</span>
-        </div>
-        <div class="game-body">
-          <div class="scenario-prompt" id="surv-prompt"></div>
-          <div class="choice-grid" id="surv-choices"></div>
-          <div class="game-feedback" id="surv-feedback"></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;">
-            <span id="surv-score-meta" style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--muted);">Survived: 0 / 0</span>
-            <button type="button" class="btn-fun btn-amber" id="btn-surv-next">Next Encounter →</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Game 2: Mystery Fossil Detective -->
-      <div class="game-card">
-        <div class="game-head mystery">
-          <div>
-            <h3>🦴 Mystery Fossil Detective</h3>
-            <div style="font-size:0.8rem;font-weight:600;color:var(--ink-soft);">Identify the dinosaur from field clues to earn Field Ranks!</div>
-          </div>
-          <span class="streak-badge" id="det-rank">🧭 Intern (0 pts)</span>
-        </div>
-        <div class="game-body">
-          <div class="widget-box" id="det-clues" style="background:#FFFDF7;"></div>
-          <div class="choice-grid" id="det-choices"></div>
-          <div class="game-feedback" id="det-feedback"></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;">
-            <button type="button" class="btn-fun" id="btn-det-hint">💡 Reveal Extra Clue</button>
-            <button type="button" class="btn-fun btn-emerald" id="btn-det-next">Next Mystery →</button>
-          </div>
-        </div>
-      </div>
+    <div id="games-root" class="games-root">
+      <div class="widget-box module-loading">🎮 Loading the Mesozoic Arcade…</div>
     </div>
   </section>
 
@@ -481,8 +435,23 @@
   <div class="clip-caption">AI-generated stylized illustration of the impact — not a simulation.</div>
 </aside>
 
+<!-- Expedition Passport Modal (rendered by progress.js) -->
+<div class="passport-backdrop" id="passport-backdrop" role="dialog" aria-modal="true" aria-labelledby="passport-title">
+  <div class="passport-modal" id="passport-modal">
+    <button type="button" class="dossier-close" id="passport-close" aria-label="Close passport">✕</button>
+    <div id="passport-content"></div>
+  </div>
+</div>
+
+<!-- Stackable bottom-left toasts (bottom-right is reserved for the cinema card) -->
+<div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
 <script src="./dino-art.js"></script>
+<script src="./progress.js"></script>
 <script src="./map-engine.js"></script>
+<script src="./arena.js"></script>
+<script src="./games.js"></script>
+<script src="./games-spatial.js"></script>
 <script src="./app.js"></script>
 </body>
 </html>

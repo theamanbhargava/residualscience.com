@@ -1,7 +1,7 @@
 /* =========================================================================
  * DINO ART & AUDIO ENGINE
  * 18 Custom SVG Dinosaur Morphotype Silhouettes + Scale Reference Objects +
- * Web Audio Tactile Sound FX + Web Speech Pronunciation Engine
+ * Web Audio Tactile Sound FX (incl. gamification cues) + Web Speech Pronunciation Engine
  * ========================================================================= */
 
 (function (global) {
@@ -416,6 +416,100 @@
       osc.connect(gain).connect(ctx.destination);
       osc.start(now);
       osc.stop(now + 0.62);
+    },
+    // ---- Gamification cues (all low-volume, short, synthesized; no audio files) ----
+    // Internal helper: one enveloped oscillator voice.
+    _tone(ctx, { type = "sine", from, to, start = 0, dur = 0.12, vol = 0.07 }) {
+      const t0 = ctx.currentTime + start;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(from, t0);
+      if (to && to !== from) osc.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+      gain.gain.setValueAtTime(vol, t0);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    },
+    // Internal helper: short filtered noise burst (rock taps, crunches, impacts).
+    _noise(ctx, { start = 0, dur = 0.06, vol = 0.08, freq = 2400, q = 0.9, type = "bandpass" }) {
+      const t0 = ctx.currentTime + start;
+      const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = type;
+      filter.frequency.setValueAtTime(freq, t0);
+      filter.Q.setValueAtTime(q, t0);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(vol, t0);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+      src.connect(filter).connect(gain).connect(ctx.destination);
+      src.start(t0);
+      src.stop(t0 + dur + 0.02);
+    },
+    /** Rubber-stamp thump + high pop (species logged, continent / era stamps). */
+    stamp() {
+      const ctx = this._getCtx();
+      if (!ctx) return;
+      this._tone(ctx, { type: "sine", from: 180, to: 60, dur: 0.12, vol: 0.12 });
+      this._noise(ctx, { dur: 0.05, vol: 0.06, freq: 900, q: 0.7 });
+      this._tone(ctx, { type: "triangle", from: 1320, to: 1760, start: 0.07, dur: 0.07, vol: 0.05 });
+    },
+    /** 4-note ascending explorer fanfare C5–E5–G5–C6 (badge unlocked / rank up). */
+    badge() {
+      const ctx = this._getCtx();
+      if (!ctx) return;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        this._tone(ctx, { type: "triangle", from: f, start: i * 0.09, dur: i === 3 ? 0.32 : 0.15, vol: 0.065 });
+      });
+    },
+    /** Crisp short rock tap (brush / hammer exposing bone). */
+    digChip() {
+      const ctx = this._getCtx();
+      if (!ctx) return;
+      this._noise(ctx, { dur: 0.035, vol: 0.07, freq: 3200, q: 1.4 });
+      this._tone(ctx, { type: "triangle", from: 1500, to: 900, dur: 0.04, vol: 0.035 });
+    },
+    /** Dull low crunch (specimen integrity damage). */
+    digCrack() {
+      const ctx = this._getCtx();
+      if (!ctx) return;
+      this._noise(ctx, { dur: 0.16, vol: 0.12, freq: 420, q: 0.6, type: "lowpass" });
+      this._tone(ctx, { type: "sawtooth", from: 140, to: 48, dur: 0.16, vol: 0.06 });
+    },
+    /** Impact thud for the Tactical Brawl (heavy = bigger, lower). */
+    hit(heavy) {
+      const ctx = this._getCtx();
+      if (!ctx) return;
+      this._tone(ctx, { type: "sine", from: heavy ? 150 : 230, to: heavy ? 42 : 90, dur: heavy ? 0.22 : 0.12, vol: heavy ? 0.16 : 0.1 });
+      this._noise(ctx, { dur: heavy ? 0.1 : 0.05, vol: heavy ? 0.08 : 0.05, freq: heavy ? 600 : 1400, q: 0.8 });
+    },
+    /** Knock-out: descending boom followed by a triumph chord. */
+    ko() {
+      const ctx = this._getCtx();
+      if (!ctx) return;
+      this._tone(ctx, { type: "sawtooth", from: 220, to: 40, dur: 0.5, vol: 0.11 });
+      [523.25, 659.25, 783.99].forEach((f) => {
+        this._tone(ctx, { type: "triangle", from: f, start: 0.48, dur: 0.45, vol: 0.05 });
+      });
+    },
+    /** Short low muted double-buzz (wrong answer). */
+    wrong() {
+      const ctx = this._getCtx();
+      if (!ctx) return;
+      this._tone(ctx, { type: "square", from: 160, to: 150, dur: 0.08, vol: 0.035 });
+      this._tone(ctx, { type: "square", from: 130, to: 118, start: 0.11, dur: 0.11, vol: 0.035 });
+    },
+    /** Subtle metronome click (Blitz countdown). */
+    tick() {
+      const ctx = this._getCtx();
+      if (!ctx) return;
+      this._tone(ctx, { type: "square", from: 1800, dur: 0.018, vol: 0.025 });
     },
     speak(text) {
       if (!global.speechSynthesis) return false;

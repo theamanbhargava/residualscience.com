@@ -149,6 +149,85 @@
     }
   ];
 
+  // -------------------------------------------------------------------------
+  // Landmark formation → species resolver
+  // Several labels in formations.json are composite ("Nemegt & Djadochta (Gobi)",
+  // "Jehol Biota (Yixian)", "Candeleros & Huincul" …), so we match explicit
+  // stratigraphic keyword tokens against every species' formation list and
+  // fossil-locality formations, falling back to a 750 km Haversine radius
+  // only when no token matches (never mixing neighbouring formations).
+  // -------------------------------------------------------------------------
+  const FORMATION_TOKENS = {
+    "Hell Creek Formation": ["hell creek"],
+    "Morrison Formation": ["morrison"],
+    "Dinosaur Park Formation": ["dinosaur park"],
+    "Prince Creek Formation": ["prince creek"],
+    "Kem Kem Group": ["kem kem"],
+    "Bahariya Formation": ["bahariya"],
+    "Tendaguru Formation": ["tendaguru"],
+    "Nemegt & Djadochta (Gobi)": ["nemegt", "djadochta", "baruungoyot"],
+    "Jehol Biota (Yixian)": ["yixian", "jiufotang", "jehol"],
+    "Lameta Formation": ["lameta"],
+    "Candeleros & Huincul": ["candeleros", "huincul"],
+    "Ischigualasto & Santa Maria": ["ischigualasto", "santa maria"],
+    "Weald & Wessex (UK)": ["weald", "wessex"],
+    "Solnhofen Limestone": ["solnhofen"],
+    "Lourinhã Formation": ["lourinha"],
+    "Winton Formation": ["winton"],
+    "Hanson Formation": ["hanson"],
+    "Chicxulub Impact Crater": []
+  };
+  const GENERIC_STRAT_WORDS = /\b(formation|group|limestone|biota|beds?|clays?|member|the)\b/g;
+
+  /** Lowercase + strip diacritics so "Lourinhã" matches "lourinha". */
+  function normName(s) {
+    return String(s || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  }
+
+  function formationTokens(name) {
+    if (Object.prototype.hasOwnProperty.call(FORMATION_TOKENS, name)) return FORMATION_TOKENS[name];
+    // Generic fallback for any future label: split composites on "&", ",", "/", "(", ")".
+    return normName(name)
+      .split(/[&,/()]+/)
+      .map((t) => t.replace(GENERIC_STRAT_WORDS, "").replace(/\s+/g, " ").trim())
+      .filter((t) => t.length >= 3);
+  }
+
+  function isImpactFormation(f) {
+    return normName(f && f.name).includes("chicxulub");
+  }
+
+  /**
+   * @param {object|string} formation formations.json entry (or its name, resolved via cache)
+   * @param {object[]} allDinos full species list
+   * @param {{radiusKm?: number}} [opts]
+   * @returns {object[]} species sorted by danger (desc) then name
+   */
+  function getDinosForFormation(formation, allDinos, opts) {
+    const f = typeof formation === "string" ? cache.formations.find((x) => x.name === formation) || { name: formation } : formation;
+    if (!f || !f.name || isImpactFormation(f)) return [];
+    const list = allDinos || [];
+    const tokens = formationTokens(f.name).map(normName);
+    let hits = [];
+    if (tokens.length) {
+      hits = list.filter((d) => {
+        const names = (d.formations || []).concat((d.locations || []).map((l) => l.formation)).map(normName);
+        return names.some((n) => tokens.some((t) => n.includes(t)));
+      });
+    }
+    if (!hits.length && typeof f.lat === "number" && typeof f.lng === "number") {
+      const radius = (opts && opts.radiusKm) || 750;
+      hits = list.filter((d) => (d.locations || []).some((l) => haversineKm(f.lat, f.lng, l.lat, l.lng) <= radius));
+    }
+    return hits.slice().sort((a, b) => b.dangerScore - a.dangerScore || a.name.localeCompare(b.name));
+  }
+
+  // Shared decoded geometry so the PaleoPin mini-map reuses the main map's work.
+  const cache = { countries: [], formations: [] };
+
   class DinoWorldMap {
     constructor(opts) {
       this.svg = opts.svg;
@@ -156,6 +235,9 @@
       this.tooltip = opts.tooltip;
       this.onSelectDino = opts.onSelectDino;
       this.onRadarScan = opts.onRadarScan;
+      this.onSelectFormation = opts.onSelectFormation;
+      this.discovered = new Set(); // species ids logged in the Field Dex
+      this.huntMode = false; // when on, undiscovered species render as amber "?" pins
 
       this.countries = [];
       this.allDinos = [];
@@ -270,6 +352,9 @@
       this.allDinos = dinos;
       this.filteredDinos = dinos;
       this.formations = formations || [];
+      cache.countries = this.countries;
+      cache.formations = this.formations;
+      this._formationDinos = new Map(this.formations.map((f) => [f.name, getDinosForFormation(f, dinos)]));
       this._renderCountries();
       this._renderFormations();
       this.renderDataLayers();
@@ -334,19 +419,39 @@
     _renderFormations() {
       const s = 1 / Math.sqrt(this.zoom);
       let html = "";
-      for (const f of this.formations) {
+      this.formations.forEach((f, idx) => {
         const [x, y] = project(f.lat, f.lng);
-        const w = Math.max(54, f.name.length * 4.2);
-        const isImpact = f.name.toLowerCase().includes("chicxulub");
+        const isImpact = isImpactFormation(f);
+        const species = (this._formationDinos && this._formationDinos.get(f.name)) || [];
+        const found = species.filter((d) => this.discovered.has(d.id)).length;
+        const complete = species.length > 0 && found === species.length;
+        const label = isImpact
+          ? `☄️ ${f.name} · 66 Ma`
+          : `${complete ? "✓ " : ""}${f.name} · ${found}/${species.length}`;
+        const w = Math.max(54, label.length * 4.2 + 8);
+        const aria = isImpact
+          ? `${f.name}: jump the Time Machine to the 66 million year impact`
+          : `${f.name}: ${found} of ${species.length} species discovered. Open formation quest`;
         html += `
-          <g class="formation-tag-group" transform="translate(${x.toFixed(1)},${(y - 10 * s).toFixed(1)}) scale(${s.toFixed(3)})">
-            <rect class="formation-tag-bg" x="${(-w / 2).toFixed(1)}" y="-7" width="${w.toFixed(1)}" height="12" rx="3" style="${isImpact ? "stroke:#F97316;fill:#431407;" : ""}"/>
-            <text class="formation-tag-text" y="1.5">${isImpact ? "☄️ " : ""}${f.name}</text>
+          <g class="formation-tag-group${isImpact ? " impact" : ""}${complete ? " complete" : ""}" data-fidx="${idx}" role="button" tabindex="${this.layers.formations ? 0 : -1}" aria-label="${aria.replace(/"/g, "&quot;")}" transform="translate(${x.toFixed(1)},${(y - 10 * s).toFixed(1)}) scale(${s.toFixed(3)})">
+            <rect class="formation-tag-bg" x="${(-w / 2).toFixed(1)}" y="-7" width="${w.toFixed(1)}" height="12" rx="3"/>
+            <text class="formation-tag-text" y="1.5">${label.replace(/&/g, "&amp;")}</text>
           </g>
         `;
-      }
+      });
       this.gFormations.innerHTML = html;
       this.gFormations.style.display = this.layers.formations ? "" : "none";
+    }
+
+    /** Field Dex sync: logged species get a golden halo; Hunt Mode reveals only these. */
+    setDiscovered(ids) {
+      this.discovered = ids instanceof Set ? ids : new Set(ids || []);
+      this.renderDataLayers();
+    }
+
+    setHuntMode(on) {
+      this.huntMode = !!on;
+      this.renderDataLayers();
     }
 
     setFilteredDinos(dinos, timeMa) {
@@ -362,6 +467,7 @@
       this.gHeatmap.style.display = this.layers.heatmap ? "" : "none";
       this.gFormations.style.display = this.layers.formations ? "" : "none";
       this.gPins.style.display = this.layers.pins ? "" : "none";
+      if (layerKey === "formations") this._renderFormations(); // refresh keyboard tab stops
     }
 
     setColorMode(mode) {
@@ -448,17 +554,34 @@
         const x = rawX + Math.cos(angle) * dist;
         const y = rawY + Math.sin(angle) * dist;
 
-        const col = this._pinColor(d);
         const r = (d.dangerScore >= 90 ? 6.4 : d.weightKg >= 20000 ? 6.0 : 5.0) * invScale;
         const isSel = d.id === this.selectedDinoId ? " selected" : "";
+        const logged = this.discovered.has(d.id);
+
+        if (this.huntMode && !logged) {
+          // Uncharted specimen: amber mystery pin, identity redacted until investigated.
+          pinsHtml += `
+            <g class="dino-pin-group mystery${isSel}" data-id="${d.id}">
+              <circle class="dino-pin-circle" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 1.05).toFixed(2)}" fill="#F59E0B"/>
+              <text class="dino-pin-qmark" x="${x.toFixed(1)}" y="${(y + r * 0.42).toFixed(1)}" font-size="${(r * 1.25).toFixed(2)}">?</text>
+            </g>
+          `;
+          continue;
+        }
+
+        const col = this._pinColor(d);
         const pulse =
           d.dangerScore >= 94
             ? `<circle class="dino-pin-pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 1.15).toFixed(2)}" stroke="${col}"/>`
             : "";
+        const halo = logged
+          ? `<circle class="dino-pin-logged" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r + 2.1 * invScale).toFixed(2)}" stroke-width="${(1.5 * invScale).toFixed(2)}"/>`
+          : "";
 
         pinsHtml += `
-          <g class="dino-pin-group${isSel}" data-id="${d.id}">
+          <g class="dino-pin-group${isSel}${logged ? " logged" : ""}" data-id="${d.id}">
             ${pulse}
+            ${halo}
             <circle class="dino-pin-circle" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${col}"/>
             <circle cx="${(x - r * 0.28).toFixed(1)}" cy="${(y - r * 0.28).toFixed(1)}" r="${(r * 0.24).toFixed(2)}" fill="#FFFDF7" opacity="0.7" style="pointer-events:none;"/>
           </g>
@@ -625,24 +748,61 @@
           const id = pinEl.getAttribute("data-id");
           const d = this.allDinos.find((x) => x.id === id);
           if (d) {
+            const logged = this.discovered.has(d.id);
+            if (this.huntMode && !logged) {
+              this._showTooltip(
+                `
+                <div class="tt-name">❓ Uncharted Specimen</div>
+                <div class="tt-sub">${escHtml(d.period)} · ${escHtml(d.continent)}</div>
+                <div class="tt-hunt">Click to Investigate &amp; Log in your Field Dex!</div>
+              `,
+                e.clientX,
+                e.clientY
+              );
+              return;
+            }
             const vm = global.DinoArt.VERDICT_META[d.verdict] || {};
             const dm = global.DinoArt.DIET_META[d.diet] || {};
             const html = `
               <div class="tt-head">
                 <div class="tt-sil" style="color:${dm.color}">${global.DinoArt.getDinoSvg(d.silhouette)}</div>
                 <div>
-                  <div class="tt-name">${d.name}</div>
-                  <div class="tt-sub">${d.period} · ${d.country}</div>
+                  <div class="tt-name">${escHtml(d.name)}</div>
+                  <div class="tt-sub">${escHtml(d.period)} · ${escHtml(d.country)}</div>
                 </div>
               </div>
               <div class="tt-metrics">
-                <div class="tt-metric-pill" style="background:${vm.bg};color:${vm.color};">${vm.badge || d.verdict}</div>
+                <div class="tt-metric-pill" style="background:${vm.bg};color:${vm.color};">${vm.badge || escHtml(d.verdict)}</div>
                 <div class="tt-metric-pill">💀 Danger ${d.dangerScore}/100</div>
                 <div class="tt-metric-pill">🦷 ${d.biteForceN.toLocaleString()} N</div>
                 <div class="tt-metric-pill">📏 ${d.lengthM} m · ${d.speedKmh} km/h</div>
               </div>
+              ${logged ? '<div class="tt-logged">✓ LOGGED IN FIELD DEX</div>' : ""}
             `;
             this._showTooltip(html, e.clientX, e.clientY);
+            return;
+          }
+        }
+
+        const formEl = e.target.closest(".formation-tag-group");
+        if (formEl) {
+          const f = this.formations[Number(formEl.getAttribute("data-fidx"))];
+          if (f) {
+            const species = (this._formationDinos && this._formationDinos.get(f.name)) || [];
+            const found = species.filter((d) => this.discovered.has(d.id)).length;
+            this._showTooltip(
+              `
+              <div class="tt-name">🪨 ${escHtml(f.name)}</div>
+              <div class="tt-sub">${escHtml(f.age)} · ${escHtml(f.vibe)}</div>
+              <div class="tt-hunt">${
+                isImpactFormation(f)
+                  ? "Click to jump the Time Machine to the 66.0 Ma impact!"
+                  : `Formation Quest: ${found}/${species.length} species discovered — click to explore!`
+              }</div>
+            `,
+              e.clientX,
+              e.clientY
+            );
             return;
           }
         }
@@ -675,6 +835,11 @@
       // Click handler: click pin -> open encyclopedia dossier; click anywhere else -> run Backyard Radar Scan!
       this.svg.addEventListener("click", (e) => {
         if (this._dragMoved) return;
+        const formEl = e.target.closest(".formation-tag-group");
+        if (formEl) {
+          this._selectFormation(formEl);
+          return;
+        }
         const pinEl = e.target.closest(".dino-pin-group");
         if (pinEl) {
           const id = pinEl.getAttribute("data-id");
@@ -701,13 +866,215 @@
           this.onRadarScan(lat, lng, label);
         }
       });
+
+      // Keyboard access for formation tags (role=button inside the SVG).
+      this.svg.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const formEl = e.target.closest && e.target.closest(".formation-tag-group");
+        if (!formEl) return;
+        e.preventDefault();
+        this._selectFormation(formEl);
+      });
     }
+
+    _selectFormation(formEl) {
+      const f = this.formations[Number(formEl.getAttribute("data-fidx"))];
+      if (!f || !this.onSelectFormation) return;
+      global.DinoArt.DinoSound.click();
+      this._hideTooltip();
+      this.onSelectFormation(f, (this._formationDinos && this._formationDinos.get(f.name)) || []);
+    }
+  }
+
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // -------------------------------------------------------------------------
+  // Lightweight shared mini-map (PaleoPin): same Natural Earth geometry,
+  // fixed whole-world framing, click / keyboard pin drop, result tether.
+  // -------------------------------------------------------------------------
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function createMiniMap(opts) {
+    const o = opts || {};
+    const svg = o.svg;
+    if (!svg) throw new Error("createMiniMap: opts.svg is required");
+    const countries = o.countries && o.countries.length ? o.countries : cache.countries;
+    let locked = false;
+    let guess = null;
+
+    svg.setAttribute("viewBox", `0 0 ${MAP_W} ${MAP_H}`);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    svg.setAttribute("tabindex", "0");
+    svg.setAttribute("role", "application");
+    if (!svg.getAttribute("aria-label")) {
+      svg.setAttribute("aria-label", "World map: click to drop your guess pin, or use the arrow keys to move it (Shift for big steps)");
+    }
+    svg.classList.add("mini-map-svg");
+
+    let grat = "";
+    for (let lng = -150; lng <= 150; lng += 30) {
+      const [x] = project(0, lng);
+      grat += `<line class="map-graticule" x1="${x.toFixed(1)}" y1="0" x2="${x.toFixed(1)}" y2="${MAP_H}"/>`;
+    }
+    for (let lat = -60; lat <= 60; lat += 30) {
+      const [, y] = project(lat, 0);
+      grat += `<line class="${lat === 0 ? "map-equator" : "map-graticule"}" x1="0" y1="${y.toFixed(1)}" x2="${MAP_W}" y2="${y.toFixed(1)}"/>`;
+    }
+    svg.innerHTML = `
+      <rect class="mini-map-ocean" x="0" y="0" width="${MAP_W}" height="${MAP_H}"/>
+      <g class="mini-map-grat">${grat}</g>
+      <g class="mini-map-countries">${countries.map((c) => `<path class="mini-map-country" d="${c.path}"/>`).join("")}</g>
+      <g class="mini-map-result"></g>
+      <g class="mini-map-guess"></g>
+    `;
+    const gResult = svg.querySelector(".mini-map-result");
+    const gGuess = svg.querySelector(".mini-map-guess");
+
+    // viewBox units per CSS pixel, so markers keep a constant on-screen size.
+    const unit = () => {
+      const w = svg.getBoundingClientRect().width || MAP_W;
+      return Math.max(0.6, MAP_W / w);
+    };
+
+    function toLatLng(clientX, clientY) {
+      const ctm = svg.getScreenCTM();
+      if (!ctm) return null;
+      const pt = svg.createSVGPoint();
+      pt.x = clientX;
+      pt.y = clientY;
+      const p = pt.matrixTransform(ctm.inverse());
+      if (p.x < 0 || p.x > MAP_W || p.y < 0 || p.y > MAP_H) return null;
+      return unproject(p.x, p.y);
+    }
+
+    function drawGuess() {
+      if (!guess) {
+        gGuess.innerHTML = "";
+        return;
+      }
+      const u = unit();
+      const [x, y] = project(guess.lat, guess.lng);
+      const h = 26 * u;
+      const w = 9 * u;
+      gGuess.innerHTML = `
+        <g class="mini-map-pin" transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
+          <path d="M0 0 C ${(-w * 0.35).toFixed(1)} ${(-h * 0.45).toFixed(1)} ${(-w).toFixed(1)} ${(-h * 0.55).toFixed(1)} ${(-w).toFixed(1)} ${(-h * 0.72).toFixed(1)} A ${w.toFixed(1)} ${w.toFixed(1)} 0 1 1 ${w.toFixed(1)} ${(-h * 0.72).toFixed(1)} C ${w.toFixed(1)} ${(-h * 0.55).toFixed(1)} ${(w * 0.35).toFixed(1)} ${(-h * 0.45).toFixed(1)} 0 0 Z" stroke-width="${(2 * u).toFixed(2)}"/>
+          <circle cy="${(-h * 0.72).toFixed(1)}" r="${(3.2 * u).toFixed(1)}" class="mini-map-pin-dot"/>
+        </g>
+      `;
+    }
+
+    function setGuess(lat, lng) {
+      guess = { lat: Math.max(-85, Math.min(83, lat)), lng: ((((lng + 180) % 360) + 360) % 360) - 180 };
+      drawGuess();
+    }
+
+    function pick(lat, lng) {
+      setGuess(lat, lng);
+      if (typeof o.onPick === "function") o.onPick(guess.lat, guess.lng);
+    }
+
+    const onClick = (e) => {
+      if (locked) return;
+      const ll = toLatLng(e.clientX, e.clientY);
+      if (!ll) return;
+      pick(ll[0], ll[1]);
+    };
+
+    const onKey = (e) => {
+      if (locked) return;
+      const step = e.shiftKey ? 10 : 2;
+      const cur = guess || { lat: 20, lng: 0 };
+      let { lat, lng } = cur;
+      if (e.key === "ArrowUp") lat += step;
+      else if (e.key === "ArrowDown") lat -= step;
+      else if (e.key === "ArrowLeft") lng -= step;
+      else if (e.key === "ArrowRight") lng += step;
+      else return;
+      e.preventDefault();
+      pick(lat, lng);
+    };
+
+    const onResize = () => drawGuess();
+    svg.addEventListener("click", onClick);
+    svg.addEventListener("keydown", onKey);
+    global.addEventListener("resize", onResize);
+
+    function showResult(res) {
+      const r = res || {};
+      const u = unit();
+      let html = "";
+      for (const s of r.others || []) {
+        const [ox, oy] = project(s.lat, s.lng);
+        html += `<circle class="mini-map-site" cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="${(4 * u).toFixed(1)}" stroke-width="${(1.5 * u).toFixed(2)}"/>`;
+      }
+      if (r.target) {
+        const [tx, ty] = project(r.target.lat, r.target.lng);
+        if (r.guess) {
+          const [gx, gy] = project(r.guess.lat, r.guess.lng);
+          html += `<line class="mini-map-tether" x1="${gx.toFixed(1)}" y1="${gy.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke-width="${(2.4 * u).toFixed(2)}" stroke-dasharray="${(7 * u).toFixed(1)} ${(5 * u).toFixed(1)}"/>`;
+        }
+        html += `
+          <circle class="mini-map-target-glow" cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${(16 * u).toFixed(1)}"/>
+          <circle class="mini-map-target" cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${(8 * u).toFixed(1)}" stroke-width="${(3 * u).toFixed(2)}"/>
+          <circle class="mini-map-target-dot" cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${(3 * u).toFixed(1)}"/>
+        `;
+        if (r.target.label) {
+          const anchor = tx > MAP_W * 0.7 ? "end" : tx < MAP_W * 0.3 ? "start" : "middle";
+          html += `<text class="mini-map-label" x="${tx.toFixed(1)}" y="${(ty - 14 * u).toFixed(1)}" text-anchor="${anchor}" font-size="${(12 * u).toFixed(1)}" stroke-width="${(3 * u).toFixed(2)}">${escHtml(r.target.label)}</text>`;
+        }
+      }
+      gResult.innerHTML = html;
+      if (r.guess) setGuess(r.guess.lat, r.guess.lng);
+      locked = true;
+      svg.classList.add("locked");
+    }
+
+    function reset() {
+      guess = null;
+      gGuess.innerHTML = "";
+      gResult.innerHTML = "";
+      locked = false;
+      svg.classList.remove("locked");
+    }
+
+    return {
+      setGuess,
+      clearGuess() {
+        guess = null;
+        drawGuess();
+      },
+      getGuess: () => (guess ? { lat: guess.lat, lng: guess.lng } : null),
+      showResult,
+      reset,
+      setLocked(v) {
+        locked = !!v;
+        svg.classList.toggle("locked", locked);
+      },
+      destroy() {
+        svg.removeEventListener("click", onClick);
+        svg.removeEventListener("keydown", onKey);
+        global.removeEventListener("resize", onResize);
+        svg.innerHTML = "";
+      }
+    };
   }
 
   global.DinoMapEngine = {
     DinoWorldMap,
     haversineKm,
     project,
-    unproject
+    unproject,
+    createMiniMap,
+    getDinosForFormation,
+    FORMATION_TOKENS,
+    getCountries: () => cache.countries,
+    getFormations: () => cache.formations
   };
 })(window);
